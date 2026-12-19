@@ -1,99 +1,10 @@
 {
   "$schema": "../schemas/roles.schema.json",
   "privacySettings": {
-    "showPoliticalMembershipByDefault": true,
-    "allowVisitorPoliticalToggle": true
+    "showPoliticalMembershipByDefault": false,
+    "allowVisitorPoliticalToggle": false
   },
   "roles": [
-    {
-      "id": "njec-technology-committee",
-      "title": {
-        "en": "Technology Committee Member",
-        "vi": "Thành viên Ban Công nghệ"
-      },
-      "organization": {
-        "en": "NJEC — Young Entrepreneurs Club",
-        "vi": "Câu lạc bộ Nhà Khởi nghiệp Trẻ — NJEC"
-      },
-      "organizationShort": "NJEC",
-      "organizationLogo": null,
-      "category": "leadership-organizations",
-      "roleType": "specialist",
-      "startDate": "2025",
-      "startDateNote": null,
-      "endDate": null,
-      "isCurrent": true,
-      "shortDescription": {
-        "en": "Contributing to NJEC's Technology Committee, applying digital systems to club operations, member management, and student entrepreneurship programs.",
-        "vi": "Hoạt động tại Ban Công nghệ của CLB Nhà Khởi nghiệp Trẻ (NJEC), ứng dụng hệ thống số vào vận hành câu lạc bộ, quản lý thành viên và chương trình khởi nghiệp."
-      },
-      "detailedDescription": {
-        "en": "As a specialist member of the Technology Committee at NJEC (Young Entrepreneurs Club), I help build and operate internal digital tools for member management, activity tracking, and training programs. My work connects Information Systems practice with day-to-day student organization workflows.",
-        "vi": "Với tư cách Thành viên Ban Công nghệ tại CLB Nhà Khởi nghiệp Trẻ (NJEC), tôi tham gia xây dựng và vận hành công cụ số phục vụ quản lý thành viên, theo dõi hoạt động và hỗ trợ các chương trình tập huấn, khởi nghiệp của câu lạc bộ."
-      },
-      "responsibilities": [
-        {
-          "en": "Co-develop and structure the NJEC Member Portal for managing club members, participation history, and operational workflows.",
-          "vi": "Tham gia xây dựng và chuẩn hóa Cổng thông tin thành viên NJEC phục vụ quản lý hồ sơ thành viên, lịch sử tham gia và luồng vận hành."
-        },
-        {
-          "en": "Support internal digital infrastructure and translate manual club coordination tasks into structured processes.",
-          "vi": "Hỗ trợ hạ tầng công nghệ nội bộ, chuyển hóa các quy trình phối hợp thủ công thành luồng vận hành có cấu trúc."
-        },
-        {
-          "en": "Provide technical and operational support for club training sessions and entrepreneurship community initiatives.",
-          "vi": "Hỗ trợ kỹ thuật và công tác tổ chức cho các đợt tập huấn câu lạc bộ và hoạt động cộng đồng khởi nghiệp."
-        }
-      ],
-      "contributions": [
-        {
-          "id": "njec-contrib-member-portal",
-          "title": {
-            "en": "NJEC Member Portal",
-            "vi": "Cổng thông tin thành viên NJEC"
-          },
-          "subtitle": {
-            "en": "Digitalizing club member operations",
-            "vi": "Số hóa hoạt động quản lý thành viên"
-          },
-          "description": {
-            "en": "Contributed to an internal system supporting member management, activities, achievements, and participation history for NJEC.",
-            "vi": "Tham gia xây dựng hệ thống nội bộ hỗ trợ quản lý thành viên, hoạt động, thành tích và lịch sử tham gia của NJEC."
-          },
-          "evidence": ["Member management", "Activity history", "Operational workflow"]
-        },
-        {
-          "id": "njec-contrib-tech-ops",
-          "title": {
-            "en": "Technology Operations & Training Support",
-            "vi": "Vận hành Công nghệ & Hỗ trợ Tập huấn"
-          },
-          "subtitle": {
-            "en": "Supporting club infrastructure and July 2026 training",
-            "vi": "Hỗ trợ hạ tầng số và chương trình tập huấn tháng 07/2026"
-          },
-          "description": {
-            "en": "Supported internal technology needs and club training programs in early July 2026.",
-            "vi": "Hỗ trợ nhu cầu công nghệ nội bộ và các chương trình tập huấn của NJEC vào đầu tháng 07/2026."
-          },
-          "evidence": ["July 2026 Training Support", "Process Structuring"]
-        }
-      ],
-      "relatedProjects": ["senova"],
-      "relatedActivityIds": [
-        "journey-njec-training-2026-07",
-        "journey-joined-njec-2025"
-      ],
-      "relatedAwardIds": ["recognition-njec-tech-contribution"],
-      "coverImage": "media-njec-member-portal",
-      "galleryImages": [
-        "media-njec-member-portal",
-        "media-njec-activity-training-2026"
-      ],
-      "evidenceLinks": [],
-      "visibility": "public",
-      "verificationStatus": "verified"
-    },
     {
       "id": "niic-platform-technical-lead",
       "title": {
@@ -113,46 +24,46 @@
       "endDate": null,
       "isCurrent": true,
       "shortDescription": {
-        "en": "Technical Lead responsible for system direction, domain/identity modeling, and engineering coordination for the digital platform of NTTU Innovation & Incubation Center.",
-        "vi": "Phụ trách định hướng kỹ thuật, mô hình hóa định danh/nghiệp vụ và điều phối phát triển hệ thống số cho Trung tâm Sáng tạo và Ươm tạo Khởi nghiệp NTTU."
+        "en": "Technical Lead responsible for system architecture, domain and RBAC boundaries, and engineering coordination for NIIC's multi-surface platform.",
+        "vi": "Phụ trách định hướng kiến trúc hệ thống, phân quyền RBAC đa phân hệ và điều phối phát triển nền tảng số cho Trung tâm Sáng tạo và Ươm tạo Khởi nghiệp NTTU."
       },
       "detailedDescription": {
-        "en": "Leading technical coordination and architecture for the NIIC digital ecosystem in a 2-member engineering team. Rather than duplicating the technical case study here, this role record focuses on organizational responsibility: translating institutional competition and incubation workflows into sustainable software boundaries.",
-        "vi": "Đảm nhiệm vai trò dẫn dắt kỹ thuật và điều phối phát triển trong nhóm 2 thành viên cho hệ sinh thái số của NIIC. Thay vì lặp lại nội dung kỹ thuật của dự án, mục vai trò này ghi nhận trách nhiệm tổ chức: chuyển hóa quy trình vận hành cuộc thi, hội đồng chấm thi và ươm tạo khởi nghiệp của trung tâm thành hệ thống vận hành thực tế."
+        "en": "Leading technical delivery in a 2-member engineering team for the NIIC digital ecosystem. Responsible for translating competition and incubation workflows into software boundaries, database migrations, and production edge deployments at nttu.startup.niic.vn.",
+        "vi": "Đảm nhận vai trò dẫn dắt kỹ thuật trong nhóm 2 thành viên cho hệ sinh thái số của NIIC. Chịu trách nhiệm chuyển hóa quy trình tổ chức cuộc thi và ươm tạo thành kiến trúc phần mềm, quản lý database migration và triển khai vận hành thực tế tại nttu.startup.niic.vn."
       },
       "responsibilities": [
         {
-          "en": "Translate institutional requirements from NIIC into domain boundaries, role assignments, and release phases.",
-          "vi": "Chuyển hóa nhu cầu nghiệp vụ của Trung tâm NIIC thành ranh giới domain, phân công vai trò và lộ trình triển khai."
+          "en": "Translate institutional requirements from NIIC into domain boundaries, database models, and release milestones.",
+          "vi": "Chuyển hóa nhu cầu nghiệp vụ của Trung tâm NIIC thành ranh giới domain, mô hình dữ liệu và lộ trình phát hành."
         },
         {
-          "en": "Coordinate technical standards, code ownership, and production operations across the 2-member development team.",
-          "vi": "Điều phối tiêu chuẩn kỹ thuật, phân chia hạng mục phát triển và vận hành hạ tầng trong nhóm 2 thành viên."
+          "en": "Coordinate technical standards, code ownership, and deployment operations across the 2-member engineering team.",
+          "vi": "Điều phối tiêu chuẩn kỹ thuật, phân chia đầu việc phát triển và vận hành hạ tầng triển khai trong nhóm 2 thành viên."
         }
       ],
       "contributions": [
         {
           "id": "niic-org-coordination",
           "title": {
-            "en": "Institutional Digital Transformation",
-            "vi": "Số hóa Quy trình Vận hành Cuộc thi & Ươm tạo"
+            "en": "Competition Operations Digitalization",
+            "vi": "Số hóa Vận hành Cuộc thi Khởi nghiệp"
           },
           "subtitle": {
-            "en": "Bridging center operations and software execution",
-            "vi": "Kết nối nghiệp vụ trung tâm với thực thi phần mềm"
+            "en": "Bridging incubator workflows with production software",
+            "vi": "Kết nối nghiệp vụ ươm tạo với thực thi phần mềm"
           },
           "description": {
-            "en": "Established the operational platform at nttu.startup.niic.vn; full architectural details are documented in the dedicated NIIC Platform Case Study.",
-            "vi": "Đưa không gian đổi mới sáng tạo đi vào hoạt động tại nttu.startup.niic.vn; chi tiết kiến trúc kỹ thuật được trình bày riêng tại Case Study NIIC Platform."
+            "en": "Established the live platform at nttu.startup.niic.vn with 8 application packages, blind scoring workflows, and PostgreSQL authority.",
+            "vi": "Đưa không gian đổi mới sáng tạo đi vào vận hành thực tế tại nttu.startup.niic.vn với 8 phân hệ ứng dụng, chấm thi ẩn danh và dữ liệu chuẩn PostgreSQL."
           },
-          "evidence": ["Technical Coordination", "Production Operations"]
+          "evidence": ["System Architecture", "OpenAPI Specifications", "Production Edge Deployment"]
         }
       ],
       "relatedProjects": ["niic-platform"],
       "relatedActivityIds": ["journey-niic-platform-lead-2026"],
-      "relatedAwardIds": ["recognition-niic-production-launch-2026"],
+      "relatedAwardIds": ["recognition-it-challenge-2026"],
       "coverImage": "media-niic-hero",
-      "galleryImages": ["media-niic-hero"],
+      "galleryImages": ["media-niic-hero", "media-niic-architecture"],
       "evidenceLinks": [
         {
           "label": {
@@ -164,6 +75,215 @@
           "visibility": "public"
         }
       ],
+      "visibility": "public",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "njec-technology-committee",
+      "title": {
+        "en": "Technology Committee Member",
+        "vi": "Thành viên Ban Công nghệ"
+      },
+      "organization": {
+        "en": "NJEC — Young Entrepreneurs Club",
+        "vi": "Câu lạc bộ Nhà Khởi nghiệp Trẻ — NJEC"
+      },
+      "organizationShort": "NJEC",
+      "organizationLogo": null,
+      "category": "leadership-organizations",
+      "roleType": "specialist",
+      "startDate": "2025",
+      "startDateNote": null,
+      "endDate": null,
+      "isCurrent": true,
+      "shortDescription": {
+        "en": "Contributing to NJEC's Technology Committee since 2025, applying digital systems to club operations, member records, and entrepreneurship programs.",
+        "vi": "Hoạt động tại Ban Công nghệ của CLB Nhà Khởi nghiệp Trẻ (NJEC) từ năm 2025, ứng dụng hệ thống số vào quản lý thành viên, vận hành câu lạc bộ và chương trình khởi nghiệp."
+      },
+      "detailedDescription": {
+        "en": "As a specialist member of the Technology Committee at NJEC, I co-develop internal digital tools for member records, activity tracking, and training logistics. My work bridges Information Systems practice with student organization workflows.",
+        "vi": "Với tư cách Thành viên Ban Công nghệ tại CLB Nhà Khởi nghiệp Trẻ (NJEC), tôi tham gia xây dựng và vận hành công cụ số phục vụ quản lý thành viên, theo dõi hoạt động và hỗ trợ kỹ thuật cho các chương trình tập huấn của câu lạc bộ."
+      },
+      "responsibilities": [
+        {
+          "en": "Co-develop and structure the NJEC Member Portal for managing club member records, participation histories, and workflows.",
+          "vi": "Tham gia xây dựng và chuẩn hóa Cổng thông tin thành viên NJEC phục vụ quản lý hồ sơ thành viên, lịch sử tham gia và luồng vận hành."
+        },
+        {
+          "en": "Provide technical and logistical support for club training sessions and youth entrepreneurship initiatives.",
+          "vi": "Hỗ trợ kỹ thuật và công tác hậu cần cho các đợt tập huấn câu lạc bộ và hoạt động cộng đồng khởi nghiệp."
+        }
+      ],
+      "contributions": [
+        {
+          "id": "njec-contrib-member-portal",
+          "title": {
+            "en": "NJEC Member Portal",
+            "vi": "Cổng thông tin thành viên NJEC"
+          },
+          "subtitle": {
+            "en": "Digitalizing club member operations",
+            "vi": "Số hóa hoạt động quản lý thành viên"
+          },
+          "description": {
+            "en": "Contributed to an internal system supporting member records, activities, and participation tracking for NJEC.",
+            "vi": "Tham gia xây dựng hệ thống nội bộ hỗ trợ quản lý hồ sơ thành viên, hoạt động và theo dõi lịch sử tham gia của NJEC."
+          },
+          "evidence": ["Member management", "Activity history", "Operational workflow"]
+        }
+      ],
+      "relatedProjects": ["senova"],
+      "relatedActivityIds": [
+        "journey-njec-training-2026-07",
+        "journey-joined-njec-2025"
+      ],
+      "relatedAwardIds": ["award-calmora-startup-2026"],
+      "coverImage": "media-senova-hero",
+      "galleryImages": ["media-senova-hero"],
+      "evidenceLinks": [],
+      "visibility": "public",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "freelance-fullstack-engineer",
+      "title": {
+        "en": "Freelance Full-Stack Developer",
+        "vi": "Lập trình viên Full-Stack Freelance"
+      },
+      "organization": {
+        "en": "Independent Client & Freelance Engagements",
+        "vi": "Hợp đồng Freelance & Dự án Khách hàng Độc lập"
+      },
+      "organizationShort": "FREELANCE",
+      "organizationLogo": null,
+      "category": "professional-technical",
+      "roleType": "specialist",
+      "startDate": "2026",
+      "startDateNote": null,
+      "endDate": null,
+      "isCurrent": true,
+      "shortDescription": {
+        "en": "Delivering production web solutions, responsive frontend architectures, and edge deployments for academic clients and independent partners.",
+        "vi": "Cung cấp giải pháp web hoàn chỉnh, kiến trúc frontend tương thích và triển khai edge computing cho khách hàng học thuật và đối tác độc lập."
+      },
+      "detailedDescription": {
+        "en": "Providing contract-based software development specializing in modern Next.js App Router, TypeScript, and Cloudflare Workers infrastructure. Delivered the complete academic portfolio platform redesign for Prof. Dr. Hiram Ting, ensuring responsive performance and strict data model validation.",
+        "vi": "Cung cấp dịch vụ phát triển phần mềm theo hợp đồng chuyên sâu về Next.js App Router, TypeScript và hạ tầng Cloudflare Workers. Thực hiện tái cấu trúc thành công website portfolio học thuật cho GS. TS. Hiram Ting, bảo đảm hiệu năng tối ưu và xác thực mô hình dữ liệu chặt chẽ."
+      },
+      "responsibilities": [
+        {
+          "en": "Architect frontend applications, content data models, and automated deployment pipelines.",
+          "vi": "Thiết kế kiến trúc frontend, mô hình dữ liệu nội dung và pipeline triển khai tự động."
+        },
+        {
+          "en": "Ensure mobile responsiveness, accessibility standards, and clean code handoffs.",
+          "vi": "Bảo đảm tính tương thích thiết bị di động, chuẩn tiếp cận và quy trình bàn giao mã nguồn rõ ràng."
+        }
+      ],
+      "contributions": [
+        {
+          "id": "freelance-hiram-ting",
+          "title": {
+            "en": "Academic Portfolio Architecture",
+            "vi": "Kiến trúc Nền tảng Portfolio Học thuật"
+          },
+          "subtitle": {
+            "en": "Next.js 16 + Cloudflare Workers edge deployment",
+            "vi": "Next.js 16 + Triển khai edge trên Cloudflare Workers"
+          },
+          "description": {
+            "en": "Engineered production platform redesign for Prof. Dr. Hiram Ting, migrating legacy frontend to a statically verified TypeScript model.",
+            "vi": "Tái cấu trúc thành công website học thuật cho GS. TS. Hiram Ting, chuyển đổi giao diện cũ sang mô hình TypeScript được xác thực tĩnh."
+          },
+          "evidence": ["Next.js 16 App Router", "Cloudflare OpenNext", "TypeScript Validation"]
+        }
+      ],
+      "relatedProjects": ["hiramting-portfolio"],
+      "relatedActivityIds": [],
+      "relatedAwardIds": [],
+      "coverImage": "media-hiramting-hero",
+      "galleryImages": ["media-hiramting-hero"],
+      "evidenceLinks": [
+        {
+          "label": {
+            "en": "Client Project Repository",
+            "vi": "Kho mã nguồn Dự án Khách hàng"
+          },
+          "url": "https://github.com/nmtrucworking/hiramting-portfolio",
+          "type": "repository",
+          "visibility": "public"
+        }
+      ],
+      "visibility": "public",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "community-student-innovation-volunteer",
+      "title": {
+        "en": "Student Innovation & Community Collaborator",
+        "vi": "Thành viên & Cộng tác viên Hoạt động Cộng đồng Sinh viên"
+      },
+      "organization": {
+        "en": "Student Entrepreneurship & Academic Programs",
+        "vi": "Các Chương trình Khởi nghiệp, Học thuật & Cộng đồng Sinh viên"
+      },
+      "organizationShort": "COMMUNITY",
+      "organizationLogo": null,
+      "category": "community-volunteering",
+      "roleType": "membership",
+      "startDate": "2024",
+      "startDateNote": null,
+      "endDate": null,
+      "isCurrent": true,
+      "shortDescription": {
+        "en": "Participating in academic hackathons, university student competitions, and youth community volunteer initiatives.",
+        "vi": "Tham gia các kỳ thi học thuật, cuộc thi đổi mới sáng tạo sinh viên và hoạt động tình nguyện xã hội cộng đồng."
+      },
+      "detailedDescription": {
+        "en": "Actively participates as a collaborator, competitor, and volunteer in university student initiatives—including achieving Consolation Prize in Gen A.I. Innovation Competition 2025, High Achievement in Khoanh Khac IT 2024, and earning a Certificate of Merit for the Trung Thu Trao Em 2026 program.",
+        "vi": "Tích cực tham gia với tư cách thí sinh, cộng tác viên kỹ thuật và tình nguyện viên trong các phong trào sinh viên — bao gồm đạt Giải Khuyến khích Cuộc thi Sáng tạo với Gen A.I. 2025, Thành tích cao trong Khoảnh khắc IT 2024 và nhận Giấy khen cho công tác tổ chức Trung thu trao em 2026."
+      },
+      "responsibilities": [
+        {
+          "en": "Collaborate in student hackathon teams and apply Information Systems techniques to academic sprints.",
+          "vi": "Phối hợp trong các nhóm thi học thuật và ứng dụng kiến thức Hệ thống Thông tin vào giải quyết bài toán."
+        },
+        {
+          "en": "Contribute logistical and technical support for community social welfare and youth initiatives.",
+          "vi": "Hỗ trợ công tác hậu cần và kỹ thuật cho các hoạt động an sinh xã hội và phong trào thanh niên."
+        }
+      ],
+      "contributions": [
+        {
+          "id": "community-hackathon-coordination",
+          "title": {
+            "en": "Competitions & Community Social Action",
+            "vi": "Thi Học thuật & Hoạt động Xã hội Cộng đồng"
+          },
+          "subtitle": {
+            "en": "Demonstrated academic engagement and community service",
+            "vi": "Gắn kết học tập chuyên môn với trách nhiệm cộng đồng"
+          },
+          "description": {
+            "en": "Achieved university-level competition recognitions in Gen A.I. and Khoanh Khac IT, and supported community action in An Ninh commune.",
+            "vi": "Đạt các thành tích cấp trường tại Cuộc thi Sáng tạo với Gen A.I., Khoảnh khắc IT và tham gia hoạt động xã hội tại xã An Ninh."
+          },
+          "evidence": ["Gen A.I. Consolation Prize 2025", "Khoanh Khac IT 2024", "Trung Thu Trao Em 2026 Giấy Khen"]
+        }
+      ],
+      "relatedProjects": ["vocelune"],
+      "relatedActivityIds": [
+        "journey-njec-training-2026-07",
+        "journey-information-systems-education"
+      ],
+      "relatedAwardIds": [
+        "merit-trung-thu-2026",
+        "award-genai-innovation-2025",
+        "recognition-kkit-2024"
+      ],
+      "coverImage": "media-cert-trung-thu-2026",
+      "galleryImages": ["media-cert-trung-thu-2026"],
+      "evidenceLinks": [],
       "visibility": "public",
       "verificationStatus": "verified"
     },
@@ -183,27 +303,23 @@
       "roleType": "membership",
       "startDate": null,
       "startDateNote": {
-        "en": "Confirmed membership — exact admission date & party cell details managed under owner privacy settings",
-        "vi": "Đã xác nhận tư cách Đảng viên — ngày kết nạp chính xác và thông tin chi bộ được quản lý theo chế độ riêng tư của chủ sở hữu"
+        "en": "Confirmed membership — managed under owner privacy settings",
+        "vi": "Đã xác nhận tư cách Đảng viên — quản lý theo chế độ riêng tư của chủ sở hữu"
       },
       "endDate": null,
       "isCurrent": true,
       "shortDescription": {
-        "en": "Confirmed political and civic membership in the Communist Party of Vietnam. Presented strictly as a civic/political membership, distinct from executive or technical leadership positions.",
-        "vi": "Tư cách Đảng viên Đảng Cộng sản Việt Nam đã được xác nhận. Được trình bày đúng tính chất là tư cách thành viên chính trị - xã hội, tách biệt rõ với các chức danh điều hành hoặc lãnh đạo chuyên môn."
+        "en": "Confirmed political and civic membership. Kept private by default on professional recruitment portfolio.",
+        "vi": "Tư cách Đảng viên chính trị - xã hội đã xác nhận. Mặc định bảo mật trên website tuyển dụng chuyên môn."
       },
       "detailedDescription": {
-        "en": "Admitted as a member of the Communist Party of Vietnam, maintaining civic responsibility, ethical discipline, and constructive engagement in academic and community environments. Official decision numbers, party card identifiers, and internal party cell records are not published on the public web.",
-        "vi": "Được kết nạp vào Đảng Cộng sản Việt Nam, thực hiện trách nhiệm công dân, rèn luyện phẩm chất đạo đức và đóng góp tích cực trong môi trường học thuật cũng như hoạt động cộng đồng. Số thẻ Đảng, số quyết định kết nạp và hồ sơ sinh hoạt chi bộ nội bộ không công khai trên môi trường mạng."
+        "en": "Civic membership record managed under owner privacy controls.",
+        "vi": "Hồ sơ tư cách Đảng viên được quản lý bảo mật theo chế độ riêng tư của chủ sở hữu."
       },
       "responsibilities": [
         {
-          "en": "Uphold civic responsibility, academic integrity, and discipline in study, technical work, and community service.",
-          "vi": "Giữ gìn trách nhiệm công dân, sự chuẩn mực trong học tập, lao động chuyên môn và hoạt động đóng góp cộng đồng."
-        },
-        {
-          "en": "Participate in grassroots organizational activities and youth/student movements in accordance with regulations.",
-          "vi": "Tham gia sinh hoạt định kỳ và đồng hành cùng các phong trào học thuật, khởi nghiệp, tình nguyện của sinh viên theo quy định."
+          "en": "Uphold civic responsibility and academic integrity.",
+          "vi": "Giữ gìn trách nhiệm công dân và chuẩn mực học thuật."
         }
       ],
       "contributions": [
@@ -214,88 +330,23 @@
             "vi": "Trách nhiệm Công dân & Chuẩn mực Học thuật"
           },
           "subtitle": {
-            "en": "Verified membership status with privacy-first disclosure",
-            "vi": "Xác nhận tư cách thành viên với cơ chế kiểm soát quyền riêng tư"
+            "en": "Privacy-protected record",
+            "vi": "Hồ sơ bảo mật quyền riêng tư"
           },
           "description": {
-            "en": "Combines political and civic responsibility with practical contributions to student innovation ecosystems and academic research.",
-            "vi": "Gắn kết trách nhiệm của người Đảng viên trẻ với đóng góp thiết thực trong hệ sinh thái đổi mới sáng tạo sinh viên và học thuật."
+            "en": "Combines civic responsibility with practical contributions to academic learning.",
+            "vi": "Gắn kết trách nhiệm công dân với nỗ lực học tập chuyên môn."
           },
-          "evidence": ["Confirmed Membership Status", "Privacy-Protected Record"]
+          "evidence": ["Confirmed Membership Status"]
         }
       ],
       "relatedProjects": [],
       "relatedActivityIds": ["journey-cpv-membership-milestone"],
-      "relatedAwardIds": ["recognition-cpv-civic-admission"],
+      "relatedAwardIds": [],
       "coverImage": "media-cpv-admission-archive",
       "galleryImages": ["media-cpv-admission-archive"],
       "evidenceLinks": [],
-      "visibility": "public",
-      "verificationStatus": "partial-pending-documents"
-    },
-    {
-      "id": "community-student-innovation-volunteer",
-      "title": {
-        "en": "Student Innovation & Community Collaborator",
-        "vi": "Thành viên & Cộng tác viên Hoạt động Cộng đồng Sinh viên"
-      },
-      "organization": {
-        "en": "Student Entrepreneurship & Academic Programs",
-        "vi": "Các Chương trình Khởi nghiệp, Học thuật & Cộng đồng Sinh viên"
-      },
-      "organizationShort": "COMMUNITY",
-      "organizationLogo": null,
-      "category": "community-volunteering",
-      "roleType": "membership",
-      "startDate": "2025",
-      "startDateNote": null,
-      "endDate": null,
-      "isCurrent": true,
-      "shortDescription": {
-        "en": "Participating in and supporting student training programs, academic hackathons, and community technology initiatives.",
-        "vi": "Tham gia hỗ trợ các đợt tập huấn kỹ năng, cuộc thi học thuật sinh viên và hoạt động kết nối công nghệ cộng đồng."
-      },
-      "detailedDescription": {
-        "en": "Actively participates as a supporter, team coordinator, and community member in student activities—including supporting NJEC training programs in July 2026 and coordinating a 3-member student hackathon team in 2025.",
-        "vi": "Tích cực tham gia với tư cách thành viên hỗ trợ kỹ thuật, điều phối nhóm và cộng tác viên trong các hoạt động sinh viên — bao gồm hỗ trợ đợt tập huấn NJEC tháng 07/2026 và điều phối nhóm 3 thành viên tham gia Hackathon sinh viên năm 2025."
-      },
-      "responsibilities": [
-        {
-          "en": "Assist in organizing and supporting training sessions and operational logistics for student clubs.",
-          "vi": "Hỗ trợ công tác tổ chức, hậu cần kỹ thuật và vận hành cho các buổi tập huấn của câu lạc bộ sinh viên."
-        },
-        {
-          "en": "Collaborate with peers across disciplines during student hackathons and innovation workshops.",
-          "vi": "Phối hợp liên ngành cùng sinh viên các mảng kỹ thuật và kinh doanh trong các kỳ hackathon và chương trình đổi mới sáng tạo."
-        }
-      ],
-      "contributions": [
-        {
-          "id": "community-hackathon-coordination",
-          "title": {
-            "en": "Training & Hackathon Coordination",
-            "vi": "Hỗ trợ Tập huấn & Điều phối Nhóm Thi Học thuật"
-          },
-          "subtitle": {
-            "en": "Community engagement & peer collaboration",
-            "vi": "Đồng hành cùng phong trào học thuật và khởi nghiệp sinh viên"
-          },
-          "description": {
-            "en": "Coordinated a 3-member student hackathon team in 2025 and supported NJEC training operations in July 2026.",
-            "vi": "Điều phối nhóm 3 thành viên tham gia Hackathon năm 2025 và hỗ trợ vận hành đợt tập huấn NJEC tháng 07/2026."
-          },
-          "evidence": ["July 2026 Training Support", "2025 Student Hackathon"]
-        }
-      ],
-      "relatedProjects": ["vocelune"],
-      "relatedActivityIds": [
-        "journey-njec-training-2026-07"
-      ],
-      "relatedAwardIds": ["participation-university-ai-hackathon-2024"],
-      "coverImage": "media-njec-activity-training-2026",
-      "galleryImages": ["media-njec-activity-training-2026"],
-      "evidenceLinks": [],
-      "visibility": "public",
+      "visibility": "private",
       "verificationStatus": "verified"
     }
   ]

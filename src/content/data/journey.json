@@ -2,15 +2,151 @@
   "$schema": "../schemas/journey.schema.json",
   "items": [
     {
+      "id": "journey-siev-2026",
+      "slug": "siev-2026-scientific-conference-presentation",
+      "category": "academic",
+      "year": 2026,
+      "dateDisplay": {
+        "en": "October 2026",
+        "vi": "Tháng 10/2026"
+      },
+      "sortOrder": 1,
+      "title": {
+        "en": "Presented Multi-Objective Ambulance Dispatch Research at SIEV 2026",
+        "vi": "Báo cáo Đề tài Điều phối Xe Cấp cứu Đa mục tiêu tại Hội thảo SIEV 2026"
+      },
+      "organization": {
+        "en": "Nguyen Tat Thanh University — SIEV 2026 Scientific Conference",
+        "vi": "Trường Đại học Nguyễn Tất Thành — Hội thảo Khoa học SIEV-2026"
+      },
+      "role": {
+        "en": "Lead Research Presenter",
+        "vi": "Báo cáo viên Nghiên cứu Chính"
+      },
+      "roleType": "specialist",
+      "isCurrent": false,
+      "summary": {
+        "en": "Presented research on multi-objective optimization of electric ambulance dispatch considering urgency, transit time, medical reception capacity, and energy status at the SIEV-2026 Scientific Conference.",
+        "vi": "Báo cáo đề tài nghiên cứu tối ưu đa mục tiêu điều phối xe cấp cứu điện dựa trên mức độ khẩn cấp, thời gian di chuyển, khả năng tiếp nhận y tế và trạng thái năng lượng tại Hội thảo Khoa học SIEV-2026."
+      },
+      "overview": {
+        "en": "On October 15, 2026, Nguyen Tat Thanh University hosted the SIEV-2026 Scientific Conference on Intellectual Property and Commercialization. I had the privilege of presenting peer-reviewed research before the sub-committee session, defending the mathematical formulation and optimization logic for electric emergency vehicles.",
+        "vi": "Ngày 15/10/2026, Trường ĐH Nguyễn Tất Thành tổ chức Hội thảo Khoa học SIEV-2026 về Sở hữu trí tuệ và Thương mại hóa. Tôi đã vinh dự trình bày bài báo cáo nghiên cứu trước Phiên Tiểu ban chuyên môn, bảo vệ mô hình toán học và thuật toán điều phối xe cấp cứu điện."
+      },
+      "personalRoleDetail": {
+        "en": "Author and presenter responsible for mathematical problem formulation, dispatch algorithm modeling, and sub-committee defense.",
+        "vi": "Tác giả chính và báo cáo viên chịu trách nhiệm xây dựng mô hình toán, thuật toán điều phối và thuyết trình bảo vệ trước hội đồng tiểu ban."
+      },
+      "executedWork": [
+        {
+          "en": "Formulated multi-objective dispatch constraints balancing emergency urgency, travel duration, hospital capacity, and vehicle battery state.",
+          "vi": "Xây dựng hàm mục tiêu và các ràng buộc đa biến kết hợp mức độ khẩn cấp, thời gian di chuyển, tải tiếp nhận của bệnh viện và dung lượng pin xe."
+        },
+        {
+          "en": "Presented findings and defended computational feasibility before university faculty and researchers.",
+          "vi": "Trình bày kết quả nghiên cứu và bảo vệ tính khả thi tính toán trước các nhà khoa học và giảng viên tại hội thảo."
+        }
+      ],
+      "outcomesAndImpact": [
+        {
+          "en": "Awarded official Presentation Certificate signed by University Rector Assoc. Prof. Dr. Nguyen Kim Hong.",
+          "vi": "Được cấp Giấy chứng nhận báo cáo khoa học chính thức do Hiệu trưởng PGS. TS. Nguyễn Kim Hồng ký duyệt."
+        }
+      ],
+      "verifiedMetrics": [],
+      "coverImage": "media-cert-siev-2026",
+      "galleryImages": ["media-cert-siev-2026"],
+      "evidenceLinks": [],
+      "tags": ["SIEV 2026", "Scientific Research", "Optimization", "Information Systems"],
+      "relatedRoleIds": ["niic-platform-technical-lead"],
+      "relatedProjectIds": ["recobridge"],
+      "relatedAwardIds": ["recognition-siev-2026"],
+      "visibility": "public",
+      "hasDetailedView": true
+    },
+    {
+      "id": "journey-niic-platform-lead-2026",
+      "slug": "niic-platform-technical-leadership-2026",
+      "category": "leadership",
+      "year": 2026,
+      "dateDisplay": {
+        "en": "2026 — Present",
+        "vi": "2026 — Hiện tại"
+      },
+      "sortOrder": 2,
+      "title": {
+        "en": "Assumed Technical Lead Role for NIIC Digital Ecosystem",
+        "vi": "Đảm nhận Vai trò Technical Lead Nền tảng Số NIIC"
+      },
+      "organization": {
+        "en": "NTTU Innovation & Incubation Center (NIIC)",
+        "vi": "Trung tâm Sáng tạo và Ươm tạo Khởi nghiệp NTTU (NIIC)"
+      },
+      "role": {
+        "en": "Lead Developer & Technical Lead",
+        "vi": "Lead Developer & Technical Lead"
+      },
+      "roleType": "leadership",
+      "isCurrent": true,
+      "summary": {
+        "en": "Stepped into technical leadership at NIIC, coordinating a 2-member engineering team to design, build, and deploy the institutional competition and incubation operations platform.",
+        "vi": "Đảm nhận vai trò dẫn dắt kỹ thuật tại NIIC, điều phối nhóm phát triển 2 thành viên thiết kế, xây dựng và đưa vào vận hành nền tảng số quản lý cuộc thi và ươm tạo khởi nghiệp."
+      },
+      "overview": {
+        "en": "This milestone marks my transition into leading an institutional production system for NTTU Innovation & Incubation Center. Rather than an employment position, this role represents project-level technical ownership: translating institutional workflows into a sustainable, multi-surface software architecture operating at nttu.startup.niic.vn.",
+        "vi": "Cột mốc này đánh dấu bước chuyển mình quan trọng sang đảm nhận trách nhiệm kỹ thuật cho hệ thống vận hành thực tế của Trung tâm NIIC. Đây là vai trò dẫn dắt dự án chuyên môn: chuyển hóa quy trình ươm tạo và cuộc thi thành kiến trúc phần mềm đa phân hệ vận hành tại nttu.startup.niic.vn."
+      },
+      "personalRoleDetail": {
+        "en": "Lead Developer coordinating requirements with center stakeholders, defining domain boundaries, and directing full-stack delivery.",
+        "vi": "Lead Developer trực tiếp làm việc với các bên liên quan tại trung tâm, thiết kế ranh giới domain và điều phối triển khai full-stack."
+      },
+      "executedWork": [
+        {
+          "en": "Designed Turborepo monorepo architecture connecting 8 application surfaces with centralized NestJS API.",
+          "vi": "Xây dựng kiến trúc Turborepo monorepo kết nối 8 phân hệ ứng dụng với NestJS API trung tâm."
+        },
+        {
+          "en": "Modeled PostgreSQL schema and blind-review RBAC boundaries for competition judges and administrators.",
+          "vi": "Thiết kế mô hình cơ sở dữ liệu PostgreSQL và cơ chế phân quyền chấm thi ẩn danh cho giám khảo và ban tổ chức."
+        }
+      ],
+      "outcomesAndImpact": [
+        {
+          "en": "Successfully brought the NIIC platform to live operations at nttu.startup.niic.vn supporting university startup initiatives.",
+          "vi": "Đưa thành công nền tảng NIIC vào vận hành trực tuyến tại nttu.startup.niic.vn phục vụ phong trào khởi nghiệp sinh viên."
+        }
+      ],
+      "verifiedMetrics": [],
+      "coverImage": "media-niic-hero",
+      "galleryImages": ["media-niic-hero", "media-niic-architecture"],
+      "evidenceLinks": [
+        {
+          "label": {
+            "en": "Live NIIC Innovation Space",
+            "vi": "Không gian Đổi mới Sáng tạo NIIC"
+          },
+          "url": "https://nttu.startup.niic.vn",
+          "type": "live",
+          "visibility": "public"
+        }
+      ],
+      "tags": ["NIIC", "Technical Lead", "Production", "System Architecture"],
+      "relatedRoleIds": ["niic-platform-technical-lead"],
+      "relatedProjectIds": ["niic-platform"],
+      "relatedAwardIds": ["recognition-it-challenge-2026"],
+      "visibility": "public",
+      "hasDetailedView": true
+    },
+    {
       "id": "journey-njec-training-2026-07",
       "slug": "njec-training-support-2026",
       "category": "events",
       "year": 2026,
       "dateDisplay": {
         "en": "July 2026",
-        "vi": "Đầu tháng 07/2026"
+        "vi": "Tháng 07/2026"
       },
-      "sortOrder": 1,
+      "sortOrder": 3,
       "title": {
         "en": "NJEC Club Operations & Training Program Support",
         "vi": "Hỗ trợ Chương trình Tập huấn & Vận hành CLB NJEC"
@@ -31,11 +167,11 @@
       },
       "overview": {
         "en": "In early July 2026, NJEC organized training activities to strengthen member capabilities and operational readiness. As a member of the Technology Committee, I supported the preparation, technical logistics, and structured workflow execution for the training sessions.",
-        "vi": "Đầu tháng 07/2026, CLB Nhà Khởi nghiệp Trẻ (NJEC) triển khai đợt tập huấn nhằm nâng cao năng lực thành viên và chuẩn hóa quy trình hoạt động. Với vai trò Thành viên Ban Công nghệ, tôi tham gia hỗ trợ công tác chuẩn bị, hậu cần kỹ thuật và điều phối luồng vận hành cho chương trình."
+        "vi": "Đầu tháng 07/2026, CLB Nhà Khởi nghiệp Trẻ (NJEC) triển khai đợt tập huấn nâng cao năng lực thành viên. Với vai trò Thành viên Ban Công nghệ, tôi tham gia hỗ trợ công tác chuẩn bị, hậu cần kỹ thuật và điều phối luồng vận hành cho chương trình."
       },
       "personalRoleDetail": {
-        "en": "Acted as a Technology Committee specialist supporting training readiness, digital materials coordination, and club operational workflows.",
-        "vi": "Đảm nhận vai trò thành viên chuyên môn thuộc Ban Công nghệ, hỗ trợ kỹ thuật, tài liệu số và quy trình vận hành trong khuôn khổ đợt tập huấn."
+        "en": "Technology Committee specialist supporting digital materials coordination and operational workflows.",
+        "vi": "Thành viên chuyên môn Ban Công nghệ hỗ trợ tài liệu số và quy trình vận hành trong khuôn khổ đợt tập huấn."
       },
       "executedWork": [
         {
@@ -49,91 +185,81 @@
       ],
       "outcomesAndImpact": [
         {
-          "en": "Contributed to smooth execution of NJEC's July 2026 training activities and reinforced structured digital record-keeping within the club.",
-          "vi": "Góp phần đảm bảo chương trình tập huấn tháng 07/2026 của NJEC diễn ra thông suốt và củng cố quy trình lưu trữ hoạt động có cấu trúc."
+          "en": "Contributed to smooth execution of NJEC's training activities and reinforced structured digital record-keeping.",
+          "vi": "Góp phần bảo đảm chương trình tập huấn của NJEC diễn ra thông suốt và củng cố việc lưu trữ dữ liệu có cấu trúc."
         }
       ],
       "verifiedMetrics": [],
-      "coverImage": "media-njec-activity-training-2026",
-      "galleryImages": ["media-njec-activity-training-2026"],
+      "coverImage": "media-cert-trung-thu-2026",
+      "galleryImages": ["media-cert-trung-thu-2026"],
       "evidenceLinks": [],
       "tags": ["NJEC", "Training", "Club Operations", "Technology Committee"],
       "relatedRoleIds": ["njec-technology-committee", "community-student-innovation-volunteer"],
-      "relatedProjectIds": [],
-      "relatedAwardIds": ["recognition-njec-tech-contribution"],
+      "relatedProjectIds": ["senova"],
+      "relatedAwardIds": ["merit-trung-thu-2026", "award-calmora-startup-2026"],
       "visibility": "public",
       "hasDetailedView": true
     },
     {
-      "id": "journey-niic-platform-lead-2026",
-      "slug": "niic-platform-technical-leadership-2026",
-      "category": "leadership",
-      "year": 2026,
+      "id": "journey-genai-competition-2025",
+      "slug": "genai-innovation-competition-2025",
+      "category": "events",
+      "year": 2025,
       "dateDisplay": {
-        "en": "2026 — Present",
-        "vi": "2026 — Hiện tại"
+        "en": "November 2025",
+        "vi": "Tháng 11/2025"
       },
-      "sortOrder": 2,
+      "sortOrder": 4,
       "title": {
-        "en": "Assumed Technical Lead Role for NIIC Digital Ecosystem",
-        "vi": "Đảm nhận Vai trò Technical Lead phát triển Hệ sinh thái Số tại NIIC"
+        "en": "Awarded Consolation Prize in Gen A.I. Innovation Competition",
+        "vi": "Đạt Giải Khuyến khích Cuộc thi Sáng tạo với Gen A.I. 2025"
       },
       "organization": {
-        "en": "NTTU Innovation & Incubation Center (NIIC)",
-        "vi": "Trung tâm Sáng tạo và Ươm tạo Khởi nghiệp NTTU (NIIC)"
+        "en": "Faculty of Business Administration, Nguyen Tat Thanh University",
+        "vi": "Khoa Quản trị Kinh doanh, Trường Đại học Nguyễn Tất Thành"
       },
       "role": {
-        "en": "Lead Developer & Technical Lead",
-        "vi": "Lead Developer & Technical Lead"
+        "en": "Individual Competitor",
+        "vi": "Thí sinh Tham gia Độc lập"
       },
-      "roleType": "leadership",
-      "isCurrent": true,
+      "roleType": "specialist",
+      "isCurrent": false,
       "summary": {
-        "en": "Stepped into a technical leadership milestone at NIIC, coordinating a 2-member engineering team to transition competition and incubation workflows onto a live digital platform.",
-        "vi": "Dấu mốc đảm nhận trách nhiệm dẫn dắt kỹ thuật tại Trung tâm NIIC, điều phối nhóm phát triển 2 thành viên chuyển hóa quy trình vận hành cuộc thi và ươm tạo khởi nghiệp lên nền tảng số thực tế."
+        "en": "Awarded Consolation Prize on November 22, 2025, in the university-wide Gen A.I. Innovation Competition for developing generative AI application concepts.",
+        "vi": "Đạt Giải Khuyến khích ngày 22/11/2025 trong Cuộc thi Sáng tạo với Gen A.I. cấp trường nhờ giải pháp ứng dụng AI tạo sinh vào thực tiễn."
       },
       "overview": {
-        "en": "This milestone marks my transition from solo/academic prototyping into leading an institutional production system for the NTTU Innovation & Incubation Center (NIIC). Full technical specifications are maintained in the NIIC Platform Case Study under Work, while this record highlights the leadership and operational coordination milestone.",
-        "vi": "Cột mốc này đánh dấu bước chuyển từ việc xây dựng các nguyên mẫu học thuật sang dẫn dắt một hệ thống vận hành thực tế cho Trung tâm Sáng tạo và Ươm tạo Khởi nghiệp NTTU (NIIC). Toàn bộ đặc tả kiến trúc kỹ thuật được đặt tại trang Dự án (Work), trong khi dấu mốc này ghi nhận quá trình điều phối và trách nhiệm triển khai tại đơn vị."
+        "en": "Organized by the Faculty of Business Administration, the Gen A.I. Innovation Competition challenged students to deploy prompt engineering and generative workflows to automate real-world business challenges. I engineered an active learning prototype that earned an official Consolation Prize.",
+        "vi": "Do Khoa Quản trị Kinh doanh tổ chức, cuộc thi thách thức sinh viên ứng dụng prompt engineering và AI tạo sinh giải quyết các bài toán thực tiễn. Tôi đã xây dựng nguyên mẫu học tập tích cực và được trao tặng Giải Khuyến khích chính thức."
       },
       "personalRoleDetail": {
-        "en": "Lead Developer & Technical Lead coordinating requirements with center stakeholders and guiding full-stack release phases.",
-        "vi": "Lead Developer & Technical Lead trực tiếp làm việc với nghiệp vụ của trung tâm và điều phối lộ trình phát triển, triển khai vận hành."
+        "en": "Independent developer and presenter responsible for technical implementation and final jury pitch.",
+        "vi": "Thí sinh độc lập chịu trách nhiệm xây dựng giải pháp kỹ thuật và thuyết trình trước hội đồng giám khảo."
       },
       "executedWork": [
         {
-          "en": "Worked with center operations to separate public innovation discovery, participant portals, judging workflows, and internal administration.",
-          "vi": "Phối hợp chuẩn hóa quy trình nghiệp vụ của trung tâm thành các không gian riêng biệt cho công chúng, thí sinh, giám khảo và quản trị viên."
+          "en": "Designed AI prompt engineering flows and structured data schema for interactive knowledge retrieval.",
+          "vi": "Thiết kế luồng prompt AI và mô hình dữ liệu có cấu trúc cho truy xuất kiến thức tương tác."
         },
         {
-          "en": "Led the launch of the public innovation space at nttu.startup.niic.vn.",
-          "vi": "Dẫn dắt quá trình đưa Không gian Đổi mới Sáng tạo đi vào vận hành thực tế tại nttu.startup.niic.vn."
+          "en": "Delivered live presentation and answered technical questions before the evaluation panel.",
+          "vi": "Thuyết trình trực tiếp và giải trình kỹ thuật trước ban giám khảo cuộc thi."
         }
       ],
       "outcomesAndImpact": [
         {
-          "en": "Successfully deployed the live institutional platform at https://nttu.startup.niic.vn.",
-          "vi": "Vận hành chính thức Không gian Đổi mới Sáng tạo NIIC tại https://nttu.startup.niic.vn."
+          "en": "Awarded official Certificate of Merit (Decision No. 11/QTKD/2025) signed by Faculty Dean Assoc. Prof. Dr. Nguyen Xuan Nhi.",
+          "vi": "Được trao tặng Giấy khen chính thức (Số: 11/QTKD/2025) do Trưởng Khoa QTKD PGS. TS. Nguyễn Xuân Nhĩ ký duyệt."
         }
       ],
       "verifiedMetrics": [],
-      "coverImage": "media-niic-hero",
-      "galleryImages": ["media-niic-hero"],
-      "evidenceLinks": [
-        {
-          "label": {
-            "en": "Live NIIC Innovation Space",
-            "vi": "Truy cập Không gian Đổi mới Sáng tạo NIIC"
-          },
-          "url": "https://nttu.startup.niic.vn",
-          "type": "live",
-          "visibility": "public"
-        }
-      ],
-      "tags": ["NIIC", "Technical Leadership", "Innovation Ecosystem"],
-      "relatedRoleIds": ["niic-platform-technical-lead"],
-      "relatedProjectIds": ["niic-platform"],
-      "relatedAwardIds": ["recognition-niic-production-launch-2026"],
+      "coverImage": "media-cert-genai-2025",
+      "galleryImages": ["media-cert-genai-2025"],
+      "evidenceLinks": [],
+      "tags": ["GenAI", "Competition", "Award", "NTTU"],
+      "relatedRoleIds": ["community-student-innovation-volunteer"],
+      "relatedProjectIds": ["vocelune"],
+      "relatedAwardIds": ["award-genai-innovation-2025"],
       "visibility": "public",
       "hasDetailedView": true
     },
@@ -141,15 +267,15 @@
       "id": "journey-joined-njec-2025",
       "slug": "joined-njec-technology-committee-2025",
       "category": "organizations",
-      "year": 2026,
+      "year": 2025,
       "dateDisplay": {
-        "en": "2026 — Present",
-        "vi": "2026 — Hiện tại"
+        "en": "2025",
+        "vi": "Năm 2025"
       },
-      "sortOrder": 3,
+      "sortOrder": 5,
       "title": {
-        "en": "Joined NJEC Technology Committee & Co-Developed Member Portal",
-        "vi": "Gia nhập Ban Công nghệ NJEC"
+        "en": "Joined NJEC Technology Committee & Member Workflow Systems",
+        "vi": "Gia nhập Ban Công nghệ NJEC & Xây dựng Cổng thông tin Thành viên"
       },
       "organization": {
         "en": "NJEC — Young Entrepreneurs Club",
@@ -162,172 +288,177 @@
       "roleType": "specialist",
       "isCurrent": true,
       "summary": {
-        "en": "Joined the Technology Committee of NJEC in 2026.",
-        "vi": "Gia nhập Ban Công nghệ của CLB Nhà Khởi nghiệp Trẻ (NJEC) năm 2026."
+        "en": "Joined the Technology Committee of NJEC in 2025, co-developing internal digital systems for club member records and operational workflows.",
+        "vi": "Gia nhập Ban Công nghệ của CLB Nhà Khởi nghiệp Trẻ (NJEC) từ năm 2025, tham gia phát triển công cụ số quản lý hồ sơ thành viên và luồng vận hành."
       },
       "overview": {
-        "en": "Joining the Young Entrepreneurs Club (NJEC) in 2026 marked a key milestone in applying my Information Systems background to a real student organization. Within the Technology Committee, I focused on translating manual member and activity management routines into structured digital workflows.",
-        "vi": "Gia nhập Câu lạc bộ Nhà Khởi nghiệp Trẻ (NJEC) vào năm 2026 là dấu mốc quan trọng giúp tôi đưa kiến thức Hệ thống Thông tin vào vận hành một tổ chức sinh viên thực tế. Tại Ban Công nghệ, tôi tập trung chuyển hóa các quy trình quản lý thành viên và hoạt động thủ công thành luồng dữ liệu có cấu trúc."
+        "en": "In 2025, I joined the Technology Committee of NJEC to connect software engineering with student entrepreneurship operations. My primary focus has been co-developing the NJEC Member Portal to digitalize member participation histories and streamline club coordination.",
+        "vi": "Năm 2025, tôi gia nhập Ban Công nghệ NJEC nhằm kết nối chuyên môn công nghệ thông tin với vận hành câu lạc bộ khởi nghiệp. Trọng tâm đóng góp là cùng xây dựng Cổng thông tin thành viên NJEC để số hóa dữ liệu hoạt động và điều phối nội bộ."
       },
       "personalRoleDetail": {
-        "en": "Technology Committee Member contributing to system requirements, member management workflows, activity tracking, and internal documentation.",
-        "vi": "Thành viên Ban Công nghệ đóng góp vào việc xác định yêu cầu hệ thống, luồng quản lý thành viên, theo dõi hoạt động và tài liệu hóa quy trình."
+        "en": "Specialist committee member contributing to member schema modeling, feature workflows, and operational support.",
+        "vi": "Thành viên chuyên môn tham gia mô hình hóa dữ liệu thành viên, luồng tính năng và hỗ trợ kỹ thuật."
       },
       "executedWork": [
         {
-          "en": "Contributed to the NJEC Member Portal covering member profiles, activity participation history, and achievement tracking.",
-          "vi": "Tham gia phát triển Cổng thông tin thành viên NJEC bao gồm hồ sơ thành viên, lịch sử tham gia hoạt động và ghi nhận thành tích."
+          "en": "Structured data models for tracking member join dates, department affiliations, and activity attendance.",
+          "vi": "Xây dựng mô hình dữ liệu theo dõi ngày gia nhập, ban chuyên môn và điểm danh hoạt động của thành viên."
         },
         {
-          "en": "Supported digital operations for internal club programs and entrepreneurship events.",
-          "vi": "Hỗ trợ vận hành công nghệ cho các chương trình nội bộ và sự kiện kết nối khởi nghiệp của câu lạc bộ."
+          "en": "Supported technical transition from manual chat-based coordination to centralized web records.",
+          "vi": "Hỗ trợ chuyển đổi từ điều phối thủ công qua tin nhắn sang hệ thống lưu trữ web tập trung."
         }
       ],
       "outcomesAndImpact": [
         {
-          "en": "Helped establish structured digital workflows for member and activity management within NJEC.",
-          "vi": "Góp phần định hình luồng vận hành số có cấu trúc cho công tác quản lý thành viên và hoạt động tại NJEC."
+          "en": "Established a structured digital baseline for NJEC member management and ongoing club initiatives.",
+          "vi": "Thiết lập nền tảng dữ liệu số chuẩn mực cho công tác quản lý thành viên và các hoạt động tiếp nối của NJEC."
         }
       ],
       "verifiedMetrics": [],
-      "coverImage": "media-njec-member-portal",
-      "galleryImages": ["media-njec-member-portal"],
+      "coverImage": "media-senova-hero",
+      "galleryImages": ["media-senova-hero"],
       "evidenceLinks": [],
-      "tags": ["NJEC", "Technology Committee", "Member Portal", "Student Organization"],
+      "tags": ["NJEC", "Member Portal", "Technology Committee", "2025"],
       "relatedRoleIds": ["njec-technology-committee"],
       "relatedProjectIds": ["senova"],
-      "relatedAwardIds": ["recognition-njec-tech-contribution"],
+      "relatedAwardIds": ["award-calmora-startup-2026"],
       "visibility": "public",
       "hasDetailedView": true
     },
-    
+    {
+      "id": "journey-information-systems-education",
+      "slug": "information-systems-academic-foundation",
+      "category": "academic",
+      "year": 2024,
+      "dateDisplay": {
+        "en": "2024 — Expected 2027",
+        "vi": "2024 — Dự kiến 2027"
+      },
+      "sortOrder": 6,
+      "title": {
+        "en": "B.S. in Information Systems — Nguyen Tat Thanh University",
+        "vi": "Chương trình Cử nhân Hệ thống Thông tin — Đại học Nguyễn Tất Thành"
+      },
+      "organization": {
+        "en": "Nguyen Tat Thanh University (NTTU) — Faculty of Information Technology",
+        "vi": "Trường Đại học Nguyễn Tất Thành (NTTU) — Khoa Công nghệ Thông tin"
+      },
+      "role": {
+        "en": "Undergraduate Student (GPA 3.48 / 4.00)",
+        "vi": "Sinh viên Đại học (GPA 3.48 / 4.00)"
+      },
+      "roleType": "membership",
+      "isCurrent": true,
+      "summary": {
+        "en": "Pursuing a Bachelor of Science in Information Systems at Nguyen Tat Thanh University (Cohort 2024–2027), focusing on business analysis, system architecture, database modeling, and software engineering.",
+        "vi": "Theo học chương trình Cử nhân Hệ thống Thông tin tại Trường ĐH Nguyễn Tất Thành (Khóa 2024–2027), tập trung vào phân tích nghiệp vụ, kiến trúc hệ thống, cơ sở dữ liệu và kỹ thuật phần mềm."
+      },
+      "overview": {
+        "en": "Enrolled in 2024 in the Faculty of Information Technology, maintaining a cumulative GPA of 3.48/4.00. Coursework bridges computational foundations with organizational systems analysis, translating domain requirements into database schemas, REST APIs, and production-tested prototypes.",
+        "vi": "Nhập học năm 2024 tại Khoa Công nghệ Thông tin, duy trì điểm trung bình tích lũy GPA 3.48/4.00. Chương trình học kết hợp nền tảng kỹ thuật với phân tích hệ thống tổ chức, chuyển hóa yêu cầu nghiệp vụ thành schema cơ sở dữ liệu, REST API và các sản phẩm số thực tế."
+      },
+      "personalRoleDetail": {
+        "en": "Student specializing in IT Business Analysis, System Architecture, and Data Modeling with hands-on project delivery.",
+        "vi": "Sinh viên chuyên sâu về Phân tích Nghiệp vụ IT (BA), Phân tích Hệ thống (SA) và Dữ liệu với tinh thần thực học - thực hành qua các dự án thực tế."
+      },
+      "executedWork": [
+        {
+          "en": "Completed core coursework in Relational Databases (SQL/PostgreSQL), Systems Analysis & Design, Object-Oriented Programming, and Data Structures.",
+          "vi": "Hoàn thành các học phần nền tảng: Cơ sở dữ liệu quan hệ (SQL/PostgreSQL), Phân tích & Thiết kế Hệ thống, Lập trình Hướng đối tượng và Cấu trúc Dữ liệu."
+        },
+        {
+          "en": "Represented Faculty of IT in academic contests, achieving High Achievement Award in Khoanh Khac IT 2024.",
+          "vi": "Đại diện sinh viên Khoa CNTT tham gia các cuộc thi học thuật, đạt Giấy chứng nhận thành tích cao trong Khoảnh khắc IT 2024."
+        }
+      ],
+      "outcomesAndImpact": [
+        {
+          "en": "Maintained strong academic standing (GPA 3.48/4.00) while actively delivering real-world institutional platforms.",
+          "vi": "Duy trì kết quả học tập xuất sắc (GPA 3.48/4.00) song hành cùng hoạt động phát triển các nền tảng số thực tế."
+        }
+      ],
+      "verifiedMetrics": [
+        {
+          "label": {
+            "en": "Cumulative GPA",
+            "vi": "GPA Tích lũy"
+          },
+          "value": "3.48 / 4.00",
+          "sourceNote": {
+            "en": "NTTU Academic Transcript 2024–2026",
+            "vi": "Bảng điểm học tập ĐH Nguyễn Tất Thành"
+          }
+        }
+      ],
+      "coverImage": "media-cert-kkit-2024",
+      "galleryImages": ["media-cert-kkit-2024", "media-cert-digital-content-2026"],
+      "evidenceLinks": [],
+      "tags": ["Information Systems", "Education", "NTTU", "Academic Foundation"],
+      "relatedRoleIds": ["community-student-innovation-volunteer"],
+      "relatedProjectIds": ["pronaflow", "smartguard-classroom"],
+      "relatedAwardIds": ["recognition-kkit-2024", "cert-digital-content-2026"],
+      "visibility": "public",
+      "hasDetailedView": true
+    },
     {
       "id": "journey-cpv-membership-milestone",
-      "slug": "communist-party-of-vietnam-membership-milestone",
+      "slug": "cpv-civic-admission-milestone",
       "category": "milestones",
       "year": 2025,
       "dateDisplay": {
-        "en": "Confirmed Milestone (Exact date managed privately)",
-        "vi": "Dấu mốc đã xác nhận (Ngày cụ thể bảo mật theo hồ sơ riêng)"
+        "en": "2025",
+        "vi": "Năm 2025"
       },
-      "sortOrder": 5,
+      "sortOrder": 7,
       "title": {
         "en": "Admitted to the Communist Party of Vietnam",
-        "vi": "Kết nạp Đảng viên Đảng Cộng sản Việt Nam"
+        "vi": "Dấu mốc Kết nạp Đảng viên Đảng Cộng sản Việt Nam"
       },
       "organization": {
         "en": "Communist Party of Vietnam",
         "vi": "Đảng Cộng sản Việt Nam"
       },
       "role": {
-        "en": "Party Member (Political & Civic Membership)",
-        "vi": "Đảng viên (Tư cách Thành viên Chính trị - Xã hội)"
+        "en": "Party Member",
+        "vi": "Đảng viên"
       },
       "roleType": "membership",
       "isCurrent": true,
       "summary": {
-        "en": "Important personal and civic milestone: admitted as a member of the Communist Party of Vietnam, affirming political integrity, civic responsibility, and commitment to community contribution.",
-        "vi": "Cột mốc phát triển cá nhân và trách nhiệm công dân quan trọng: được kết nạp vào Đảng Cộng sản Việt Nam, khẳng định phẩm chất đạo đức, ý thức kỷ luật và tinh thần cống hiến cho cộng đồng."
+        "en": "Admitted to the Communist Party of Vietnam, maintaining civic responsibility and ethical discipline. Record managed under privacy controls.",
+        "vi": "Được kết nạp vào Đảng Cộng sản Việt Nam, giữ vững trách nhiệm công dân và chuẩn mực đạo đức. Thông tin được quản lý theo chế độ riêng tư."
       },
       "overview": {
-        "en": "Being admitted to the Communist Party of Vietnam represents a significant personal milestone in civic maturity, ethical discipline, and dedication to collective progress. On this portfolio, this milestone is presented transparently as a verified civic/political membership while respecting personal document privacy.",
-        "vi": "Được đứng vào hàng ngũ của Đảng Cộng sản Việt Nam là dấu mốc quan trọng về sự trưởng thành trong nhận thức công dân, rèn luyện đạo đức và tinh thần trách nhiệm với tập thể. Trên portfolio này, cột mốc được trình bày trang trọng đúng tính chất tư cách thành viên, đồng thời tuân thủ nghiêm ngặt quy tắc bảo mật hồ sơ định danh cá nhân."
+        "en": "A personal civic milestone reflecting ethical discipline, public responsibility, and academic commitment. Identifier numbers and internal cell documents are strictly redacted.",
+        "vi": "Dấu mốc chính trị - xã hội cá nhân thể hiện tinh thần rèn luyện và trách nhiệm cộng đồng. Số thẻ định danh và hồ sơ chi bộ được bảo mật."
       },
       "personalRoleDetail": {
-        "en": "Party Member fulfilling civic duties, academic discipline, and youth organization engagement.",
-        "vi": "Đảng viên thực hiện trách nhiệm công dân, chuẩn mực học thuật và đồng hành cùng các phong trào thanh niên, sinh viên."
+        "en": "Civic member upholding academic integrity and community values.",
+        "vi": "Đảng viên thực hiện nghĩa vụ công dân và giữ gìn chuẩn mực học thuật."
       },
       "executedWork": [
         {
-          "en": "Maintained consistent standards in academic study, software engineering ethics, and student organization contributions.",
-          "vi": "Duy trì sự gương mẫu trong học tập chuyên môn, đạo đức nghề nghiệp và hoạt động đóng góp tại các tổ chức sinh viên."
+          "en": "Participated in regular organizational activities and civic community initiatives.",
+          "vi": "Tham gia sinh hoạt định kỳ và các hoạt động trách nhiệm xã hội."
         }
       ],
       "outcomesAndImpact": [
         {
-          "en": "Confirmed membership status; public display is governed by owner privacy controls so sensitive identification numbers remain protected.",
-          "vi": "Tư cách Đảng viên đã được xác nhận; hiển thị công khai được kiểm soát qua cấu hình quyền riêng tư nhằm bảo vệ thông tin định danh nhạy cảm."
+          "en": "Confirmed civic membership.",
+          "vi": "Xác nhận tư cách thành viên chính trị - xã hội."
         }
       ],
       "verifiedMetrics": [],
       "coverImage": "media-cpv-admission-archive",
       "galleryImages": ["media-cpv-admission-archive"],
       "evidenceLinks": [],
-      "tags": ["Civic Milestone", "Party Membership", "Personal Development"],
+      "tags": ["Civic Milestone", "CPV"],
       "relatedRoleIds": ["cpv-member"],
       "relatedProjectIds": [],
       "relatedAwardIds": [],
-      "visibility": "public",
-      "hasDetailedView": true
-    },
-    {
-      "id": "journey-information-systems-education",
-      "slug": "bachelor-of-science-information-systems-journey",
-      "category": "academic",
-      "year": 2025,
-      "dateDisplay": {
-        "en": "Academic Foundation — Ongoing",
-        "vi": "Đào tạo Đại học — Đang theo học"
-      },
-      "sortOrder": 6,
-      "title": {
-        "en": "B.S. in Information Systems — Academic Training",
-        "vi": "Học tập Chuyên ngành Cử nhân Hệ thống Thông tin"
-      },
-      "organization": {
-        "en": "University Program in Information Systems",
-        "vi": "Chương trình Đào tạo Đại học ngành Hệ thống Thông tin"
-      },
-      "role": {
-        "en": "Undergraduate Student",
-        "vi": "Sinh viên Chuyên ngành Hệ thống Thông tin"
-      },
-      "roleType": "specialist",
-      "isCurrent": true,
-      "summary": {
-        "en": "Pursuing a Bachelor of Science in Information Systems, building core foundations in business analysis, system architecture, relational databases, and data science.",
-        "vi": "Theo học chương trình Cử nhân Hệ thống Thông tin, rèn luyện nền tảng cốt lõi về phân tích nghiệp vụ, kiến trúc hệ thống, cơ sở dữ liệu và khoa học dữ liệu."
-      },
-      "overview": {
-        "en": "Formal undergraduate education in Information Systems providing the theoretical and analytical foundation for my work across business requirements, data modeling, and software systems. Detailed academic and personal project case studies are cataloged separately on the Work page to avoid content duplication.",
-        "vi": "Quá trình học tập chính quy ngành Hệ thống Thông tin cung cấp nền tảng lý thuyết và tư duy phân tích cho công việc của tôi. Các đồ án học thuật và dự án phần mềm độc lập được trình bày tách biệt tại trang Dự án (Work) để tránh trùng lặp nội dung."
-      },
-      "personalRoleDetail": {
-        "en": "Undergraduate student focusing on system analysis (SA), business analysis (BA), data analysis/science (DA/DS), and product thinking.",
-        "vi": "Sinh viên tập trung phát triển đồng bộ các nhóm năng lực Phân tích Hệ thống (SA), Phân tích Nghiệp vụ (BA), Dữ liệu (DA/DS) và Sản phẩm (Product)."
-      },
-      "executedWork": [
-        {
-          "en": "Completed foundational and specialized coursework in database systems, system analysis and design, machine learning, and embedded IoT.",
-          "vi": "Hoàn thành các học phần nền tảng và chuyên sâu về hệ quản trị cơ sở dữ liệu, phân tích thiết kế hệ thống, học máy và hệ thống nhúng IoT."
-        }
-      ],
-      "outcomesAndImpact": [
-        {
-          "en": "Applied coursework directly into independent and team case studies published in the Work index.",
-          "vi": "Chuyển hóa kiến thức học phần thành các dự án thực hành được tổng hợp riêng tại danh mục Dự án (Work)."
-        }
-      ],
-      "verifiedMetrics": [],
-      "coverImage": null,
-      "galleryImages": [],
-      "evidenceLinks": [
-        {
-          "label": {
-            "en": "View Curriculum Vitae (CV)",
-            "vi": "Xem Hồ sơ Năng lực (CV)"
-          },
-          "url": "/cv",
-          "type": "document",
-          "visibility": "public"
-        }
-      ],
-      "tags": ["Information Systems", "B.S. Degree", "Academic Journey"],
-      "relatedRoleIds": [],
-      "relatedProjectIds": ["recobridge", "smartguard-classroom"],
-      "relatedAwardIds": [],
-      "visibility": "public",
-      "hasDetailedView": true
+      "visibility": "private",
+      "hasDetailedView": false
     }
   ]
 }

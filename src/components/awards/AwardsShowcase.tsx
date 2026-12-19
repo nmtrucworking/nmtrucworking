@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -11,12 +11,17 @@ import {
   Milestone,
   ChevronLeft,
   ChevronRight,
+  FileText,
+  Award,
 } from 'lucide-react';
 import type { AwardCategory, AwardType, Locale } from '@/content/load';
 import type { getAwards } from '@/content/selectors';
 import { MediaGallery, MediaItemFrame } from '@/components/media/MediaGallery';
 
 type LocalizedAward = ReturnType<typeof getAwards>[number];
+
+// useLayoutEffect on the client (paint-synchronous card layout), useEffect during SSR
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 interface AwardsShowcaseProps {
   locale: Locale;
@@ -35,6 +40,51 @@ interface CardVisualConfig {
   progressRatio: string;
   progressPercent: number;
   badgeText: { en: string; vi: string };
+}
+
+interface AwardHeroVisual {
+  src: string;
+  isTrophy: boolean;
+  alt: string;
+}
+
+function getAwardHeroVisual(
+  item: LocalizedAward,
+  config: CardVisualConfig,
+  locale: Locale
+): AwardHeroVisual {
+  const trophyAsset = item.awardAssets?.find(
+    (a) =>
+      a.src &&
+      (a.id.includes('trophy') ||
+        a.src.includes('trophy') ||
+        a.alt?.en?.toLowerCase().includes('trophy') ||
+        a.alt?.vi?.toLowerCase().includes('cúp') ||
+        a.alt?.vi?.toLowerCase().includes('kỷ niệm chương'))
+  );
+
+  if (trophyAsset && trophyAsset.src) {
+    const trophyAlt =
+      typeof trophyAsset.alt === 'string'
+        ? trophyAsset.alt
+        : trophyAsset.alt?.[locale] || trophyAsset.alt?.en || item.titleText;
+    return {
+      src: trophyAsset.src,
+      isTrophy: true,
+      alt: trophyAlt,
+    };
+  }
+
+  const isTrophy =
+    config.visualSrc.includes('trophy') ||
+    item.category === 'competitions' ||
+    item.awardType === 'award';
+
+  return {
+    src: config.visualSrc,
+    isTrophy,
+    alt: item.titleText,
+  };
 }
 
 function getCardVisualConfig(item: LocalizedAward): CardVisualConfig {
@@ -125,28 +175,107 @@ export function AwardsShowcase({
   sectionNumber = '03',
 }: AwardsShowcaseProps) {
   const defaultIndex = awards.length >= 3 ? Math.floor(awards.length / 2) : 0;
-  const [focusedIndex, setFocusedIndex] = useState<number>(defaultIndex);
   const [viewMode, setViewMode] = useState<'focus' | 'grid'>('focus');
   const [selectedCategory, setSelectedCategory] = useState<'all' | AwardCategory>('all');
   const [selectedType, setSelectedType] = useState<'all' | AwardType>('all');
   const [activeAwardModal, setActiveAwardModal] = useState<LocalizedAward | null>(null);
   const [mounted, setMounted] = useState(false);
 
-  // Continuous 60/120fps physics state refs (no React re-render lag during scroll)
+  // Physics state refs (ultra-smooth GPU transforms, ZERO React re-renders while in motion)
   const stageHoverAreaRef = useRef<HTMLDivElement | null>(null);
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
+  // Per-card compositor-only layers driven directly in RAF
+  const surfaceRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const glowRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const heroImgRefs = useRef<(HTMLImageElement | null)[]>([]);
+  const groundShadowRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const ctaBtnRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const dotRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const targetPosRef = useRef<number>(defaultIndex);
   const currentPosRef = useRef<number>(defaultIndex);
+  const velocityRef = useRef<number>(0);
+  const lastFrameTimeRef = useRef<number | null>(null);
   const lastRestingIntRef = useRef<number>(defaultIndex);
+  const focusedIndexRef = useRef<number>(-1);
   const wheelSnapTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const rafIdRef = useRef<number | null>(null);
   const isPointerDraggingRef = useRef<boolean>(false);
   const dragStartXRef = useRef<number>(0);
   const dragStartTargetRef = useRef<number>(0);
   const dragMovedRef = useRef<boolean>(false);
+  const dragSamplesRef = useRef<{ x: number; t: number }[]>([]);
+  const spacingRef = useRef<number>(235);
+  const totalCardsRef = useRef<number>(0);
+  const viewModeRef = useRef<'focus' | 'grid'>('focus');
+  const reducedMotionRef = useRef<boolean>(false);
+  const prevFilterKeyRef = useRef<string | null>(null);
+  const modalCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [stageReady, setStageReady] = useState(false);
+  const [isModalClosing, setIsModalClosing] = useState(false);
+
+  const focusedCtaText = locale === 'vi' ? 'Xem minh chứng' : 'Details';
+  const unfocusedCtaText = locale === 'vi' ? 'Chọn' : 'Focus';
+  const focusedCtaClass =
+    'shrink-0 rounded-lg px-2.5 py-1 font-mono text-[10px] font-semibold bg-ink text-canvas hover:bg-graphite';
+  const unfocusedCtaClass =
+    'shrink-0 rounded-lg px-2.5 py-1 font-mono text-[10px] font-semibold bg-black/[0.06] text-ink/70 hover:bg-ink hover:text-canvas';
+  const activeDotClass = 'h-1.5 rounded-full w-6 bg-ink';
+  const inactiveDotClass = 'h-1.5 rounded-full w-1.5 bg-ink/20 hover:bg-ink/45';
+
+  // Pure DOM sync for active card button & pagination dot — zero CSS transition delay, zero React re-renders!
+  const applyFocusedDOM = useCallback(
+    (activeIdx: number) => {
+      const count = totalCardsRef.current;
+      if (count <= 0) return;
+      focusedIndexRef.current = activeIdx;
+      for (let i = 0; i < count; i++) {
+        const isAct = i === activeIdx;
+        const btn = ctaBtnRefs.current[i];
+        if (btn) {
+          const nextLabel = isAct ? focusedCtaText : unfocusedCtaText;
+          if (btn.textContent !== nextLabel) btn.textContent = nextLabel;
+          const nextCls = isAct ? focusedCtaClass : unfocusedCtaClass;
+          if (btn.className !== nextCls) btn.className = nextCls;
+        }
+        const dot = dotRefs.current[i];
+        if (dot) {
+          const nextDotCls = isAct ? activeDotClass : inactiveDotClass;
+          if (dot.className !== nextDotCls) dot.className = nextDotCls;
+        }
+      }
+    },
+    [
+      focusedCtaText,
+      unfocusedCtaText,
+      focusedCtaClass,
+      unfocusedCtaClass,
+      activeDotClass,
+      inactiveDotClass,
+    ]
+  );
+
+  // Sync focused index immediately to whichever card `pos` rounds to
+  const syncFocusedIndex = useCallback(
+    (pos: number) => {
+      const count = totalCardsRef.current;
+      if (count <= 0) return;
+      const activeIdx = ((Math.round(pos) % count) + count) % count;
+      if (focusedIndexRef.current !== activeIdx) {
+        applyFocusedDOM(activeIdx);
+      }
+    },
+    [applyFocusedDOM]
+  );
 
   useEffect(() => {
     setMounted(true);
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    reducedMotionRef.current = mq.matches;
+    const onChange = (e: MediaQueryListEvent) => {
+      reducedMotionRef.current = e.matches;
+    };
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
   }, []);
 
   const categories: ('all' | AwardCategory)[] = [
@@ -174,148 +303,268 @@ export function AwardsShowcase({
   });
 
   const totalCards = filteredAwards.length;
+  totalCardsRef.current = totalCards;
+  viewModeRef.current = viewMode;
 
-  // Normalize any float index into [0, totalCards - 1]
-  const normalizeIndex = useCallback(
-    (val: number) => {
-      if (totalCards <= 0) return 0;
-      return ((Math.round(val) % totalCards) + totalCards) % totalCards;
-    },
-    [totalCards]
-  );
+  // Paint every card for a given (float) carousel position. Pure DOM writes, zero React re-renders.
+  const renderCards = useCallback(
+    (pos: number) => {
+      const count = totalCardsRef.current;
+      if (count <= 0) return;
 
-  // Move target smoothly to a specific card index via shortest circular path
-  const glideToCardIndex = useCallback(
-    (targetIdx: number) => {
-      if (totalCards <= 1) return;
-      const currentMod =
-        ((targetPosRef.current % totalCards) + totalCards) % totalCards;
-      let diff = targetIdx - currentMod;
-      if (diff > totalCards / 2) diff -= totalCards;
-      if (diff < -totalCards / 2) diff += totalCards;
-      const nextInt = Math.round(targetPosRef.current + diff);
-      targetPosRef.current = nextInt;
-      lastRestingIntRef.current = nextInt;
-      setFocusedIndex(normalizeIndex(nextInt));
-    },
-    [totalCards, normalizeIndex]
-  );
+      // Always sync focus to the actual visual position `pos` so every card scrolled through
+      // gets highlighted in sequence without skipping straight to the final card.
+      syncFocusedIndex(pos);
 
-  const handlePrev = useCallback(() => {
-    if (totalCards <= 1) return;
-    const nextInt = Math.round(targetPosRef.current) - 1;
-    targetPosRef.current = nextInt;
-    lastRestingIntRef.current = nextInt;
-    setFocusedIndex(normalizeIndex(nextInt));
-  }, [totalCards, normalizeIndex]);
+      const baseSpacing = spacingRef.current;
+      const wrapBoundary = count / 2;
 
-  const handleNext = useCallback(() => {
-    if (totalCards <= 1) return;
-    const nextInt = Math.round(targetPosRef.current) + 1;
-    targetPosRef.current = nextInt;
-    lastRestingIntRef.current = nextInt;
-    setFocusedIndex(normalizeIndex(nextInt));
-  }, [totalCards, normalizeIndex]);
-
-  // Reset positions when category filter changes
-  useEffect(() => {
-    const startIdx = totalCards >= 3 ? Math.floor(totalCards / 2) : 0;
-    targetPosRef.current = startIdx;
-    currentPosRef.current = startIdx;
-    lastRestingIntRef.current = startIdx;
-    setFocusedIndex(startIdx);
-  }, [selectedCategory, selectedType, totalCards]);
-
-  // 60/120fps requestAnimationFrame loop updating card transforms directly on DOM
-  useEffect(() => {
-    if (viewMode !== 'focus' || totalCards === 0) return;
-
-    let active = true;
-
-    const updateCardsDOM = () => {
-      if (!active) return;
-
-      // Smooth exponential damping (lerp) toward targetPosRef
-      const diffToTarget = targetPosRef.current - currentPosRef.current;
-      if (Math.abs(diffToTarget) > 0.0008) {
-        currentPosRef.current += diffToTarget * 0.14;
-      } else {
-        currentPosRef.current = targetPosRef.current;
-      }
-
-      const pos = currentPosRef.current;
-      const activeIdx = ((Math.round(pos) % totalCards) + totalCards) % totalCards;
-      setFocusedIndex((prev) => (prev !== activeIdx ? activeIdx : prev));
-
-      const vw = typeof window !== 'undefined' ? window.innerWidth : 1280;
-      const baseSpacing = vw < 640 ? 175 : vw < 1024 ? 210 : 235;
-
-      for (let i = 0; i < totalCards; i++) {
+      for (let i = 0; i < count; i++) {
         const el = cardRefs.current[i];
         if (!el) continue;
 
-        // Shortest circular distance d in [-totalCards/2, +totalCards/2]
+        // Shortest circular distance d in [-count/2, +count/2]
         let d = 0;
-        if (totalCards > 1) {
-          d = (((i - pos) % totalCards) + totalCards) % totalCards;
-          if (d > totalCards / 2) d -= totalCards;
+        if (count > 1) {
+          d = (((i - pos) % count) + count) % count;
+          if (d > wrapBoundary) d -= count;
         }
-
         const absD = Math.abs(d);
 
-        // Smoothly compress outer cards slightly like a real coverflow curve
-        const curvedOffset =
-          Math.sign(d) * Math.pow(absD, 0.92) * baseSpacing;
+        // Hide off-stage cards completely so the GPU doesn't composite invisible layers
+        if (absD > 2.65) {
+          if (el.style.visibility !== 'hidden') {
+            el.style.visibility = 'hidden';
+            el.style.pointerEvents = 'none';
+          }
+          continue;
+        }
+        if (el.style.visibility === 'hidden') {
+          el.style.visibility = 'visible';
+        }
+
+        // Smooth (C1-continuous) coverflow compression — no derivative spike at the center
+        const clampedD = Math.min(absD, 4);
+        const compressed = absD - 0.06 * clampedD * clampedD;
+        const offsetX = Math.sign(d) * compressed * baseSpacing;
         const translateY = Math.min(absD, 2.5) * 11;
         const scale = Math.max(0.72, 1 - absD * 0.13);
         const rotateY = Math.max(-18, Math.min(18, d * -7));
 
-        // Smooth fade to 0 before the wrap-around boundary (|d| = 2.48) so wrap is invisible
-        let opacity = 1;
+        let opacity: number;
         if (absD <= 1) {
           opacity = 1 - absD * 0.12;
         } else if (absD <= 2) {
           opacity = 0.88 - (absD - 1) * 0.36;
         } else {
-          opacity = Math.max(0, 0.52 * (1 - (absD - 2) / 0.46));
+          opacity = Math.max(0, 0.52 * (1 - (absD - 2) / 0.6));
+        }
+        // Fade out right before the wrap-around seam so a card never visibly jumps sides
+        if (count > 1) {
+          const seamFade = Math.min(1, Math.max(0, (wrapBoundary - absD) / 0.45));
+          opacity *= seamFade;
         }
 
-        const zIndex = Math.round(100 - absD * 25);
-
-        el.style.transform = `translate3d(${curvedOffset.toFixed(
+        el.style.transform = `translate3d(${offsetX.toFixed(2)}px, ${translateY.toFixed(
           2
-        )}px, ${translateY.toFixed(2)}px, 0) scale(${scale.toFixed(
-          4
-        )}) rotateY(${rotateY.toFixed(2)}deg)`;
+        )}px, 0) scale(${scale.toFixed(4)}) rotateY(${rotateY.toFixed(2)}deg)`;
         el.style.opacity = opacity.toFixed(3);
-        el.style.zIndex = String(zIndex);
+        el.style.zIndex = String(Math.round(100 - absD * 25));
         el.style.pointerEvents = opacity < 0.15 ? 'none' : 'auto';
 
-        // Smoothly interpolate surface brightness between center and side cards
-        if (absD < 0.45) {
-          el.style.backgroundColor = '#FFFFFF';
-          el.style.boxShadow =
-            '0 24px 54px -12px rgba(15, 17, 21, 0.16), 0 4px 16px -2px rgba(15, 17, 21, 0.06)';
-        } else {
-          el.style.backgroundColor = '#F1F3F7';
-          el.style.boxShadow = '0 12px 28px -8px rgba(15, 17, 21, 0.09)';
+        // Continuous elevation & hero image scale: driven purely in RAF (zero CSS transition lag)
+        const t = Math.min(1, Math.max(0, (1 - absD) / 0.52));
+        const focusMix = t * t * (3 - 2 * t);
+        const focusStr = focusMix.toFixed(3);
+        const surface = surfaceRefs.current[i];
+        const glow = glowRefs.current[i];
+        if (surface) surface.style.opacity = focusStr;
+        if (glow) glow.style.opacity = focusStr;
+
+        const heroImg = heroImgRefs.current[i];
+        if (heroImg) {
+          const imgScale = 0.94 + focusMix * 0.12;
+          heroImg.style.transform = `scale(${imgScale.toFixed(4)})`;
+        }
+        const groundShadow = groundShadowRefs.current[i];
+        if (groundShadow) {
+          const shadowScaleX = 0.68 + focusMix * 0.32;
+          const shadowOpacity = 0.55 + focusMix * 0.45;
+          groundShadow.style.transform = `scaleX(${shadowScaleX.toFixed(3)})`;
+          groundShadow.style.opacity = shadowOpacity.toFixed(3);
         }
       }
+    },
+    [syncFocusedIndex]
+  );
 
-      rafIdRef.current = window.requestAnimationFrame(updateCardsDOM);
-    };
+  // Frame-rate independent ultra-responsive smoothing (zero spring inertia, instant direction changes).
+  const stepRef = useRef<(now: number) => void>(() => {});
+  stepRef.current = (now: number) => {
+    const last = lastFrameTimeRef.current ?? now;
+    const dt = Math.min((now - last) / 1000, 0.05);
+    lastFrameTimeRef.current = now;
 
-    rafIdRef.current = window.requestAnimationFrame(updateCardsDOM);
+    if (isPointerDraggingRef.current || reducedMotionRef.current) {
+      currentPosRef.current = targetPosRef.current;
+      velocityRef.current = 0;
+    } else {
+      // Snappy exponential decay (λ = 32): finishes 95% of glide in ~90ms so focus never lags behind
+      const decay = 1 - Math.exp(-32 * dt);
+      currentPosRef.current += (targetPosRef.current - currentPosRef.current) * decay;
+    }
 
-    return () => {
-      active = false;
-      if (rafIdRef.current !== null) {
-        window.cancelAnimationFrame(rafIdRef.current);
+    const settled =
+      !isPointerDraggingRef.current &&
+      Math.abs(targetPosRef.current - currentPosRef.current) < 0.002;
+
+    if (settled) {
+      currentPosRef.current = targetPosRef.current;
+    }
+
+    renderCards(currentPosRef.current);
+
+    if (settled) {
+      rafIdRef.current = null;
+      lastFrameTimeRef.current = null;
+      return;
+    }
+    rafIdRef.current = window.requestAnimationFrame((ts) => stepRef.current(ts));
+  };
+
+  const triggerAnimation = useCallback(() => {
+    if (rafIdRef.current !== null) return;
+    if (viewModeRef.current !== 'focus' || totalCardsRef.current === 0) return;
+    lastFrameTimeRef.current = null;
+    rafIdRef.current = window.requestAnimationFrame((ts) => stepRef.current(ts));
+  }, []);
+
+  const cancelAnimation = useCallback(() => {
+    if (rafIdRef.current !== null) {
+      window.cancelAnimationFrame(rafIdRef.current);
+      rafIdRef.current = null;
+    }
+    lastFrameTimeRef.current = null;
+  }, []);
+
+  const computeSpacing = () => {
+    const vw = typeof window !== 'undefined' ? window.innerWidth : 1280;
+    return vw < 640 ? 175 : vw < 1024 ? 210 : 235;
+  };
+
+  const settleTo = useCallback(
+    (nextInt: number) => {
+      targetPosRef.current = nextInt;
+      lastRestingIntRef.current = nextInt;
+      // If within ~1 card, highlight target immediately for 0ms click/snap response
+      if (Math.abs(nextInt - currentPosRef.current) <= 1.15) {
+        syncFocusedIndex(nextInt);
       }
-    };
-  }, [viewMode, totalCards]);
+      triggerAnimation();
+    },
+    [triggerAnimation, syncFocusedIndex]
+  );
 
-  // Continuous mouse wheel handler when hovering anywhere in the achievements showcase
+  // Glide smoothly to target card index (shortest circular path)
+  const glideToCardIndex = useCallback(
+    (targetIdx: number) => {
+      if (totalCards <= 1) return;
+      const base = Math.round(targetPosRef.current);
+      const currentMod = ((base % totalCards) + totalCards) % totalCards;
+      let diff = targetIdx - currentMod;
+      if (diff > totalCards / 2) diff -= totalCards;
+      if (diff < -totalCards / 2) diff += totalCards;
+      settleTo(base + diff);
+    },
+    [totalCards, settleTo]
+  );
+
+  const handlePrev = useCallback(() => {
+    if (totalCards <= 1) return;
+    const nextInt = Math.round(targetPosRef.current) - 1;
+    // Prevent runaway target accumulation during rapid button clicks so every intermediate card is visited
+    if (currentPosRef.current - nextInt > 1.35) {
+      currentPosRef.current = nextInt + 1.35;
+      renderCards(currentPosRef.current);
+    }
+    settleTo(nextInt);
+  }, [totalCards, settleTo, renderCards]);
+
+  const handleNext = useCallback(() => {
+    if (totalCards <= 1) return;
+    const nextInt = Math.round(targetPosRef.current) + 1;
+    // Prevent runaway target accumulation during rapid button clicks so every intermediate card is visited
+    if (nextInt - currentPosRef.current > 1.35) {
+      currentPosRef.current = nextInt - 1.35;
+      renderCards(currentPosRef.current);
+    }
+    settleTo(nextInt);
+  }, [totalCards, settleTo, renderCards]);
+
+  // Lay out cards synchronously before paint (no first-frame stacking flash), handle filter
+  // changes with a soft glide-in instead of a hard reset, and preserve position across views.
+  useIsomorphicLayoutEffect(() => {
+    const filterKey = `${selectedCategory}|${selectedType}`;
+    const isFirstRun = prevFilterKeyRef.current === null;
+    const filterChanged = !isFirstRun && prevFilterKeyRef.current !== filterKey;
+    prevFilterKeyRef.current = filterKey;
+
+    if (isFirstRun || filterChanged) {
+      const startIdx = totalCards >= 3 ? Math.floor(totalCards / 2) : 0;
+      targetPosRef.current = startIdx;
+      lastRestingIntRef.current = startIdx;
+      velocityRef.current = 0;
+      currentPosRef.current =
+        filterChanged && viewMode === 'focus' && !reducedMotionRef.current && totalCards > 1
+          ? startIdx + 0.65
+          : startIdx;
+      focusedIndexRef.current = -1;
+    }
+
+    if (viewMode !== 'focus') {
+      cancelAnimation();
+      return;
+    }
+
+    spacingRef.current = computeSpacing();
+    focusedIndexRef.current = -1; // Force DOM sync on mount / view switch
+    renderCards(currentPosRef.current);
+    setStageReady(true);
+    triggerAnimation();
+  }, [selectedCategory, selectedType, viewMode, totalCards, renderCards, triggerAnimation, cancelAnimation]);
+
+  // Keep spacing responsive without waiting for the next interaction
+  useEffect(() => {
+    if (viewMode !== 'focus') return;
+    let frame: number | null = null;
+    const onResize = () => {
+      if (frame !== null) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = null;
+        const next = computeSpacing();
+        if (next !== spacingRef.current) {
+          spacingRef.current = next;
+          renderCards(currentPosRef.current);
+        }
+      });
+    };
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      if (frame !== null) window.cancelAnimationFrame(frame);
+    };
+  }, [viewMode, renderCards]);
+
+  // Clean up any active RAF loop / timers on unmount
+  useEffect(() => {
+    return () => {
+      cancelAnimation();
+      if (wheelSnapTimeoutRef.current) clearTimeout(wheelSnapTimeoutRef.current);
+      if (modalCloseTimerRef.current) clearTimeout(modalCloseTimerRef.current);
+    };
+  }, [cancelAnimation]);
+
+  // Non-intrusive trackpad / mouse wheel: NEVER blocks vertical page scrolling unless shift-scroll
   useEffect(() => {
     const hoverEl = stageHoverAreaRef.current;
     if (!hoverEl || viewMode !== 'focus' || activeAwardModal || totalCards <= 1) {
@@ -323,50 +572,51 @@ export function AwardsShowcase({
     }
 
     const handleWheel = (e: WheelEvent) => {
-      // Lock page vertical scroll while hovering over the achievements showcase
-      e.preventDefault();
-      e.stopPropagation();
-
-      // Support both vertical wheel (deltaY) and horizontal trackpad scroll (deltaX)
+      // Support horizontal trackpad swipe OR Shift + vertical mouse wheel
       const rawDelta =
-        Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        Math.abs(e.deltaX) > Math.abs(e.deltaY)
+          ? e.deltaX
+          : e.shiftKey
+          ? e.deltaY
+          : 0;
 
-      // Normalize deltaMode (1 = lines, 2 = pages, 0 = pixels)
-      const pixelDelta =
-        e.deltaMode === 1
-          ? rawDelta * 36
-          : e.deltaMode === 2
-          ? rawDelta * 320
-          : rawDelta;
+      const isHorizontalSwipe =
+        (Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.15 && Math.abs(e.deltaX) > 1.5) ||
+        (e.shiftKey && Math.abs(e.deltaY) > 1.5);
 
-      const clampedDelta = Math.max(-140, Math.min(140, pixelDelta));
+      if (!isHorizontalSwipe || rawDelta === 0) {
+        return; // Allow native vertical document scroll!
+      }
 
-      // Continuously advance targetPosRef proportional to wheel movement
-      targetPosRef.current += clampedDelta * 0.0052;
+      e.preventDefault();
+      const unit = e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? spacingRef.current : 1;
+      const pxDelta = rawDelta * unit;
 
-      // When user pauses scrolling for 140ms, softly magnetic-snap to nearest card
+      // Discrete mouse wheel notches (larger jumps or line mode): step cleanly card-by-card
+      const isDiscreteWheel = e.deltaMode === 1 || Math.abs(pxDelta) >= 85;
+      if (isDiscreteWheel) {
+        const step = Math.sign(pxDelta);
+        const nextInt = Math.round(targetPosRef.current) + step;
+        if (Math.abs(nextInt - currentPosRef.current) > 1.35) {
+          currentPosRef.current = nextInt - step * 1.35;
+        }
+        settleTo(nextInt);
+        return;
+      }
+
+      // Continuous trackpad gesture: 1:1 immediate position tracking (zero lag)
+      const nextPos = currentPosRef.current + pxDelta / spacingRef.current;
+      targetPosRef.current = nextPos;
+      currentPosRef.current = nextPos;
+      renderCards(nextPos);
+
       if (wheelSnapTimeoutRef.current) {
         clearTimeout(wheelSnapTimeoutRef.current);
       }
+      // Snap cleanly to the nearest integer card as soon as finger/inertia settles
       wheelSnapTimeoutRef.current = setTimeout(() => {
-        const deltaFromLastInt =
-          targetPosRef.current - lastRestingIntRef.current;
-        let snappedInt: number;
-
-        // Even a single gentle wheel notch (>= 0.14 cards) advances a full card
-        if (
-          Math.abs(deltaFromLastInt) >= 0.14 &&
-          Math.abs(deltaFromLastInt) < 0.5
-        ) {
-          snappedInt =
-            lastRestingIntRef.current + Math.sign(deltaFromLastInt);
-        } else {
-          snappedInt = Math.round(targetPosRef.current);
-        }
-
-        targetPosRef.current = snappedInt;
-        lastRestingIntRef.current = snappedInt;
-      }, 140);
+        settleTo(Math.round(currentPosRef.current));
+      }, 65);
     };
 
     hoverEl.addEventListener('wheel', handleWheel, { passive: false });
@@ -376,56 +626,138 @@ export function AwardsShowcase({
         clearTimeout(wheelSnapTimeoutRef.current);
       }
     };
-  }, [viewMode, activeAwardModal, totalCards]);
+  }, [viewMode, activeAwardModal, totalCards, renderCards, settleTo]);
 
-  // Pointer drag / touch swipe support for continuous horizontal gliding
+  // Pointer drag / touch swipe with 1:1 synchronous tracking + velocity flick
   const handlePointerDown = (e: React.PointerEvent) => {
     if (totalCards <= 1) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
     isPointerDraggingRef.current = true;
     dragMovedRef.current = false;
     dragStartXRef.current = e.clientX;
-    dragStartTargetRef.current = targetPosRef.current;
+    // Catch the carousel exactly where it is (even mid-glide) — no jump on grab
+    dragStartTargetRef.current = currentPosRef.current;
+    targetPosRef.current = currentPosRef.current;
+    velocityRef.current = 0;
+    dragSamplesRef.current = [{ x: e.clientX, t: performance.now() }];
+    if (wheelSnapTimeoutRef.current) clearTimeout(wheelSnapTimeoutRef.current);
   };
 
   const handlePointerMove = (e: React.PointerEvent) => {
     if (!isPointerDraggingRef.current || totalCards <= 1) return;
     const dx = e.clientX - dragStartXRef.current;
-    if (Math.abs(dx) > 6) {
+    if (!dragMovedRef.current && Math.abs(dx) > 6) {
       dragMovedRef.current = true;
+      // Capture only once a real drag starts, so plain clicks on buttons keep working
+      try {
+        (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+      } catch {
+        /* noop */
+      }
     }
-    targetPosRef.current = dragStartTargetRef.current - dx / 220;
+    const nextPos = dragStartTargetRef.current - dx / spacingRef.current;
+    targetPosRef.current = nextPos;
+    currentPosRef.current = nextPos;
+    // Paint synchronously inside pointermove — zero 1-frame RAF delay
+    renderCards(nextPos);
+
+    const now = performance.now();
+    const samples = dragSamplesRef.current;
+    samples.push({ x: e.clientX, t: now });
+    while (samples.length > 2 && now - samples[0].t > 100) samples.shift();
   };
 
-  const handlePointerUp = () => {
+  const handlePointerUp = (e: React.PointerEvent) => {
     if (!isPointerDraggingRef.current) return;
     isPointerDraggingRef.current = false;
-    const deltaFromStart = targetPosRef.current - dragStartTargetRef.current;
-    let snappedInt: number;
-    if (Math.abs(deltaFromStart) >= 0.15 && Math.abs(deltaFromStart) < 0.5) {
-      snappedInt =
-        Math.round(dragStartTargetRef.current) + Math.sign(deltaFromStart);
-    } else {
-      snappedInt = Math.round(targetPosRef.current);
+    try {
+      const el = e.currentTarget as HTMLElement;
+      if (el.hasPointerCapture?.(e.pointerId)) el.releasePointerCapture(e.pointerId);
+    } catch {
+      /* noop */
     }
-    targetPosRef.current = snappedInt;
-    lastRestingIntRef.current = snappedInt;
-  };
 
-  useEffect(() => {
-    if (!activeAwardModal) {
-      document.body.style.overflow = '';
+    if (!dragMovedRef.current) {
+      settleTo(Math.round(currentPosRef.current));
       return;
     }
+
+    // Release velocity in cards/second from recent pointer samples
+    const samples = dragSamplesRef.current;
+    let releaseVelocity = 0;
+    if (samples.length >= 2) {
+      const first = samples[0];
+      const lastSample = samples[samples.length - 1];
+      const elapsed = Math.max(1, lastSample.t - first.t);
+      if (performance.now() - lastSample.t < 80) {
+        releaseVelocity = (-(lastSample.x - first.x) / elapsed) * (1000 / spacingRef.current);
+      }
+    }
+    releaseVelocity = Math.max(-12, Math.min(12, releaseVelocity));
+
+    const deltaFromStart = targetPosRef.current - dragStartTargetRef.current;
+    const projected = currentPosRef.current + releaseVelocity * 0.22;
+    let snappedInt = Math.round(projected);
+    // Small but intentional drags still advance one card
+    if (snappedInt === Math.round(dragStartTargetRef.current) && Math.abs(deltaFromStart) >= 0.15) {
+      snappedInt = Math.round(dragStartTargetRef.current) + Math.sign(deltaFromStart);
+    }
+
+    velocityRef.current = releaseVelocity;
+    settleTo(snappedInt);
+  };
+
+  const handleStageKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      handlePrev();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      handleNext();
+    }
+  };
+
+  const openAwardModal = useCallback((item: LocalizedAward) => {
+    if (modalCloseTimerRef.current) {
+      clearTimeout(modalCloseTimerRef.current);
+      modalCloseTimerRef.current = null;
+    }
+    setIsModalClosing(false);
+    setActiveAwardModal(item);
+  }, []);
+
+  // Play a short exit animation before unmounting the modal
+  const closeAwardModal = useCallback(() => {
+    if (modalCloseTimerRef.current) return;
+    setIsModalClosing(true);
+    modalCloseTimerRef.current = setTimeout(
+      () => {
+        modalCloseTimerRef.current = null;
+        setActiveAwardModal(null);
+        setIsModalClosing(false);
+      },
+      reducedMotionRef.current ? 0 : 180
+    );
+  }, []);
+
+  useEffect(() => {
+    if (!activeAwardModal) return;
     const handleModalEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActiveAwardModal(null);
+      if (e.key === 'Escape') closeAwardModal();
     };
+    // Lock scroll without the layout shift caused by the disappearing scrollbar
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    const prevOverflow = document.body.style.overflow;
+    const prevPaddingRight = document.body.style.paddingRight;
     document.body.style.overflow = 'hidden';
+    if (scrollbarWidth > 0) document.body.style.paddingRight = `${scrollbarWidth}px`;
     window.addEventListener('keydown', handleModalEsc);
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = prevOverflow;
+      document.body.style.paddingRight = prevPaddingRight;
       window.removeEventListener('keydown', handleModalEsc);
     };
-  }, [activeAwardModal]);
+  }, [activeAwardModal, closeAwardModal]);
 
   return (
     <section
@@ -508,12 +840,19 @@ export function AwardsShowcase({
             </div>
           ) : (
             <div
-              className="relative mt-2 select-none"
+              key="focus-stage"
+              className="awards-view-enter relative mt-2 select-none rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ink/30"
+              style={{
+                touchAction: 'pan-y',
+                opacity: stageReady ? 1 : 0,
+                transition: 'opacity 360ms cubic-bezier(0.22, 1, 0.36, 1)',
+              }}
+              tabIndex={0}
+              onKeyDown={handleStageKeyDown}
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
               onPointerCancel={handlePointerUp}
-              onPointerLeave={handlePointerUp}
               aria-roledescription="carousel"
               aria-label={messages.awards.title}
             >
@@ -523,13 +862,7 @@ export function AwardsShowcase({
                 className="relative mx-auto flex h-[23rem] sm:h-[24rem] w-full max-w-6xl cursor-grab active:cursor-grabbing items-center justify-center overflow-x-clip overflow-y-visible"
               >
                 {filteredAwards.map((item, idx) => {
-                  const isFocused = idx === focusedIndex;
                   const config = getCardVisualConfig(item);
-                  const hasVerifiedPhoto = Boolean(
-                    item.certificateAsset &&
-                      item.certificateAsset.src &&
-                      item.certificateAsset.status === 'verified'
-                  );
 
                   return (
                     <article
@@ -539,18 +872,41 @@ export function AwardsShowcase({
                       }}
                       onClick={() => {
                         if (dragMovedRef.current) return;
-                        if (!isFocused) {
+                        if (focusedIndexRef.current !== idx) {
                           glideToCardIndex(idx);
                         } else {
-                          setActiveAwardModal(item);
+                          openAwardModal(item);
                         }
                       }}
                       style={{
                         willChange: 'transform, opacity',
-                        transformStyle: 'preserve-3d',
+                        backfaceVisibility: 'hidden',
                       }}
-                      className="absolute flex w-[17.5rem] sm:w-[19.5rem] md:w-[21rem] cursor-pointer flex-col justify-between rounded-2xl p-4 sm:p-5"
+                      className="absolute flex w-[17.5rem] sm:w-[19.5rem] md:w-[21rem] cursor-pointer flex-col justify-between rounded-2xl bg-[#F1F3F7] p-4 shadow-[0_12px_28px_-8px_rgba(15,17,21,0.09)] sm:p-5"
                     >
+                      {/* Elevated shadow + white surface, cross-faded by the physics loop (opacity only) */}
+                      <span
+                        ref={(el) => {
+                          glowRefs.current[idx] = el;
+                        }}
+                        aria-hidden="true"
+                        style={{
+                          opacity: 0,
+                          boxShadow:
+                            '0 24px 54px -12px rgba(15, 17, 21, 0.16), 0 4px 16px -2px rgba(15, 17, 21, 0.06)',
+                        }}
+                        className="pointer-events-none absolute inset-0 rounded-2xl"
+                      />
+                      <span
+                        ref={(el) => {
+                          surfaceRefs.current[idx] = el;
+                        }}
+                        aria-hidden="true"
+                        style={{ opacity: 0 }}
+                        className="pointer-events-none absolute inset-0 rounded-2xl bg-white"
+                      />
+
+                      <div className="relative flex flex-1 flex-col justify-between">
                       {/* Top Row: Subtle Index + Category Badge Pill */}
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-muted">
@@ -568,38 +924,67 @@ export function AwardsShowcase({
                         </span>
                       </div>
 
-                      {/* Visual Showcase: Trophy Cup or Certificate Image */}
-                      <div className="relative my-2 flex h-28 sm:h-32 w-full items-center justify-center overflow-hidden rounded-xl bg-gradient-to-b from-[#F8F9FB] to-[#EEF0F5]">
-                        {hasVerifiedPhoto && item.certificateAsset?.src ? (
-                          <div className="relative h-full w-full">
-                            <Image
-                              src={item.certificateAsset.src}
-                              alt={item.certificateAsset.altText}
-                              fill
-                              sizes="340px"
-                              draggable={false}
-                              className="object-cover object-top opacity-90"
+                      {/* Visual Showcase: Trophy Cup Prioritized Hero with Deep Shadow */}
+                      {(() => {
+                        const heroVisual = getAwardHeroVisual(item, config, locale);
+                        const hasCertificate = Boolean(item.certificateAsset?.src);
+
+                        return (
+                          <div className="relative my-2 flex h-32 sm:h-36 w-full items-center justify-center overflow-hidden rounded-xl bg-gradient-to-b from-[#FAFBFD] via-[#F3F5F9] to-[#E6EAF2] border border-black/[0.04]">
+                            {/* Ambient subtle back-glow matching accent color */}
+                            <div
+                              className="absolute h-24 w-24 rounded-full blur-xl opacity-35 pointer-events-none"
+                              style={{ backgroundColor: config.accentColor }}
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
-                            <img
-                              src={config.visualSrc}
-                              alt={item.titleText}
-                              draggable={false}
-                              className="absolute bottom-1 right-2 h-16 w-24 object-contain drop-shadow-lg"
-                            />
-                            <span className="absolute bottom-2 left-2.5 rounded bg-black/70 px-2 py-0.5 font-mono text-[9px] font-semibold text-white backdrop-blur-xs">
-                              {locale === 'vi' ? 'Minh chứng thực tế' : 'Verified Release'}
-                            </span>
+
+                            {/* Trophy / Cup Container with Clean Single-Layer Shadow */}
+                            <div className="relative z-10 flex h-full w-full flex-col items-center justify-center p-2.5">
+                              <div className="relative flex max-h-[85%] max-w-[85%] items-center justify-center">
+                                <img
+                                  ref={(el) => {
+                                    heroImgRefs.current[idx] = el;
+                                  }}
+                                  src={heroVisual.src}
+                                  alt={heroVisual.alt}
+                                  decoding="async"
+                                  draggable={false}
+                                  className={`h-24 sm:h-28 w-auto max-w-full object-contain ${
+                                    heroVisual.isTrophy
+                                      ? 'drop-shadow-[0_12px_16px_rgba(0,0,0,0.28)]'
+                                      : 'drop-shadow-[0_6px_10px_rgba(0,0,0,0.12)]'
+                                  }`}
+                                />
+                              </div>
+
+                              {/* Ground contact shadow underneath trophy (driven by RAF transform/opacity) */}
+                              {heroVisual.isTrophy && (
+                                <div
+                                  ref={(el) => {
+                                    groundShadowRefs.current[idx] = el;
+                                  }}
+                                  className="mt-1 h-2 w-24 sm:w-28 rounded-[100%] bg-black/30 blur-[2.5px] pointer-events-none"
+                                />
+                              )}
+                            </div>
+
+                            {/* Sleek Certificate Scan Indicator Pill */}
+                            {hasCertificate && (
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  openAwardModal(item);
+                                }}
+                                className="absolute bottom-2 left-2.5 z-20 flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-mono font-medium text-ink shadow-xs border border-border/80 hover:bg-white hover:text-accent hover:shadow transition-colors"
+                                title={locale === 'vi' ? 'Xem bản scan bằng khen' : 'Inspect certificate scan'}
+                              >
+                                <FileText className="h-3 w-3 text-muted" />
+                                <span>{locale === 'vi' ? 'Xem bằng khen' : 'Certificate'}</span>
+                              </button>
+                            )}
                           </div>
-                        ) : (
-                          <img
-                            src={config.visualSrc}
-                            alt={item.titleText}
-                            draggable={false}
-                            className="h-28 sm:h-32 w-auto object-contain"
-                          />
-                        )}
-                      </div>
+                        );
+                      })()}
 
                       {/* Title, Organizer & Concise Description */}
                       <div className="space-y-1 text-center">
@@ -652,29 +1037,23 @@ export function AwardsShowcase({
                         </div>
 
                         <button
+                          ref={(el) => {
+                            ctaBtnRefs.current[idx] = el;
+                          }}
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation();
-                            if (!isFocused) {
+                            if (focusedIndexRef.current !== idx) {
                               glideToCardIndex(idx);
                             } else {
-                              setActiveAwardModal(item);
+                              openAwardModal(item);
                             }
                           }}
-                          className={`shrink-0 rounded-lg px-2.5 py-1 font-mono text-[10px] font-semibold transition-colors ${
-                            isFocused
-                              ? 'bg-ink text-canvas hover:bg-graphite'
-                              : 'bg-black/[0.06] text-ink/70 hover:bg-ink hover:text-canvas'
-                          }`}
+                          className={unfocusedCtaClass}
                         >
-                          {isFocused
-                            ? locale === 'vi'
-                              ? 'Xem minh chứng'
-                              : 'Details'
-                            : locale === 'vi'
-                            ? 'Chọn'
-                            : 'Focus'}
+                          {unfocusedCtaText}
                         </button>
+                      </div>
                       </div>
                     </article>
                   );
@@ -694,24 +1073,20 @@ export function AwardsShowcase({
                 </button>
 
                 <div className="flex items-center gap-2">
-                  {filteredAwards.map((item, idx) => {
-                    const isActive = idx === focusedIndex;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => glideToCardIndex(idx)}
-                        aria-label={`${locale === 'vi' ? 'Chọn' : 'Select'} ${
-                          item.titleText
-                        }`}
-                        className={`h-1.5 rounded-full transition-all duration-300 ${
-                          isActive
-                            ? 'w-6 bg-ink'
-                            : 'w-1.5 bg-ink/20 hover:bg-ink/45'
-                        }`}
-                      />
-                    );
-                  })}
+                  {filteredAwards.map((item, idx) => (
+                    <button
+                      key={item.id}
+                      ref={(el) => {
+                        dotRefs.current[idx] = el;
+                      }}
+                      type="button"
+                      onClick={() => glideToCardIndex(idx)}
+                      aria-label={`${locale === 'vi' ? 'Chọn' : 'Select'} ${
+                        item.titleText
+                      }`}
+                      className={inactiveDotClass}
+                    />
+                  ))}
                 </div>
 
                 <button
@@ -728,7 +1103,7 @@ export function AwardsShowcase({
           )
         ) : (
           /* VIEW 2: OVERVIEW GRID MODE ("Tổng quan") */
-          <div className="mt-5 space-y-4">
+          <div key="grid-view" className="awards-view-enter mt-5 space-y-4">
             <div className="flex flex-wrap items-center justify-center gap-1.5">
               <span className="mono-label mr-1 text-[10px] font-semibold text-muted">
                 {messages.awards.filterType}:
@@ -756,18 +1131,16 @@ export function AwardsShowcase({
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
               {filteredAwards.map((item, idx) => {
                 const config = getCardVisualConfig(item);
-                const hasVerifiedCert = Boolean(
-                  item.certificateAsset &&
-                    item.certificateAsset.src &&
-                    item.certificateAsset.status === 'verified'
-                );
+                const heroVisual = getAwardHeroVisual(item, config, locale);
+                const hasCertificate = Boolean(item.certificateAsset?.src);
 
                 return (
                   <article
                     key={item.id}
-                    className="group flex flex-col justify-between rounded-2xl bg-paper p-4 shadow-xs transition-all duration-200 hover:shadow-md"
+                    style={{ animationDelay: `${Math.min(idx, 8) * 45}ms` }}
+                    className="awards-card-enter group flex flex-col justify-between rounded-2xl bg-paper p-4 shadow-xs transition-[box-shadow,transform] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md"
                   >
-                    <div className="space-y-2.5">
+                    <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">
                         <span
                           style={{
@@ -783,38 +1156,54 @@ export function AwardsShowcase({
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-3">
-                        <img
-                          src={config.visualSrc}
-                          alt={item.titleText}
-                          className="h-14 w-20 shrink-0 rounded-lg bg-canvas object-contain p-1"
+                      {/* Hero Trophy / Cup Showcase with Deep Shadow */}
+                      <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-xl bg-gradient-to-b from-[#FAFBFD] via-[#F3F5F9] to-[#E6EAF2] border border-black/[0.04] p-2">
+                        <div
+                          className="absolute h-20 w-20 rounded-full blur-lg opacity-35 pointer-events-none"
+                          style={{ backgroundColor: config.accentColor }}
                         />
-                        <div className="min-w-0">
-                          <h3 className="font-display text-sm font-bold text-ink line-clamp-2">
-                            <button
-                              type="button"
-                              onClick={() => setActiveAwardModal(item)}
-                              className="text-left hover:underline"
-                            >
-                              {item.titleText}
-                            </button>
-                          </h3>
-                          <p className="font-mono text-[10px] text-muted line-clamp-1">
-                            {item.organizerText}
-                          </p>
+                        <div className="relative z-10 flex flex-col items-center justify-center">
+                          <img
+                            src={heroVisual.src}
+                            alt={heroVisual.alt}
+                            className={`h-22 w-auto max-h-24 max-w-full object-contain ${
+                              heroVisual.isTrophy
+                                ? 'filter drop-shadow-[0_14px_16px_rgba(0,0,0,0.30)] drop-shadow-[0_4px_6px_rgba(0,0,0,0.16)]'
+                                : 'filter drop-shadow-[0_6px_10px_rgba(0,0,0,0.10)]'
+                            }`}
+                          />
+                          {heroVisual.isTrophy && (
+                            <div className="mt-1 h-1.5 w-20 rounded-[100%] bg-black/28 blur-[2.5px] pointer-events-none" />
+                          )}
                         </div>
+
+                        {hasCertificate && (
+                          <button
+                            type="button"
+                            onClick={() => openAwardModal(item)}
+                            className="absolute bottom-2 left-2 z-20 flex items-center gap-1 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-mono font-medium text-ink shadow-xs border border-border/80 backdrop-blur-xs hover:bg-white hover:text-accent transition-all"
+                            title={locale === 'vi' ? 'Xem bản scan bằng khen' : 'Inspect certificate scan'}
+                          >
+                            <FileText className="h-3 w-3 text-muted" />
+                            <span>{locale === 'vi' ? 'Bằng khen' : 'Certificate'}</span>
+                          </button>
+                        )}
                       </div>
 
-                      {hasVerifiedCert && item.certificateAsset && (
-                        <MediaItemFrame
-                          asset={item.certificateAsset}
-                          locale={locale}
-                          fallbackTitle={item.titleText}
-                          preserveAspectRatio
-                          compact
-                          onInspect={() => setActiveAwardModal(item)}
-                        />
-                      )}
+                      <div className="min-w-0">
+                        <h3 className="font-display text-sm font-bold text-ink line-clamp-2">
+                          <button
+                            type="button"
+                            onClick={() => openAwardModal(item)}
+                            className="text-left hover:underline"
+                          >
+                            {item.titleText}
+                          </button>
+                        </h3>
+                        <p className="font-mono text-[10px] text-muted line-clamp-1">
+                          {item.organizerText}
+                        </p>
+                      </div>
 
                       <p className="text-xs leading-relaxed text-muted line-clamp-2">
                         {item.descriptionText}
@@ -828,7 +1217,7 @@ export function AwardsShowcase({
                           targetPosRef.current = idx;
                           currentPosRef.current = idx;
                           lastRestingIntRef.current = idx;
-                          setFocusedIndex(idx);
+                          focusedIndexRef.current = -1;
                           setViewMode('focus');
                         }}
                         className="font-mono text-[11px] text-muted hover:text-ink"
@@ -838,7 +1227,7 @@ export function AwardsShowcase({
 
                       <button
                         type="button"
-                        onClick={() => setActiveAwardModal(item)}
+                        onClick={() => openAwardModal(item)}
                         className="rounded-lg bg-canvas px-2.5 py-1 font-mono text-[11px] font-semibold text-ink hover:bg-ink hover:text-canvas"
                       >
                         {locale === 'vi' ? 'Chi tiết' : 'Details'}
@@ -857,15 +1246,21 @@ export function AwardsShowcase({
         mounted &&
         createPortal(
           <div
-            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 p-3 sm:p-6 backdrop-blur-sm animate-fadeIn"
+            className={`fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 p-3 sm:p-6 backdrop-blur-sm ${
+              isModalClosing ? 'awards-modal-backdrop-out' : 'awards-modal-backdrop-in'
+            }`}
             role="dialog"
             aria-modal="true"
             aria-labelledby="award-modal-title"
             onClick={(e) => {
-              if (e.target === e.currentTarget) setActiveAwardModal(null);
+              if (e.target === e.currentTarget) closeAwardModal();
             }}
           >
-            <div className="relative flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-paper text-ink shadow-2xl">
+            <div
+              className={`relative flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-paper text-ink shadow-2xl ${
+                isModalClosing ? 'awards-modal-panel-out' : 'awards-modal-panel-in'
+              }`}
+            >
               <div className="flex items-start justify-between gap-4 bg-canvas px-5 py-3.5 sm:px-6">
                 <div className="space-y-0.5">
                   <div className="flex flex-wrap items-center gap-2">
@@ -886,7 +1281,7 @@ export function AwardsShowcase({
 
                 <button
                   type="button"
-                  onClick={() => setActiveAwardModal(null)}
+                  onClick={() => closeAwardModal()}
                   className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-paper text-ink shadow-xs hover:bg-ink hover:text-canvas"
                   aria-label="Close"
                 >
@@ -970,7 +1365,7 @@ export function AwardsShowcase({
                   {activeAwardModal.relatedProjectLocalized && (
                     <Link
                       href={`/${locale}/work/${activeAwardModal.relatedProjectLocalized.slug}`}
-                      onClick={() => setActiveAwardModal(null)}
+                      onClick={() => closeAwardModal()}
                       className="inline-flex items-center gap-1.5 rounded-lg bg-canvas px-3 py-1.5 font-mono text-xs font-medium text-ink hover:bg-ink hover:text-canvas"
                     >
                       <FolderGit2 className="h-3.5 w-3.5" />
@@ -981,7 +1376,7 @@ export function AwardsShowcase({
                   {activeAwardModal.relatedActivityLocalized && (
                     <Link
                       href={`/${locale}/journey/${activeAwardModal.relatedActivityLocalized.slug}`}
-                      onClick={() => setActiveAwardModal(null)}
+                      onClick={() => closeAwardModal()}
                       className="inline-flex items-center gap-1.5 rounded-lg bg-canvas px-3 py-1.5 font-mono text-xs font-medium text-ink hover:bg-ink hover:text-canvas"
                     >
                       <Milestone className="h-3.5 w-3.5" />
@@ -993,7 +1388,7 @@ export function AwardsShowcase({
                     (activeAwardModal.verificationUrl.startsWith('/') ? (
                       <Link
                         href={`/${locale}${activeAwardModal.verificationUrl}`}
-                        onClick={() => setActiveAwardModal(null)}
+                        onClick={() => closeAwardModal()}
                         className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3 py-1.5 font-mono text-xs font-semibold text-canvas hover:bg-graphite"
                       >
                         <span>

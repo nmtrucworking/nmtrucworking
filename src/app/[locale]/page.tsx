@@ -396,32 +396,32 @@ export default async function HomePage({ params }: HomePageProps) {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
               <div className="p-4 rounded-xl bg-canvas border border-line/60 space-y-2">
-                <h3 className="font-bold text-sm text-ink font-display">System Architecture</h3>
+                <h3 className="font-bold text-sm text-ink font-display">System Analysis & Architecture</h3>
                 <ul className="space-y-1.5 text-muted text-[11px]">
-                  <li>• Multi-Tenant Domain Isolation</li>
-                  <li>• Service Boundaries & Microservices</li>
-                  <li>• RBAC & Membership Models</li>
-                  <li>• REST API & Data Schema Design</li>
+                  <li>• Multi-Surface Monorepo (Turborepo)</li>
+                  <li>• Tenant-Scoped RBAC & Role Boundaries</li>
+                  <li>• REST API & OpenAPI Schema Contracts</li>
+                  <li>• PostgreSQL Relational Data Modeling</li>
                 </ul>
               </div>
 
               <div className="p-4 rounded-xl bg-canvas border border-line/60 space-y-2">
-                <h3 className="font-bold text-sm text-ink font-display">Data & Intelligence</h3>
+                <h3 className="font-bold text-sm text-ink font-display">Data & Algorithms</h3>
                 <ul className="space-y-1.5 text-muted text-[11px]">
-                  <li>• Machine Learning (XGBoost/LightGBM)</li>
-                  <li>• SHAP Model Explainability</li>
-                  <li>• dbt & Star-Schema Data Modeling</li>
-                  <li>• SQL ETL & Funnel Telemetry</li>
+                  <li>• Spaced Repetition Systems (FSRS-6)</li>
+                  <li>• Multi-Objective Optimization Models</li>
+                  <li>• Exploratory Data Analysis & Parquet Pipelines</li>
+                  <li>• Background Queues (Redis / BullMQ)</li>
                 </ul>
               </div>
 
               <div className="p-4 rounded-xl bg-canvas border border-line/60 space-y-2">
-                <h3 className="font-bold text-sm text-ink font-display">Product Strategy</h3>
+                <h3 className="font-bold text-sm text-ink font-display">Business Analysis & Delivery</h3>
                 <ul className="space-y-1.5 text-muted text-[11px]">
-                  <li>• Product Discovery & Requirement Specs</li>
-                  <li>• RICE Backlog Prioritization</li>
-                  <li>• Checkout Conversion Optimization</li>
-                  <li>• User Journey Telemetry Mapping</li>
+                  <li>• Software Requirements Specifications (SRS)</li>
+                  <li>• 21 Use Case Group Domain Baselines</li>
+                  <li>• Edge Cloud Infrastructure (Cloudflare / OpenNext)</li>
+                  <li>• Digital Experience & QR Narrative Integration</li>
                 </ul>
               </div>
             </div>
@@ -440,8 +440,8 @@ export default async function HomePage({ params }: HomePageProps) {
               </h2>
               <p className="text-xs text-canvas/70 leading-relaxed sm:text-sm">
                 {locale === 'vi'
-                  ? 'Xem chi tiết tư cách thành viên, trách nhiệm tại các tổ chức (NJEC, NIIC, Đảng Cộng sản Việt Nam), dòng thời gian hoạt động và các ghi nhận đã xác thực.'
-                  : 'Inspect verified organizational affiliations (NJEC, NIIC, CPV membership), chronological activity milestones, and recognitions.'}
+                  ? 'Xem chi tiết vai trò chuyên môn, trách nhiệm tại các tổ chức (NJEC, NIIC), dòng thời gian hoạt động và các giải thưởng, chứng nhận đã xác thực.'
+                  : 'Inspect verified organizational affiliations (NJEC, NIIC), chronological activity milestones, and verified academic honors and recognitions.'}
               </p>
             </div>
 

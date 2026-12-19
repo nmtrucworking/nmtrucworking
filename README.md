@@ -1,59 +1,96 @@
-# Hi there, I'm Jin (@nmtrucworking) 👋
+# Hi there, I'm Nguyễn Minh Trúc (Jin) 👋
 
 ### **Information Systems × Data × Product**
 
-> *"Systems in Motion — Turning ambiguous problems into structures teams can understand, build, and evaluate."*
+> *"Systems in Motion — Turning ambiguous requirements into clear domain architectures, reliable data flows, and digital products teams can build and evaluate."*
 
 ---
 
 ### 📌 About Me
 
-I specialize in bridging the gap between business strategy, system architecture, and data engineering. Whether designing multi-tenant SaaS service boundaries, building explainable machine learning pipelines, or optimizing checkout conversion funnels, my work centers on **evidence over claims**.
+I am an **Information Systems** student at **Nguyen Tat Thanh University** (Cohort 2024 – Expected 2027, Cumulative GPA **3.48 / 4.00**), based in Ho Chi Minh City, Vietnam.
 
-- 🔭 **Focus Areas:** System Architecture, Predictive Modeling, Data Analytics, Product Discovery.
+My work centers on **bridging business requirements, software architecture, and data engineering**. Whether modeling multi-surface platform boundaries for university innovation centers, implementing adaptive algorithms, or structuring multi-tenant authorization policies, my approach prioritizes **evidence over unsupported claims**.
+
+- 🎯 **Target Direction:** IT Business Analyst, System Analyst, Data Analyst, Product Development & Technical Delivery.
 - ⚡ **Methodology:** `INPUT → INTERPRET → STRUCTURE → BUILD → EVALUATE`
 - 🌐 **Location:** Ho Chi Minh City, Vietnam
+- 💼 **Portfolio:** [nguyenminhtruc.site](https://nguyenminhtruc.site)
+- 📧 **Direct Work Email:** [work@nguyenminhtruc.site](mailto:work@nguyenminhtruc.site)
 
 ---
 
-### 🚀 Role Lenses & Specializations
+### 🚀 Core Focus & Capability Matrix
 
-| Role Lens | Core Focus & Capability Baseline | Featured Case Study |
+| Domain Lens | Core Focus & Capability Baseline | Verifiable Artifacts & Deliverables |
 |---|---|---|
-| **SA (System Analyst)** | Domain service boundaries, multi-tenant RBAC policies, schema design | **Operations Hub** (SaaS Tenant Architecture) |
-| **DS (Data Scientist)** | Predictive modeling (XGBoost), SHAP explainability, feature engineering | **Customer Churn Engine** (ROC-AUC 0.892) |
-| **DA (Data Analyst)** | SQL/dbt data modeling, inventory velocity control, operational BI | **Supply Chain Analytics** (-34% Stockouts) |
-| **PRODUCT (Product)** | Telemetry funnel mapping, checkout conversion, RICE prioritization | **E-Commerce Platform** (+24% Conversion) |
-| **BA (Business Analyst)**| Use-case baselines, requirements specs, business rule validation | **Process & Domain Modeling** |
+| **Business Analysis (BA)** | Stakeholder requirement gathering, Software Requirements Specifications (SRS), business rules, process modeling | **Operations Hub** (21 use case group baseline), **Vocelune** (SRS specifications) |
+| **System Analysis (SA)** | Multi-surface monorepo architectures, tenant-scoped RBAC, relational data modeling, REST API & OpenAPI contracts | **NIIC Platform** (Multi-surface system design), **Hiram Ting Portfolio** (Next.js 16 App Router) |
+| **Data Analysis & Systems (DA)** | Relational SQL schemas, parquet data pipelines, exploratory data analysis (EDA), multi-objective optimization | **SIEV 2026 Conference Research** (Ambulance dispatch optimization), **RecoBridge** (Synerise RecSys EDA) |
+| **Product & Technical Delivery** | Product definition, physical/digital experiential concepts, edge deployments, 2-member team coordination | **Senova / Calmora** (NTTU Startup Finalist, 3 product tiers), **NIIC Platform** (Live production release) |
 
 ---
 
-### 🛠️ Tech Stack & Tools
+### 🛠️ Tech Stack & Engineering Tools
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-CC292B?style=flat-square&logo=microsoftsqlserver&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js_14-000000?style=flat-square&logo=next.js&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)
-![dbt](https://img.shields.io/badge/dbt-FF694B?style=flat-square&logo=dbt&logoColor=white)
-![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+- **Languages:** TypeScript, JavaScript, Python, C++, SQL
+- **Frontend & Web:** Next.js (App Router), React, Tailwind CSS, Vite, HTML/CSS
+- **Backend & APIs:** NestJS, FastAPI, REST APIs, OpenAPI / Swagger
+- **Databases & Processing:** PostgreSQL, Prisma ORM, Redis, BullMQ
+- **Infrastructure & Cloud:** Cloudflare Workers, Cloudflare R2, OpenNext, Docker, Render, Turborepo
+- **Development & CI/CD:** Git, GitHub Actions, VS Code, Postman
 
 ---
 
-### 🧠 Vocelune — Adaptive Vocabulary Learning
+### 🌟 Selected Projects & Engineering Case Studies
 
-**[Vocelune](https://github.com/nmtrucworking/Vocelune)** is an English vocabulary-learning application focused on **Active Recall**, **FSRS-6 adaptive spaced repetition**, configurable assessments, and measurable study activity.
+#### 1. [NIIC Platform — Innovation & Competition Operations Platform](https://nguyenminhtruc.site/en/work/niic-platform)
+* **Stage:** Production · Live at [nttu.startup.niic.vn](https://nttu.startup.niic.vn) · **Role:** Lead Developer & Technical Lead (2-member engineering team)
+* **Architecture:** Turborepo monorepo encompassing 8 application packages: public discovery (`@niic/public-web`), participant workspace (`@niic/participant-web`), judging portal (`@niic/lecturer-web`), operations and admin surfaces, centralized NestJS API (`@niic/api`), and BullMQ background worker.
+* **Key Delivery:** Centralized PostgreSQL Single Source of Truth via Prisma ORM, blind-review scoring RBAC, Cloudflare R2 file storage, and edge cloud infrastructure.
 
-- **Product workflows:** Flashcard self-grading, vocabulary decks, CSV/XLSX imports, practice tests, and review statistics.
-- **Architecture:** Next.js 15, NestJS 11, TypeScript, Prisma/PostgreSQL, Redis/BullMQ, and `ts-fsrs`.
-- **Project stage:** Functional application in active development; learning-outcome gains and production readiness have not been independently verified.
+#### 2. [Vocelune — Adaptive English Vocabulary Learning](https://github.com/nmtrucworking/Vocelune)
+* **Stage:** Functional Prototype in Active Development · **Role:** Solo Product & Software Designer
+* **Core Mechanisms:** Active Recall workflows paired with the **FSRS-6 (Free Spaced Repetition Scheduler v6)** adaptive algorithm via `ts-fsrs`.
+* **Architecture:** TypeScript monorepo with Next.js 15 App Router, NestJS 11 backend, PostgreSQL, Prisma, and Redis/BullMQ asynchronous job processing.
+* **Evidence Limits:** Product is functional with automated tests and CI; clinical memory retention gains have not yet been evaluated.
 
-[Explore the portfolio case study](https://nguyenminhtruc.site/en/work/vocelune) · [View source code](https://github.com/nmtrucworking/Vocelune)
+#### 3. [Operations Hub — Multi-Tenant Operations Platform](https://github.com/nmtrucworking/operations-hub)
+* **Stage:** Team Prototype · **Role:** Lead System Analyst & Backend Contributor (3-member team)
+* **Baseline Scope:** Requirements baseline defining **21 use case groups** spanning organization provisioning, tenant-scoped RBAC, membership lifecycles, and isolated data boundaries.
+* **Stack:** NestJS, Next.js, TypeScript, PostgreSQL, and Prisma ORM.
+
+#### 4. [Senova — Vietnamese Lotus Tea Experience](https://senova.nguyenminhtruc.site)
+* **Stage:** Team Product Prototype · **Role:** Product & Team Lead (Calmora Team, 3 members)
+* **Distinction:** Finalist in **NTTU Innovation Startup Challenge 2026**. Structured into 3 product tiers: Classic, Petal Pack (core experiential dried whole flower), and Gift Set, paired with a QR-guided interactive brewing ritual.
+* **Evidence Limits:** All financial metrics in the pitch deck represent business plan forecasts and assumptions, not realized commercial sales.
+
+#### 5. [Prof. Dr. Hiram Ting — Academic Portfolio Platform](https://github.com/nmtrucworking/hiramting-portfolio)
+* **Stage:** Production · **Role:** Freelance Full-Stack Developer (Client Engagement, 2026)
+* **Scope:** Migrated legacy Vite/Lovable frontend into a statically validated **Next.js 16 App Router**, React 19, TypeScript, and **OpenNext Cloudflare Workers** edge deployment.
+* **Boundary:** Client retains all academic rights, research publications, and personal brand ownership.
+
+#### 6. [RecoBridge — Recommendation Pipeline Integration](https://github.com/nmtrucworking/recobridge)
+* **Stage:** Academic Exploration · **Role:** Solo Academic Researcher
+* **Scope:** Exploratory data analysis (EDA) of the Synerise RecSys Challenge 2025 dataset, parquet feature extraction pipelines, and REST API contract design for recommendation serving.
 
 ---
 
-### 🌐 Connect & Portfolio Repository
+### 🏆 Verified Honors & Recognitions
+
+*Every published achievement is corroborated by official scanned certificates on disk:*
+
+1. **Consolation Prize (*Giải Khuyến khích*)** — Cuộc thi "Sáng tạo với Gen A.I." Năm 2025, Khoa Quản trị Kinh doanh, Trường ĐH Nguyễn Tất Thành (22/11/2025, Số QĐ: 11/QTKD/2025).
+2. **Scientific Paper Presenter (*Báo cáo viên Hội thảo Khoa học*)** — Hội thảo Khoa học SIEV-2026: "Tối ưu đa mục tiêu điều phối xe cấp cứu điện dựa trên mức độ khẩn cấp, thời gian di chuyển, khả năng tiếp nhận y tế và trạng thái năng lượng", Trường ĐH Nguyễn Tất Thành (15/10/2026).
+3. **Competition Finalist (*Vòng Chung kết*)** — Cuộc thi Khởi nghiệp Đổi mới Sáng tạo NTTU 2026 (Trưởng nhóm Calmora / Dự án Senova).
+4. **Certificate of Active Participation & Memorial Crystal Trophy** — Cuộc thi Công nghệ thông tin IT Solution Challenge 2026, Khoa Công nghệ Thông tin, Trường ĐH Nguyễn Tất Thành.
+5. **High Achievement Award (*Chứng nhận Đạt thành tích cao*)** — Cuộc thi Khoảnh khắc IT Năm 2024, Khoa Công nghệ Thông tin, Trường ĐH Nguyễn Tất Thành (22/11/2024, Số: 06L.KKIT-CNTT).
+6. **Certificate of Completion (*Chứng nhận Hoàn thành*)** — Khóa học Sáng tạo nội dung số, Trường ĐH Nguyễn Tất Thành (13/03/2026, Số QĐ: 559/QĐ-NTT).
+7. **Certificate of Merit (*Giấy Khen*)** — Ban Chấp hành Đoàn TNCS Hồ Chí Minh Xã An Ninh tặng thưởng thành tích xuất sắc trong công tác tổ chức chương trình "Trung thu trao em năm 2026".
+
+---
+
+### 🌐 Connect & Portfolio Source
 
 This repository (`nmtrucworking/nmtrucworking`) contains the source code for my **Bilingual Personal Portfolio Website** built with Next.js App Router, Tailwind CSS, and JSON Schema Data Validation.
 
@@ -72,10 +109,10 @@ cd nmtrucworking
 # Install dependencies
 npm install
 
-# Run JSON schema validation
+# Run strict JSON schema and relational ID validation
 npm run validate-data
 
-# Start development server
+# Start local development server
 npm run dev
 
 # Build production bundle
@@ -84,23 +121,20 @@ npm run build
 </details>
 
 <details>
-<summary>🗂️ <b>Content Architecture Guide: Roles, Journey, Awards & Media</b></summary>
+<summary>🗂️ <b>Strict Content Architecture Guide</b></summary>
 
-The portfolio uses a strictly validated, bilingual (`en` / `vi`) JSON Content Model located in `src/content/data/` and verified at build time by `scripts/validate-data.mjs` against JSON Schemas in `src/content/schemas/`:
+The portfolio enforces strict data validation using JSON Schemas in `src/content/schemas/` executed via `scripts/validate-data.mjs`:
 
-| Data File | Schema | Purpose |
+| Data File | Schema | Description |
 |---|---|---|
-| `src/content/data/media.json` | `media.schema.json` | Reusable media asset registry (`portrait`, `logo`, `activity`, `event`, `team-project`, `certificate`, `archive`, `diagram`) with visibility and upload verification states. |
-| `src/content/data/roles.json` | `roles.schema.json` | **Roles & Affiliations** (`political-civic`, `leadership-organizations`, `professional-technical`, `community-volunteering`), distinguishing `leadership`, `specialist`, and `membership` role types, plus `privacySettings` for political affiliation visibility. |
-| `src/content/data/journey.json` | `journey.schema.json` | **My Journey** chronological items (`academic`, `organizations`, `events`, `leadership`, `milestones`) and full Activity Detail pages at `/[locale]/journey/[slug]`. |
-| `src/content/data/awards.json` | `awards.schema.json` | **Honors & Recognitions** (`academic`, `competitions`, `leadership-contributions`, `certifications`, `other-recognitions`), strictly separating `award`, `nomination`, `completion-certificate`, `participation`, and `recognition`. |
+| `src/content/data/profile.json` | `profile.schema.json` | Core identification, positioning, contact channels, and CV references. |
+| `src/content/data/projects.json` | `projects.schema.json` | Complete project registry, architecture case studies, metrics, and repository links. |
+| `src/content/data/roles.json` | `roles.schema.json` | Organizational roles, responsibilities, contributions, and privacy controls. |
+| `src/content/data/journey.json` | `journey.schema.json` | Chronological activity timeline with detailed verification links. |
+| `src/content/data/awards.json` | `awards.schema.json` | Authenticated honors, academic conference presentations, competition prizes, and course certificates. |
+| `src/content/data/media.json` | `media.schema.json` | Reusable media registry linking real images, diagrams, and certificate scans. |
 
-### How to Add or Update Content
-1. **Add Media Asset:** Place the real image/scan in `public/media/` (`roles/`, `journey/`, `certificates/`, `logos/`, or `projects/`) and register its `id`, dimensions, bilingual `alt`/`caption`, and `"status": "verified"` in `src/content/data/media.json`.
-2. **Add a Role, Journey Milestone, or Award:** Append an entry to `roles.json`, `journey.json`, or `awards.json` referencing valid IDs across `relatedProjects`, `relatedRoleIds`, `relatedActivityIds`, `relatedAwardIds`, and media IDs.
-3. **Privacy Control:** Set `"visibility": "private"` on any role, journey item, award, link, or media asset to hide it from the public build, or toggle `privacySettings.showPoliticalMembershipByDefault` in `roles.json`.
-4. **Verify Integrity:** Run `npm run validate-data` to check both JSON Schema compliance and cross-entity ID references. See [`DATA_REQUIRED.md`](./DATA_REQUIRED.md) for the checklist of pending documentary photos and certificate scans.
 </details>
 
 ---
-*Maintained by [@nmtrucworking](https://github.com/nmtrucworking) • Systems in Motion*
+*Maintained by [@nmtrucworking](https://github.com/nmtrucworking) • Systems in Motion • Last Audited: October 31, 2026*

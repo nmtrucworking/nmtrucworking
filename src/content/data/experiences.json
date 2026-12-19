@@ -2,6 +2,84 @@
   "$schema": "../schemas/experiences.schema.json",
   "experiences": [
     {
+      "id": "niic",
+      "organization": {
+        "en": "NTTU Innovation & Incubation Center (NIIC)",
+        "vi": "Trung tâm Sáng tạo và Ươm tạo Khởi nghiệp NTTU (NIIC)"
+      },
+      "organizationShort": "NIIC / NTTU",
+      "role": {
+        "en": "Lead Developer & Technical Lead",
+        "vi": "Lead Developer & Technical Lead"
+      },
+      "period": {
+        "start": "2026",
+        "end": null
+      },
+      "tags": ["Technical Leadership", "System Architecture", "Multi-Surface Platform", "Competition Operations"],
+      "summary": {
+        "en": "Guiding technical architecture, full-stack implementation, and multi-surface deployment for NIIC's digital competition and incubation platform in a 2-member development team.",
+        "vi": "Phụ trách định hướng kiến trúc kỹ thuật, triển khai full-stack và vận hành nền tảng đa phân hệ phục vụ cuộc thi và ươm tạo khởi nghiệp của NIIC trong nhóm kỹ thuật 2 thành viên."
+      },
+      "dimensions": [
+        {
+          "label": "ROLE",
+          "value": {
+            "en": "Technical Lead & System Analyst",
+            "vi": "Technical Lead & Phân tích Hệ thống"
+          }
+        },
+        {
+          "label": "FOCUS",
+          "value": {
+            "en": "Multi-surface competition operations & RBAC",
+            "vi": "Vận hành cuộc thi đa phân hệ & phân quyền RBAC"
+          }
+        },
+        {
+          "label": "TEAM",
+          "value": {
+            "en": "2-member engineering team",
+            "vi": "Nhóm phát triển 2 thành viên"
+          }
+        }
+      ],
+      "activities": [
+        {
+          "id": "niic-deployment-2026",
+          "year": 2026,
+          "month": null,
+          "title": {
+            "en": "Platform Architecture & Staged Rollout",
+            "vi": "Kiến trúc Nền tảng & Triển khai Theo giai đoạn"
+          },
+          "description": {
+            "en": "Designed domain models, REST API specifications, and multi-tenant authentication boundaries for public, participant, and operational workflows.",
+            "vi": "Thiết kế mô hình dữ liệu, đặc tả REST API và cơ chế xác thực đa phân hệ phục vụ cổng thông tin công khai, thí sinh và ban tổ chức."
+          }
+        }
+      ],
+      "contributions": [
+        {
+          "id": "niic-architecture-delivery",
+          "title": {
+            "en": "Multi-Surface Platform Architecture",
+            "vi": "Kiến trúc Nền tảng Đa Phân hệ"
+          },
+          "subtitle": {
+            "en": "Centralized PostgreSQL authority with isolated surfaces",
+            "vi": "Hệ thống dữ liệu tập trung với các phân hệ độc lập"
+          },
+          "description": {
+            "en": "Architected Turborepo monorepo connecting Next.js interfaces with NestJS API, Prisma ORM, and PostgreSQL single source of truth.",
+            "vi": "Xây dựng kiến trúc monorepo Turborepo kết nối các giao diện Next.js với NestJS API, Prisma ORM và cơ sở dữ liệu PostgreSQL chuẩn."
+          },
+          "evidence": ["System Architecture", "OpenAPI Specifications", "Docker Deployment"]
+        }
+      ],
+      "relatedProjects": ["niic-platform"]
+    },
+    {
       "id": "njec",
       "organization": {
         "en": "NJEC — Young Entrepreneurs Club",
@@ -13,20 +91,20 @@
         "vi": "Thành viên Ban Công nghệ"
       },
       "period": {
-        "start": "2026",
+        "start": "2025",
         "end": null
       },
       "tags": ["Community", "Technology", "Startup Ecosystem", "Operations"],
       "summary": {
-        "en": "Contributing to NJEC's Technology Committee, with a focus on applying technology to club operations, member management, and entrepreneurship programs.",
-        "vi": "Tham gia Ban Công nghệ của NJEC, tập trung vào việc ứng dụng công nghệ cho hoạt động vận hành câu lạc bộ, quản lý thành viên và các chương trình hỗ trợ khởi nghiệp."
+        "en": "Contributing to NJEC's Technology Committee since 2025, applying digital systems to club member management, operations, and entrepreneurship training programs.",
+        "vi": "Tham gia Ban Công nghệ NJEC từ năm 2025, ứng dụng giải pháp số vào quản lý thành viên, vận hành câu lạc bộ và các chương trình tập huấn khởi nghiệp sinh viên."
       },
       "dimensions": [
         {
           "label": "ROLE",
           "value": {
-            "en": "Technology Committee",
-            "vi": "Ban Công nghệ"
+            "en": "Technology Committee Specialist",
+            "vi": "Chuyên môn Ban Công nghệ"
           }
         },
         {
@@ -50,25 +128,25 @@
           "year": 2026,
           "month": "JUL",
           "title": {
-            "en": "Club Operations Support",
-            "vi": "Hỗ trợ vận hành CLB"
+            "en": "Club Operations & Training Support",
+            "vi": "Hỗ trợ Vận hành & Tập huấn CLB"
           },
           "description": {
-            "en": "Supported NJEC training activities in early July 2026.",
-            "vi": "Hỗ trợ các chương trình tập huấn của NJEC vào đầu tháng 07/2026."
+            "en": "Supported NJEC training activities and operational workflows in early July 2026.",
+            "vi": "Hỗ trợ các chương trình tập huấn và luồng vận hành của NJEC vào đầu tháng 07/2026."
           }
         },
         {
-          "id": "joined-njec-2026",
-          "year": 2026,
+          "id": "joined-njec-2025",
+          "year": 2025,
           "month": null,
           "title": {
-            "en": "Joined NJEC",
-            "vi": "Gia nhập NJEC"
+            "en": "Joined NJEC Technology Committee",
+            "vi": "Gia nhập Ban Công nghệ NJEC"
           },
           "description": {
-            "en": "Joined the Technology Committee.",
-            "vi": "Tham gia Ban Công nghệ."
+            "en": "Joined the Technology Committee to support digital workflows and member data management.",
+            "vi": "Gia nhập Ban Công nghệ nhằm hỗ trợ số hóa luồng công việc và quản lý dữ liệu thành viên."
           }
         }
       ],
@@ -84,45 +162,91 @@
             "vi": "Số hóa hoạt động quản lý thành viên"
           },
           "description": {
-            "en": "Contributed to a system supporting member management, activities, achievements, and participation history for NJEC.",
-            "vi": "Tham gia xây dựng hệ thống hỗ trợ quản lý thành viên, hoạt động, thành tích và lịch sử tham gia của NJEC."
+            "en": "Contributed to an internal system supporting member records, activities, and participation tracking for NJEC.",
+            "vi": "Tham gia xây dựng hệ thống nội bộ hỗ trợ quản lý hồ sơ thành viên, hoạt động và theo dõi lịch sử tham gia của NJEC."
           },
-          "evidence": ["Member management", "Activity history", "Operational workflow", "Documentation"]
-        },
-        {
-          "id": "technology-operations",
-          "title": {
-            "en": "Technology Operations",
-            "vi": "Vận hành công nghệ"
-          },
-          "subtitle": {
-            "en": "Supporting the club's digital infrastructure",
-            "vi": "Hỗ trợ hạ tầng số của câu lạc bộ"
-          },
-          "description": {
-            "en": "Supported internal technology needs and club programs, helping translate manual processes into more structured operational workflows.",
-            "vi": "Hỗ trợ các nhu cầu công nghệ trong hoạt động nội bộ và các chương trình của câu lạc bộ, góp phần chuyển quy trình thủ công thành những luồng vận hành có cấu trúc hơn."
-          },
-          "evidence": []
-        },
-        {
-          "id": "startup-ecosystem",
-          "title": {
-            "en": "Startup Ecosystem",
-            "vi": "Hệ sinh thái khởi nghiệp"
-          },
-          "subtitle": {
-            "en": "Connecting technology with entrepreneurship activities",
-            "vi": "Kết nối công nghệ với hoạt động khởi nghiệp"
-          },
-          "description": {
-            "en": "Connected technology practice with entrepreneurship and community activities through related project work.",
-            "vi": "Kết nối thực hành công nghệ với các hoạt động khởi nghiệp và cộng đồng thông qua những dự án liên quan."
-          },
-          "evidence": []
+          "evidence": ["Member management", "Activity history", "Operational workflow"]
         }
       ],
       "relatedProjects": ["senova"]
+    },
+    {
+      "id": "freelance-engineering",
+      "organization": {
+        "en": "Independent Client & Freelance Engagements",
+        "vi": "Hợp đồng Freelance & Dự án Khách hàng Độc lập"
+      },
+      "organizationShort": "FREELANCE",
+      "role": {
+        "en": "Freelance Full-Stack Developer",
+        "vi": "Lập trình viên Full-Stack Freelance"
+      },
+      "period": {
+        "start": "2026",
+        "end": null
+      },
+      "tags": ["Freelance", "Web Engineering", "Cloudflare Workers", "Client Delivery"],
+      "summary": {
+        "en": "Delivering production web solutions, responsive frontend architectures, and edge deployments for academic clients and independent partners.",
+        "vi": "Cung cấp giải pháp web hoàn chỉnh, kiến trúc frontend tương thích và triển khai edge computing cho khách hàng học thuật và đối tác độc lập."
+      },
+      "dimensions": [
+        {
+          "label": "ROLE",
+          "value": {
+            "en": "Freelance Web Developer",
+            "vi": "Lập trình viên Web Freelance"
+          }
+        },
+        {
+          "label": "STACK",
+          "value": {
+            "en": "Next.js, React, TypeScript, Cloudflare",
+            "vi": "Next.js, React, TypeScript, Cloudflare"
+          }
+        },
+        {
+          "label": "DELIVERY",
+          "value": {
+            "en": "Direct client collaboration & CI/CD",
+            "vi": "Làm việc trực tiếp khách hàng & CI/CD"
+          }
+        }
+      ],
+      "activities": [
+        {
+          "id": "hiram-ting-redesign-2026",
+          "year": 2026,
+          "month": null,
+          "title": {
+            "en": "Academic Portfolio Architecture & Redesign",
+            "vi": "Tái cấu trúc & Thiết kế Nền tảng Portfolio Học thuật"
+          },
+          "description": {
+            "en": "Migrated legacy frontend to Next.js 16 App Router with OpenNext Cloudflare deployment, preserving content fidelity.",
+            "vi": "Chuyển đổi giao diện cũ sang Next.js 16 App Router với OpenNext trên Cloudflare, bảo đảm tính toàn vẹn dữ liệu học thuật."
+          }
+        }
+      ],
+      "contributions": [
+        {
+          "id": "hiram-ting-delivery",
+          "title": {
+            "en": "Academic Portfolio Web Architecture",
+            "vi": "Kiến trúc Website Portfolio Học thuật"
+          },
+          "subtitle": {
+            "en": "High-performance edge deployment on Cloudflare",
+            "vi": "Triển khai hiệu năng cao trên Cloudflare Workers"
+          },
+          "description": {
+            "en": "Refactored content architecture into structured TypeScript modules with optimized responsive layouts.",
+            "vi": "Tái cấu trúc kiến trúc nội dung thành các module TypeScript có cấu trúc với giao diện responsive tối ưu."
+          },
+          "evidence": ["Next.js App Router", "Cloudflare Workers Deployment", "TypeScript Architecture"]
+        }
+      ],
+      "relatedProjects": ["hiramting-portfolio"]
     }
   ]
 }

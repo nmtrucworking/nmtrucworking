@@ -15,16 +15,16 @@
     "availability": "Sẵn sàng cho các vị trí & dự án phù hợp"
   },
   "roles": {
-    "all": "Tất cả vai trò",
-    "DA": "Chuyên viên Phân tích Dữ liệu (DA)",
-    "DS": "Khoa học Dữ liệu (DS)",
+    "all": "Tất cả góc nhìn",
     "BA": "Phân tích Nghiệp vụ (BA)",
     "SA": "Phân tích Hệ thống (SA)",
-    "PRODUCT": "Quản lý Sản phẩm (Product)"
+    "DA": "Chuyên viên Phân tích Dữ liệu (DA)",
+    "PRODUCT": "Phát triển Sản phẩm (Product)",
+    "DS": "Khoa học Dữ liệu (DS / Học thuật)"
   },
   "work": {
     "title": "Dự án & Nghiên cứu Tình huống",
-    "subtitle": "Minh chứng thực tế qua kiến trúc hệ thống, mô hình dự báo, phân tích dữ liệu và chiến lược sản phẩm.",
+    "subtitle": "Minh chứng thực tế qua kiến trúc hệ thống, phân tích nghiệp vụ, mô hình dữ liệu và phát triển sản phẩm.",
     "filterRole": "Lọc theo Vai trò",
     "filterDomain": "Lọc theo Lĩnh vực",
     "searchPlaceholder": "Tìm dự án, công nghệ, năng lực...",
@@ -121,7 +121,7 @@
   "awards": {
     "eyebrow": "Giải thưởng, Chứng nhận & Ghi nhận (Honors & Awards)",
     "title": "Thành tích, Chứng nhận & Sự Ghi nhận",
-    "subtitle": "Hệ thống lưu trữ minh chứng thực tế về triển khai hệ thống, đóng góp tổ chức và tham gia cuộc thi học thuật. Phân biệt rõ ràng giữa Giải thưởng, Đề cử, Chứng nhận hoàn thành, Chứng nhận tham gia và Ghi nhận đóng góp.",
+    "subtitle": "Hệ thống lưu trữ minh chứng thực tế về báo cáo hội thảo khoa học, giải thưởng cuộc thi học thuật, chứng nhận hoàn thành khóa học và giấy khen hoạt động cộng đồng. Mọi mục xuất bản đều có bản scan hoặc quyết định đối chiếu chính thức.",
     "filterCategory": "Lọc theo Nhóm thành tích",
     "filterType": "Lọc theo Phân loại minh chứng",
     "categories": {

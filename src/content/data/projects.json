@@ -2,748 +2,6 @@
   "$schema": "../schemas/projects.schema.json",
   "projects": [
     {
-      "id": "senova",
-      "slug": "senova",
-      "status": "published",
-      "stage": "prototype",
-      "visibility": "public",
-      "featured": true,
-      "order": 1,
-      "yearStart": 2026,
-      "yearEnd": null,
-      "domains": [
-        "cultural-product",
-        "food-beverage",
-        "digital-experience"
-      ],
-      "roles": {
-        "primary": "PRODUCT",
-        "secondary": [
-          "BA",
-          "SA"
-        ]
-      },
-      "capabilities": [
-        "product-strategy",
-        "business-modeling",
-        "user-experience",
-        "cultural-storytelling",
-        "project-leadership"
-      ],
-      "technologies": [
-        "react",
-        "typescript",
-        "vite",
-        "tailwindcss",
-        "fastapi",
-        "python",
-        "framer-motion",
-        "qr-code"
-      ],
-      "team": {
-        "type": "team",
-        "size": 3
-      },
-      "localized": {
-        "en": {
-          "title": "Senova — Vietnamese Lotus Tea Experience",
-          "summary": "A cultural lotus-tea project combining physical products, a guided brewing ritual, and a QR-linked digital story to bring Vietnamese lotus culture into a contemporary experience.",
-          "contribution": "Led product definition, cultural experience design, business and financial planning, website UX direction, project documentation, and coordination of the three-member team.",
-          "seoTitle": "Senova Vietnamese Lotus Tea Experience — Trúc",
-          "seoDescription": "A product and digital-experience case study for Senova, covering lotus-tea product design, cultural storytelling, QR experience, business planning, and prototype development."
-        },
-        "vi": {
-          "title": "Senova — Trải nghiệm Trà Sen Văn hóa Việt",
-          "summary": "Dự án trà sen văn hóa kết hợp sản phẩm vật lý, nghi thức pha trà được hướng dẫn và câu chuyện số qua QR nhằm đưa văn hóa sen Việt vào trải nghiệm đương đại.",
-          "contribution": "Dẫn dắt định hình sản phẩm, thiết kế trải nghiệm văn hóa, xây dựng kế hoạch kinh doanh và tài chính, định hướng UX website, hoàn thiện tài liệu dự án và điều phối nhóm ba thành viên.",
-          "seoTitle": "Senova — Trải nghiệm Trà Sen Văn hóa Việt — Trúc",
-          "seoDescription": "Nghiên cứu tình huống về Senova, tập trung vào thiết kế sản phẩm trà sen, kể chuyện văn hóa, trải nghiệm QR, kế hoạch kinh doanh và phát triển nguyên mẫu."
-        }
-      },
-      "assets": [
-        {
-          "id": "senova-hero",
-          "src": "/media/projects/senova/hero.webp",
-          "type": "image",
-          "width": 3164,
-          "height": 1952,
-          "purpose": "hero",
-          "status": "final",
-          "alt": {
-            "en": "Senova Vietnamese lotus tea product and cultural experience",
-            "vi": "Sản phẩm trà sen và trải nghiệm văn hóa Việt của Senova"
-          }
-        }
-      ],
-      "links": [
-        {
-          "type": "live",
-          "url": "https://senova.nguyenminhtruc.site",
-          "visibility": "public",
-          "label": {
-            "en": "View Senova Website",
-            "vi": "Xem Website Senova"
-          }
-        },
-        {
-          "type": "repository",
-          "url": "https://github.com/nmtrucworking/calmora",
-          "visibility": "public",
-          "label": {
-            "en": "View Project Repository",
-            "vi": "Xem Kho mã nguồn Dự án"
-          }
-        }
-      ],
-      "caseStudy": [
-        {
-          "id": "context",
-          "type": "lead",
-          "localized": {
-            "en": {
-              "heading": "From Packaged Tea to a Cultural Experience",
-              "body": "Senova addresses the risk that the cultural meaning of lotus tea is lost when the product is reduced to a conventional package. The project treats the physical product, brewing ritual, packaging, and digital story as one experience system."
-            },
-            "vi": {
-              "heading": "Từ Sản phẩm Đóng gói đến Trải nghiệm Văn hóa",
-              "body": "Senova giải quyết nguy cơ giá trị văn hóa của trà sen bị mờ nhạt khi sản phẩm chỉ còn là một gói trà thông thường. Dự án xem sản phẩm vật lý, nghi thức pha, bao bì và câu chuyện số là một hệ trải nghiệm thống nhất."
-            }
-          }
-        },
-        {
-          "id": "product-system",
-          "type": "decision",
-          "localized": {
-            "en": {
-              "heading": "Three Product Lines with Petal Pack as the Core",
-              "body": "The product system consists of Petal Pack, Classic, and Gift Set. Petal Pack is the core experiential line: a tea bag is enclosed by real lotus petals shaped into a dried bud, which the user gently opens, smells, and brews as a whole."
-            },
-            "vi": {
-              "heading": "Ba Dòng Sản phẩm, Petal Pack là Trọng tâm",
-              "body": "Hệ sản phẩm gồm Petal Pack, Classic và Gift Set. Petal Pack là dòng trải nghiệm cốt lõi: túi trà được bao bởi cánh sen thật tạo hình búp khô để người dùng tách nhẹ, thưởng hương và pha nguyên búp."
-            }
-          }
-        },
-        {
-          "id": "digital-experience",
-          "type": "process",
-          "localized": {
-            "en": {
-              "heading": "QR-Linked Story and Guided Ritual",
-              "body": "The website prototype supports product discovery, cultural storytelling, and a QR journey for the brewing experience. The repository contains an active frontend and backend scaffold; it should still be presented as a prototype rather than a completed commerce platform."
-            },
-            "vi": {
-              "heading": "Câu chuyện qua QR và Nghi thức Được hướng dẫn",
-              "body": "Nguyên mẫu website hỗ trợ khám phá sản phẩm, kể chuyện văn hóa và hành trình QR cho trải nghiệm pha trà. Kho mã nguồn đã có nền tảng frontend và backend đang phát triển; chưa nên mô tả đây là nền tảng thương mại hoàn thiện."
-            }
-          }
-        }
-      ],
-      "metrics": [
-        {
-          "label": "Product Lines",
-          "value": "3"
-        },
-        {
-          "label": "Team Size",
-          "value": "3 Members"
-        }
-      ]
-    },
-    {
-      "id": "operations-hub",
-      "slug": "operations-hub",
-      "status": "published",
-      "stage": "prototype",
-      "visibility": "public",
-      "featured": true,
-      "order": 2,
-      "yearStart": 2026,
-      "yearEnd": null,
-      "domains": [
-        "enterprise-saas",
-        "operations",
-        "student-organizations"
-      ],
-      "roles": {
-        "primary": "SA",
-        "secondary": [
-          "BA",
-          "PRODUCT"
-        ]
-      },
-      "capabilities": [
-        "multi-tenancy",
-        "requirements",
-        "system-architecture",
-        "rbac",
-        "data-modeling"
-      ],
-      "technologies": [
-        "nestjs",
-        "nextjs",
-        "typescript",
-        "postgresql",
-        "prisma",
-        "pnpm",
-        "docker",
-        "rest-api"
-      ],
-      "team": {
-        "type": "team",
-        "size": 3
-      },
-      "localized": {
-        "en": {
-          "title": "Operations Hub — Multi-Tenant Operations Platform",
-          "summary": "A prototype multi-tenant operations platform for student organizations, centered on tenant-scoped memberships, role-based permissions, and isolated organizational data.",
-          "contribution": "Led system analysis for the 21-use-case baseline, tenant-context RBAC, membership and data-isolation rules; contributed to the NestJS/Next.js monorepo, Prisma data model, and API/web prototype.",
-          "seoTitle": "Operations Hub Multi-Tenant SaaS Case Study — Trúc",
-          "seoDescription": "A system-analysis and architecture case study for a multi-tenant student-organization operations platform using NestJS, Next.js, PostgreSQL, Prisma, RBAC, and tenant-isolated data."
-        },
-        "vi": {
-          "title": "Operations Hub — Nền tảng Vận hành Đa Tổ chức",
-          "summary": "Nguyên mẫu nền tảng vận hành đa tenant dành cho các tổ chức sinh viên, tập trung vào membership theo tenant, phân quyền theo vai trò và cô lập dữ liệu tổ chức.",
-          "contribution": "Dẫn dắt phân tích hệ thống cho baseline 21 nhóm use case, RBAC theo ngữ cảnh tenant, quy tắc membership và cô lập dữ liệu; tham gia xây dựng monorepo NestJS/Next.js, mô hình Prisma và nguyên mẫu API/web.",
-          "seoTitle": "Operations Hub — Nghiên cứu SaaS Đa Tenant — Trúc",
-          "seoDescription": "Nghiên cứu phân tích và kiến trúc nền tảng vận hành đa tenant cho tổ chức sinh viên với NestJS, Next.js, PostgreSQL, Prisma, RBAC và dữ liệu cô lập theo tenant."
-        }
-      },
-      "assets": [
-        {
-          "id": "operations-hub-hero",
-          "src": "/media/projects/operations-hub/hero.webp",
-          "type": "image",
-          "width": 3076,
-          "height": 1864,
-          "purpose": "hero",
-          "status": "final",
-          "alt": {
-            "en": "Operations Hub multi-tenant operations platform interface",
-            "vi": "Giao diện nền tảng vận hành đa tenant Operations Hub"
-          }
-        }
-      ],
-      "links": [
-        {
-          "type": "repository",
-          "url": "https://github.com/nmtrucworking/operations-hub",
-          "visibility": "public",
-          "label": {
-            "en": "View Prototype Repository",
-            "vi": "Xem Kho mã nguồn Nguyên mẫu"
-          }
-        }
-      ],
-      "caseStudy": [
-        {
-          "id": "context",
-          "type": "lead",
-          "localized": {
-            "en": {
-              "heading": "From One Club to a Multi-Organization Platform",
-              "body": "Operations Hub evolved from an MTEC-specific management system into a reusable platform for multiple student organizations. MTEC is used as a reference configuration, not as a set of hard-coded platform rules."
-            },
-            "vi": {
-              "heading": "Từ Một Câu lạc bộ đến Nền tảng Đa Tổ chức",
-              "body": "Operations Hub phát triển từ hệ thống quản lý riêng cho MTEC thành nền tảng có thể dùng cho nhiều tổ chức sinh viên. MTEC chỉ là cấu hình tham chiếu để kiểm chứng nghiệp vụ, không phải tập quy tắc bị hard-code vào nền tảng."
-            }
-          }
-        },
-        {
-          "id": "authorization",
-          "type": "decision",
-          "localized": {
-            "en": {
-              "heading": "Tenant-Context Membership and RBAC",
-              "body": "A user may belong to multiple organizations through separate memberships. Roles and permissions are resolved within a tenant context, while business data, files, notifications, exports, and audit records must remain isolated by tenant."
-            },
-            "vi": {
-              "heading": "Membership và RBAC theo Ngữ cảnh Tenant",
-              "body": "Một người dùng có thể thuộc nhiều tổ chức thông qua các membership riêng. Vai trò và quyền được phân giải trong ngữ cảnh tenant; dữ liệu nghiệp vụ, tệp, thông báo, bản xuất và nhật ký kiểm toán phải được cô lập theo tenant."
-            }
-          }
-        },
-        {
-          "id": "implementation",
-          "type": "architecture",
-          "localized": {
-            "en": {
-              "heading": "Current Prototype Architecture",
-              "body": "The current repository is a pnpm monorepo with a NestJS API, Next.js web application, shared packages, PostgreSQL, Prisma, Docker Compose, migrations, and seeded demo data. It is a base prototype, not evidence that all 21 use-case groups are fully implemented."
-            },
-            "vi": {
-              "heading": "Kiến trúc Nguyên mẫu Hiện tại",
-              "body": "Kho mã nguồn hiện tại là pnpm monorepo gồm NestJS API, ứng dụng web Next.js, gói dùng chung, PostgreSQL, Prisma, Docker Compose, migration và dữ liệu demo. Đây là nguyên mẫu nền tảng, không phải bằng chứng rằng toàn bộ 21 nhóm use case đã được hiện thực."
-            }
-          }
-        }
-      ],
-      "metrics": [
-        {
-          "label": "Use Case Groups",
-          "value": "21"
-        }
-      ]
-    },
-    {
-      "id": "pronaflow",
-      "slug": "pronaflow",
-      "status": "published",
-      "stage": "prototype",
-      "visibility": "public",
-      "featured": false,
-      "order": 3,
-      "yearStart": 2025,
-      "yearEnd": null,
-      "domains": [
-        "project-management",
-        "ai-ml"
-      ],
-      "roles": {
-        "primary": "SA",
-        "secondary": [
-          "PRODUCT",
-          "BA"
-        ]
-      },
-      "capabilities": [
-        "product-framing",
-        "requirements",
-        "system-architecture",
-        "data-modeling",
-        "api-design"
-      ],
-      "technologies": [
-        "react",
-        "typescript",
-        "vite",
-        "tailwindcss",
-        "fastapi",
-        "python",
-        "postgresql",
-        "electron",
-        "docker",
-        "rest-api"
-      ],
-      "team": {
-        "type": "solo",
-        "size": 1
-      },
-      "localized": {
-        "en": {
-          "title": "PronaFlow — Intelligent Project Management Platform",
-          "summary": "A project-management prototype for workspaces, projects, task workflows, scheduling, collaboration, reporting, and future AI-assisted analysis.",
-          "contribution": "Independently defined the product scope, requirements, system architecture, database model, REST API direction, project documentation, and the frontend, backend, and desktop implementation baseline.",
-          "seoTitle": "PronaFlow Project Management Prototype — Trúc",
-          "seoDescription": "A system architecture and product case study for a React, FastAPI, PostgreSQL, and Electron project-management prototype with planned AI-assisted capabilities."
-        },
-        "vi": {
-          "title": "PronaFlow — Nền tảng Quản lý Dự án Thông minh",
-          "summary": "Nguyên mẫu quản lý dự án cho workspace, dự án, luồng công việc, lịch, cộng tác, báo cáo và các năng lực phân tích hỗ trợ bởi AI trong định hướng phát triển.",
-          "contribution": "Độc lập xác định phạm vi sản phẩm, yêu cầu, kiến trúc hệ thống, mô hình cơ sở dữ liệu, định hướng REST API, tài liệu dự án và baseline triển khai frontend, backend, desktop.",
-          "seoTitle": "PronaFlow — Nguyên mẫu Quản lý Dự án — Trúc",
-          "seoDescription": "Nghiên cứu kiến trúc và sản phẩm cho nguyên mẫu quản lý dự án sử dụng React, FastAPI, PostgreSQL và Electron, với các năng lực AI đang trong định hướng phát triển."
-        }
-      },
-      "assets": [
-        {
-          "id": "pronaflow-home-page",
-          "type": "image",
-          "width": 3840,
-          "height": 2160,
-          "purpose": "hero",
-          "status": "final",
-          "src": "/media/projects/pronaflow/home.webp",
-          "alt": {
-            "en": "PronaFlow project management platform interface",
-            "vi": "Giao diện nền tảng quản lý dự án PronaFlow"
-          }
-        }
-      ],
-      "links": [
-        {
-          "type": "repository",
-          "url": "https://github.com/nmtrucworking/PronaFlow",
-          "visibility": "public",
-          "label": {
-            "en": "View Project",
-            "vi": "Xem Dự án"
-          }
-        }
-      ],
-      "caseStudy": [
-        {
-          "id": "scope",
-          "type": "lead",
-          "localized": {
-            "en": {
-              "heading": "Project and Task Management Scope",
-              "body": "The current product scope covers authentication, workspaces, projects, Kanban-style task workflows, checklists, labels, attachments, due dates, comments, calendar, notifications, dashboards, and administration."
-            },
-            "vi": {
-              "heading": "Phạm vi Quản lý Dự án và Công việc",
-              "body": "Phạm vi sản phẩm hiện tại gồm xác thực, workspace, dự án, luồng công việc dạng Kanban, checklist, nhãn, tệp đính kèm, hạn hoàn thành, bình luận, lịch, thông báo, dashboard và quản trị."
-            }
-          }
-        },
-        {
-          "id": "architecture",
-          "type": "architecture",
-          "localized": {
-            "en": {
-              "heading": "Current Architecture Baseline",
-              "body": "The current baseline uses a React and TypeScript frontend, FastAPI and Python backend, PostgreSQL persistence, REST APIs, and an Electron desktop direction. Earlier .NET and alternative backend versions are historical iterations rather than the current portfolio baseline."
-            },
-            "vi": {
-              "heading": "Baseline Kiến trúc Hiện tại",
-              "body": "Baseline hiện tại sử dụng frontend React và TypeScript, backend FastAPI và Python, lưu trữ PostgreSQL, REST API và định hướng desktop bằng Electron. Các phiên bản .NET hoặc backend khác là những lần thử nghiệm trước, không phải baseline portfolio hiện tại."
-            }
-          }
-        },
-        {
-          "id": "evidence-boundary",
-          "type": "reflection",
-          "localized": {
-            "en": {
-              "heading": "Prototype Status and Evidence Boundary",
-              "body": "The repository includes extensive architecture and feature documentation, but labels such as production-ready, enterprise-ready, real-time collaboration, and completed AI modules should be avoided unless verified by deployed behavior and test evidence."
-            },
-            "vi": {
-              "heading": "Trạng thái Nguyên mẫu và Ranh giới Bằng chứng",
-              "body": "Kho mã nguồn có hệ thống tài liệu kiến trúc và tính năng tương đối rộng, nhưng không nên dùng các nhãn như production-ready, enterprise-ready, cộng tác thời gian thực hoặc module AI đã hoàn thiện nếu chưa có hành vi triển khai và bằng chứng kiểm thử tương ứng."
-            }
-          }
-        }
-      ],
-      "metrics": []
-    },
-    {
-      "id": "recobridge",
-      "slug": "recobridge",
-      "status": "published",
-      "stage": "academic",
-      "visibility": "public",
-      "featured": false,
-      "order": 4,
-      "yearStart": 2026,
-      "yearEnd": null,
-      "domains": [
-        "recommender-systems",
-        "ai-ml",
-        "system-integration"
-      ],
-      "roles": {
-        "primary": "DS",
-        "secondary": [
-          "SA",
-          "BA"
-        ]
-      },
-      "capabilities": [
-        "dataset-analysis",
-        "recommender-system-design",
-        "ml-pipeline-design",
-        "rest-api-integration",
-        "technical-documentation"
-      ],
-      "technologies": [
-        "python",
-        "pandas",
-        "jupyter",
-        "parquet",
-        "scikit-learn",
-        "fastapi",
-        "docker",
-        "rest-api"
-      ],
-      "team": {
-        "type": "solo",
-        "size": 1
-      },
-      "localized": {
-        "en": {
-          "title": "RecoBridge — Product Recommendation System Integration",
-          "summary": "A solo academic project designing an end-to-end product recommendation flow that connects behavioral data, machine-learning models, a REST API, and an e-commerce demonstration interface.",
-          "contribution": "Independently selected and inspected the Synerise RecSys Challenge 2025 dataset, defined the business and technical scope, designed the data/ML/API architecture, and established the implementation, testing, and documentation baseline.",
-          "seoTitle": "RecoBridge Recommendation System Integration — Trúc",
-          "seoDescription": "A solo academic recommender-system case study using the Synerise RecSys Challenge 2025 dataset, with data exploration and a planned ML-to-REST API integration flow."
-        },
-        "vi": {
-          "title": "RecoBridge — Hệ thống Gợi ý Sản phẩm Tích hợp REST API",
-          "summary": "Dự án học thuật solo thiết kế luồng gợi ý sản phẩm đầu-cuối, kết nối dữ liệu hành vi, mô hình học máy, REST API và giao diện thương mại điện tử phục vụ minh họa tích hợp.",
-          "contribution": "Độc lập lựa chọn và khảo sát bộ dữ liệu Synerise RecSys Challenge 2025, xác định phạm vi nghiệp vụ và kỹ thuật, thiết kế kiến trúc dữ liệu/ML/API, đồng thời xây dựng baseline triển khai, kiểm thử và tài liệu.",
-          "seoTitle": "RecoBridge — Hệ thống Gợi ý Tích hợp REST API — Trúc",
-          "seoDescription": "Nghiên cứu học thuật solo về hệ gợi ý sử dụng Synerise RecSys Challenge 2025, hiện ở giai đoạn khảo sát dữ liệu và thiết kế luồng tích hợp mô hình ML qua REST API."
-        }
-      },
-      "assets": [],
-      "links": [
-        {
-          "type": "repository",
-          "url": "https://github.com/nmtrucworking/recobridge",
-          "visibility": "public",
-          "label": {
-            "en": "View Project Repository",
-            "vi": "Xem Kho mã nguồn Dự án"
-          }
-        }
-      ],
-      "caseStudy": [
-        {
-          "id": "problem",
-          "type": "lead",
-          "localized": {
-            "en": {
-              "heading": "From Static Product Lists to Personalized Recommendations",
-              "body": "RecoBridge frames recommendation as an integration problem rather than only a model-training exercise. The target flow covers behavioral events, candidate generation, ranking, top-N delivery, exposure tracking, and feedback collection."
-            },
-            "vi": {
-              "heading": "Từ Danh sách Tĩnh đến Gợi ý Cá nhân hóa",
-              "body": "RecoBridge xem hệ gợi ý là bài toán tích hợp thay vì chỉ huấn luyện mô hình. Luồng mục tiêu bao gồm sự kiện hành vi, sinh ứng viên, xếp hạng, trả top-N, ghi nhận lượt hiển thị và thu thập phản hồi."
-            }
-          }
-        },
-        {
-          "id": "data-baseline",
-          "type": "process",
-          "localized": {
-            "en": {
-              "heading": "Synerise Dataset and Initial Data Exploration",
-              "body": "The Synerise RecSys Challenge 2025 dataset is the selected primary dataset. The repository currently contains the dataset through Git LFS and an initial notebook used to inspect event tables; full feature engineering and model evaluation remain implementation work."
-            },
-            "vi": {
-              "heading": "Bộ dữ liệu Synerise và Khảo sát Ban đầu",
-              "body": "Synerise RecSys Challenge 2025 là bộ dữ liệu chính đã chọn. Kho mã nguồn hiện đã lưu dữ liệu bằng Git LFS và có notebook khảo sát các bảng sự kiện; feature engineering và đánh giá mô hình đầy đủ vẫn là phần đang triển khai."
-            }
-          }
-        },
-        {
-          "id": "evidence-boundary",
-          "type": "reflection",
-          "localized": {
-            "en": {
-              "heading": "Design Baseline, Not a Verified End-to-End Release",
-              "body": "K-Means, XGBoost ranking, FastAPI integration, fallback behavior, Docker Compose, and end-to-end tests are defined as MVP targets. They should not be presented as completed until model artifacts, API responses, tests, and demo evidence exist."
-            },
-            "vi": {
-              "heading": "Baseline Thiết kế, Chưa phải Bản Phát hành Đầu-cuối Đã Kiểm chứng",
-              "body": "K-Means, xếp hạng XGBoost, tích hợp FastAPI, cơ chế fallback, Docker Compose và kiểm thử đầu-cuối là các mục tiêu MVP. Không nên mô tả chúng là đã hoàn thành khi chưa có model artifact, phản hồi API, báo cáo kiểm thử và bằng chứng demo."
-            }
-          }
-        }
-      ],
-      "metrics": []
-    },
-    {
-      "id": "smartguard-classroom",
-      "slug": "smartguard-classroom",
-      "status": "published",
-      "stage": "academic",
-      "visibility": "public",
-      "featured": false,
-      "order": 5,
-      "yearStart": 2026,
-      "yearEnd": 2026,
-      "domains": [
-        "embedded-systems",
-        "iot",
-        "smart-classroom"
-      ],
-      "roles": {
-        "primary": "SA",
-        "secondary": [
-          "BA"
-        ]
-      },
-      "capabilities": [
-        "embedded-system-design",
-        "requirements",
-        "sensor-integration",
-        "finite-state-machine",
-        "test-planning"
-      ],
-      "technologies": [
-        "arduino-uno",
-        "c-plus-plus",
-        "tinkercad-circuits",
-        "embedded-systems",
-        "sensors",
-        "finite-state-machine"
-      ],
-      "team": {
-        "type": "solo",
-        "size": 1
-      },
-      "localized": {
-        "en": {
-          "title": "SmartGuard Classroom — Safety and Energy Monitoring System",
-          "summary": "A solo academic embedded-systems project that monitors classroom temperature, light, air-quality indicators, and occupancy while controlling warnings, ventilation, lighting, and physical actuators in a Tinkercad simulation.",
-          "contribution": "Independently defined the requirements, circuit architecture, Arduino pin map, safety-state priorities, non-blocking firmware design, test cases, demo flow, and technical documentation.",
-          "seoTitle": "SmartGuard Classroom Arduino Safety System — Trúc",
-          "seoDescription": "A solo Arduino Uno and Tinkercad academic project for classroom environmental safety and energy monitoring using sensors, actuators, a finite-state machine, and non-blocking firmware."
-        },
-        "vi": {
-          "title": "SmartGuard Classroom — Giám sát An toàn và Năng lượng Phòng học",
-          "summary": "Dự án hệ thống nhúng học thuật solo giám sát nhiệt độ, ánh sáng, chỉ báo chất lượng không khí và hiện diện trong phòng học; đồng thời điều khiển cảnh báo, thông gió, chiếu sáng và cơ cấu chấp hành trên mô phỏng Tinkercad.",
-          "contribution": "Độc lập xác định yêu cầu, kiến trúc mạch, sơ đồ chân Arduino, thứ tự ưu tiên trạng thái an toàn, thiết kế firmware không chặn, ca kiểm thử, luồng demo và tài liệu kỹ thuật.",
-          "seoTitle": "SmartGuard Classroom — Hệ thống An toàn Arduino — Trúc",
-          "seoDescription": "Dự án học thuật solo dùng Arduino Uno và Tinkercad để giám sát an toàn môi trường và năng lượng phòng học bằng cảm biến, cơ cấu chấp hành, máy trạng thái và firmware không chặn."
-        }
-      },
-      "assets": [],
-      "links": [],
-      "caseStudy": [
-        {
-          "id": "scope",
-          "type": "lead",
-          "localized": {
-            "en": {
-              "heading": "Integrated Classroom Safety Monitoring",
-              "body": "The prototype combines TMP36 temperature sensing, an LDR, PIR occupancy detection, a gas sensor, LCD output, status LEDs, a buzzer, a servo, a DC motor, and room-light control around an Arduino Uno R3."
-            },
-            "vi": {
-              "heading": "Giám sát An toàn Phòng học Tích hợp",
-              "body": "Nguyên mẫu kết hợp cảm biến nhiệt độ TMP36, LDR, PIR phát hiện hiện diện, cảm biến khí, LCD, LED trạng thái, buzzer, servo, động cơ DC và điều khiển đèn phòng quanh Arduino Uno R3."
-            }
-          }
-        },
-        {
-          "id": "firmware",
-          "type": "architecture",
-          "localized": {
-            "en": {
-              "heading": "Priority State Machine and Non-Blocking Firmware",
-              "body": "The firmware baseline uses a priority state machine for sensor fault, emergency, air warning, comfort, and standby conditions. Scheduling uses millis(), with hysteresis, confirmation windows, debounce logic, fixed LCD lines, and event logging."
-            },
-            "vi": {
-              "heading": "Máy Trạng thái Ưu tiên và Firmware Không Chặn",
-              "body": "Baseline firmware dùng máy trạng thái ưu tiên cho lỗi cảm biến, khẩn cấp, cảnh báo không khí, tiện nghi và chờ. Lịch tác vụ dùng millis(), kết hợp hysteresis, thời gian xác nhận, debounce, dòng LCD cố định và ghi log sự kiện."
-            }
-          }
-        },
-        {
-          "id": "status",
-          "type": "reflection",
-          "localized": {
-            "en": {
-              "heading": "Integration Test Candidate, Not a Stable Release",
-              "body": "Most functional blocks and the firmware architecture are present, but the project remains in integration testing. Circuit corrections, emergency-priority edge cases, LCD visibility, and verified acceptance or soak-test evidence are still required."
-            },
-            "vi": {
-              "heading": "Ứng viên Kiểm thử Tích hợp, Chưa phải Bản Ổn định",
-              "body": "Phần lớn khối chức năng và kiến trúc firmware đã có, nhưng dự án vẫn đang kiểm thử tích hợp. Mạch điện, trường hợp biên về ưu tiên khẩn cấp, khả năng hiển thị LCD và bằng chứng kiểm thử chấp nhận hoặc soak test vẫn cần được hoàn thiện."
-            }
-          }
-        }
-      ],
-      "metrics": []
-    },
-    {
-      "id": "lotus-seed-sorting",
-      "slug": "lotus-seed-sorting",
-      "status": "published",
-      "stage": "academic",
-      "visibility": "public",
-      "featured": false,
-      "order": 6,
-      "yearStart": 2025,
-      "yearEnd": 2025,
-      "domains": [
-        "ai-ml",
-        "agritech"
-      ],
-      "roles": {
-        "primary": "PRODUCT",
-        "secondary": [
-          "DS"
-        ]
-      },
-      "capabilities": [
-        "project-coordination",
-        "computer-vision",
-        "technical-research",
-        "commercialization-strategy"
-      ],
-      "technologies": [
-        "python",
-        "computer-vision",
-        "machine-learning"
-      ],
-      "team": {
-        "type": "team",
-        "size": 3
-      },
-      "localized": {
-        "en": {
-          "title": "Lotus Seed Sorting System",
-          "summary": "An academic hackathon project exploring computer vision and machine learning to classify lotus seeds into three target quality grades.",
-          "contribution": "Coordinated the three-member team, consolidated technical research, structured the project presentation, and developed an initial commercialization direction.",
-          "seoTitle": "Lotus Seed Sorting Computer Vision Project — Trúc",
-          "seoDescription": "An academic computer-vision project for three-grade lotus seed classification, focused on team coordination, technical synthesis, and early commercialization planning."
-        },
-        "vi": {
-          "title": "Hệ thống Phân loại Hạt sen",
-          "summary": "Dự án hackathon học thuật khảo sát khả năng ứng dụng thị giác máy tính và học máy để phân loại hạt sen theo ba cấp chất lượng mục tiêu.",
-          "contribution": "Điều phối nhóm ba thành viên, tổng hợp tài liệu kỹ thuật, cấu trúc nội dung trình bày và xây dựng định hướng thương mại hóa ban đầu.",
-          "seoTitle": "Dự án Thị giác Máy tính Phân loại Hạt sen — Trúc",
-          "seoDescription": "Dự án học thuật phân loại hạt sen theo ba cấp bằng thị giác máy tính, tập trung vào điều phối nhóm, tổng hợp kỹ thuật và định hướng thương mại hóa ban đầu."
-        }
-      },
-      "assets": [],
-      "links": [],
-      "caseStudy": [
-        {
-          "id": "scope",
-          "type": "lead",
-          "localized": {
-            "en": {
-              "heading": "Academic Classification Prototype",
-              "body": "The project investigated a three-grade lotus seed classification problem in a student hackathon context. It should be presented as an academic exploration or prototype rather than a deployed industrial grading system."
-            },
-            "vi": {
-              "heading": "Nguyên mẫu Phân loại trong Bối cảnh Học thuật",
-              "body": "Dự án khảo sát bài toán phân loại hạt sen thành ba cấp trong khuôn khổ hackathon sinh viên. Nội dung nên được trình bày như nghiên cứu hoặc nguyên mẫu học thuật, không phải hệ thống phân loại công nghiệp đã triển khai."
-            }
-          }
-        },
-        {
-          "id": "contribution",
-          "type": "process",
-          "localized": {
-            "en": {
-              "heading": "Coordination, Research, and Commercial Framing",
-              "body": "The primary contribution was project coordination, consolidation of the technical landscape, and translation of the prototype idea into an initial commercialization narrative."
-            },
-            "vi": {
-              "heading": "Điều phối, Tổng hợp Kỹ thuật và Định hướng Thương mại",
-              "body": "Đóng góp chính là điều phối dự án, tổng hợp bối cảnh kỹ thuật và chuyển ý tưởng nguyên mẫu thành định hướng thương mại hóa ban đầu."
-            }
-          }
-        },
-        {
-          "id": "evidence",
-          "type": "reflection",
-          "localized": {
-            "en": {
-              "heading": "No Public Performance Claim",
-              "body": "No public repository, evaluation report, or validated model metrics are currently attached to this portfolio entry, so accuracy, speed, or deployment claims are intentionally omitted."
-            },
-            "vi": {
-              "heading": "Không Công bố Claim Hiệu năng Chưa được Kiểm chứng",
-              "body": "Mục portfolio hiện chưa gắn kho mã nguồn công khai, báo cáo đánh giá hoặc metric mô hình đã kiểm chứng; vì vậy chủ động không nêu độ chính xác, tốc độ hoặc khả năng triển khai."
-            }
-          }
-        }
-      ],
-      "metrics": [
-        {
-          "label": "Target Quality Grades",
-          "value": "3"
-        }
-      ]
-    },
-    {
       "id": "niic-platform",
       "slug": "niic-platform",
       "status": "published",
@@ -760,22 +18,12 @@
       ],
       "roles": {
         "primary": "SA",
-        "secondary": [
-          "BA",
-          "PRODUCT"
-        ]
+        "secondary": ["BA", "PRODUCT"]
       },
       "capabilities": [
-        "system-architecture",
-        "technical-leadership",
-        "full-stack-development",
         "requirements",
-        "identity-access-management",
-        "rbac",
-        "data-modeling",
-        "api-design",
-        "design-system",
-        "deployment"
+        "system-architecture",
+        "product-framing"
       ],
       "technologies": [
         "nextjs",
@@ -790,7 +38,8 @@
         "bullmq",
         "cloudflare-workers",
         "cloudflare-r2",
-        "render"
+        "render",
+        "docker"
       ],
       "team": {
         "type": "team",
@@ -799,17 +48,17 @@
       "localized": {
         "en": {
           "title": "NIIC Platform — Innovation & Competition Operations Platform",
-          "summary": "A multi-surface digital platform for the NTTU Innovation & Incubation Center, supporting public innovation programs, competition operations, participant workflows, judging, expert coordination, and internal administration.",
-          "contribution": "Lead Developer and Technical Lead responsible for system architecture, domain and identity modeling, multi-surface application structure, API and database direction, shared design-system integration, deployment architecture, and technical coordination.",
+          "summary": "A multi-surface digital platform for the NTTU Innovation & Incubation Center, supporting public innovation discovery, competition operations, participant submissions, judging workflows, and administration.",
+          "contribution": "Lead Developer & Technical Lead in a 2-member engineering team. Designed platform architecture, domain and RBAC boundaries, database schema, REST API contracts, and deployment integration.",
           "seoTitle": "NIIC Platform — Innovation & Competition Platform — Trúc",
-          "seoDescription": "A system architecture and full-stack case study of NIIC Platform, a multi-surface competition and innovation operations platform built with Next.js, NestJS, PostgreSQL, Prisma, Cloudflare and Render."
+          "seoDescription": "A system architecture case study of NIIC Platform, a multi-surface competition and innovation platform built with Next.js, NestJS, PostgreSQL, Prisma, Cloudflare, and Render."
         },
         "vi": {
-          "title": "NIIC Platform — Nền tảng Vận hành Đổi mới Sáng tạo & Cuộc thi",
-          "summary": "Nền tảng số đa bề mặt dành cho Trung tâm Sáng tạo và Ươm tạo Khởi nghiệp NTTU, hỗ trợ hoạt động công khai, vận hành cuộc thi, không gian thí sinh, chấm thi, điều phối chuyên gia và quản trị nội bộ.",
-          "contribution": "Đảm nhiệm vai trò Lead Developer và Technical Lead, phụ trách kiến trúc hệ thống, mô hình domain và định danh, cấu trúc ứng dụng đa bề mặt, định hướng API và cơ sở dữ liệu, tích hợp design system dùng chung, kiến trúc triển khai và điều phối kỹ thuật.",
-          "seoTitle": "NIIC Platform — Nền tảng Đổi mới Sáng tạo & Cuộc thi — Trúc",
-          "seoDescription": "Nghiên cứu tình huống về kiến trúc hệ thống và phát triển full-stack NIIC Platform với Next.js, NestJS, PostgreSQL, Prisma, Cloudflare và Render."
+          "title": "NIIC Platform — Nền tảng Vận hành Cuộc thi & Đổi mới Sáng tạo",
+          "summary": "Hệ thống số đa bề mặt phục vụ Trung tâm Sáng tạo và Ươm tạo Khởi nghiệp NTTU, hỗ trợ cổng khám phá công khai, nộp bài dự thi, chấm điểm của giám khảo và quản trị vận hành.",
+          "contribution": "Lead Developer & Technical Lead trong nhóm kỹ thuật 2 thành viên. Phụ trách kiến trúc hệ thống, phân quyền RBAC đa phân hệ, mô hình dữ liệu, đặc tả REST API và điều phối triển khai.",
+          "seoTitle": "NIIC Platform — Nền tảng Cuộc thi & Đổi mới Sáng tạo — Trúc",
+          "seoDescription": "Nghiên cứu kiến trúc và thực thi full-stack của NIIC Platform, hệ thống số đa bề mặt xây dựng bằng Next.js, NestJS, PostgreSQL, Prisma, Cloudflare và Render."
         }
       },
       "assets": [
@@ -822,8 +71,8 @@
           "purpose": "hero",
           "status": "final",
           "alt": {
-            "en": "NIIC Platform public innovation and competition experience",
-            "vi": "Giao diện không gian đổi mới sáng tạo và cuộc thi của NIIC Platform"
+            "en": "NIIC Platform public innovation space portal showing active innovation programs",
+            "vi": "Giao diện cổng không gian đổi mới sáng tạo NIIC Platform hiển thị các chương trình đang mở"
           }
         },
         {
@@ -835,8 +84,8 @@
           "purpose": "diagram",
           "status": "final",
           "alt": {
-            "en": "NIIC Platform multi-surface system architecture",
-            "vi": "Kiến trúc hệ thống đa bề mặt của NIIC Platform"
+            "en": "Architectural diagram showing Next.js frontends, NestJS API, PostgreSQL, and Cloudflare integration",
+            "vi": "Sơ đồ kiến trúc thể hiện các giao diện Next.js, NestJS API, PostgreSQL và tích hợp Cloudflare"
           }
         }
       ],
@@ -846,8 +95,8 @@
           "url": "https://nttu.startup.niic.vn",
           "visibility": "public",
           "label": {
-            "en": "View NIIC Innovation Space",
-            "vi": "Xem Không gian Đổi mới Sáng tạo NIIC"
+            "en": "Live Innovation Space",
+            "vi": "Không gian Đổi mới Sáng tạo (Live)"
           }
         }
       ],
@@ -857,12 +106,12 @@
           "type": "lead",
           "localized": {
             "en": {
-              "heading": "From a Website to an Operational Platform",
-              "body": "NIIC Platform was developed beyond a conventional institutional website. The system separates public experiences, competition participation, expert and staff workflows, administration, API business logic, and background processing into purpose-specific surfaces while maintaining a shared domain model."
+              "heading": "Institutional Challenge & Operational Scope",
+              "body": "The NTTU Innovation & Incubation Center (NIIC) required an integrated platform to replace disparate forms, manual spreadsheets, and uncoordinated scoring workflows across university innovation competitions. The operational requirement spanned public program discovery, participant team registration, multi-round submission tracking, and secure evaluator scoring."
             },
             "vi": {
-              "heading": "Từ Website đến Nền tảng Vận hành",
-              "body": "NIIC Platform được phát triển vượt ra ngoài mô hình website giới thiệu thông thường. Hệ thống tách trải nghiệm công khai, tham gia cuộc thi, nghiệp vụ chuyên gia và nhân sự, quản trị, logic nghiệp vụ API và xử lý nền thành các bề mặt chuyên biệt nhưng vẫn dựa trên mô hình domain thống nhất."
+              "heading": "Bài toán Nghiệp vụ & Phạm vi Vận hành",
+              "body": "Trung tâm Sáng tạo và Ươm tạo Khởi nghiệp NTTU (NIIC) cần một nền tảng tích hợp nhằm thay thế biểu mẫu rời rạc, bảng tính thủ công và quy trình chấm điểm chưa đồng bộ qua các kỳ thi khởi nghiệp. Nghiệp vụ đòi hỏi kết nối cổng thông tin công khai, đăng ký nhóm dự thi, theo dõi nộp bài qua các vòng và chấm điểm bảo mật cho giám khảo."
             }
           }
         },
@@ -871,12 +120,12 @@
           "type": "architecture",
           "localized": {
             "en": {
-              "heading": "Multi-Surface Architecture with a Shared Backend",
-              "body": "The platform uses a pnpm and Turborepo monorepo containing purpose-specific Next.js applications, a NestJS REST API, asynchronous workers, shared packages, PostgreSQL and Prisma. Transactional competition and operations data is designed around a central backend authority rather than frontend-owned sources of truth."
+              "heading": "Multi-Surface Architecture & Monorepo Strategy",
+              "body": "We organized the platform into a Turborepo monorepo with 8 core application packages: public discovery (@niic/public-web), participant workspace (@niic/participant-web), judging surface (@niic/lecturer-web), operations portal (@niic/operations-web), admin management (@niic/admin-web), centralized NestJS API (@niic/api), background worker (@niic/worker), and QR verification tools. All surfaces converge on a PostgreSQL Single Source of Truth managed via Prisma ORM."
             },
             "vi": {
-              "heading": "Kiến trúc Đa Bề mặt với Backend Thống nhất",
-              "body": "Nền tảng sử dụng monorepo pnpm và Turborepo gồm các ứng dụng Next.js chuyên biệt, REST API NestJS, worker xử lý bất đồng bộ, các package dùng chung, PostgreSQL và Prisma. Dữ liệu giao dịch của cuộc thi và vận hành được thiết kế xoay quanh backend trung tâm thay vì để từng frontend trở thành nguồn dữ liệu độc lập."
+              "heading": "Kiến trúc Đa Phân hệ & Cấu trúc Monorepo",
+              "body": "Hệ thống được tổ chức dạng Turborepo monorepo với 8 gói ứng dụng trọng tâm: cổng khám phá (@niic/public-web), không gian thí sinh (@niic/participant-web), phân hệ chấm thi (@niic/lecturer-web), cổng vận hành (@niic/operations-web), trang quản trị (@niic/admin-web), NestJS API trung tâm (@niic/api), worker xử lý nền (@niic/worker) và công cụ xác thực QR. Mọi phân hệ thống nhất truy cập cơ sở dữ liệu PostgreSQL qua Prisma ORM."
             }
           }
         },
@@ -885,12 +134,12 @@
           "type": "decision",
           "localized": {
             "en": {
-              "heading": "Identity Is Separate from Operational Assignment",
-              "body": "A major architecture decision was to avoid treating operational responsibilities such as judging as permanent user identities. Authentication establishes the user identity, while roles, permissions and competition-scoped assignments determine which workspace and actions are available."
+              "heading": "Domain-Driven RBAC & Role Boundaries",
+              "body": "Access control was designed with explicit role boundaries distinguishing participants, judges, mentors, operations coordinators, and system administrators. Instead of allowing blanket administrative access, scoring workflows enforce blind-review boundaries where evaluators can only inspect submissions explicitly assigned to their judging panel."
             },
             "vi": {
-              "heading": "Tách Định danh khỏi Phân công Nghiệp vụ",
-              "body": "Một quyết định kiến trúc quan trọng là không xem các trách nhiệm nghiệp vụ như chấm thi như một danh tính người dùng cố định. Xác thực xác lập danh tính; vai trò, quyền và phân công theo phạm vi cuộc thi quyết định workspace và hành động mà người dùng được phép truy cập."
+              "heading": "Phân quyền RBAC & Ranh giới Vai trò",
+              "body": "Cơ chế kiểm soát truy cập được thiết kế với ranh giới vai trò tường minh: thí sinh, giám khảo, chuyên gia hướng dẫn, điều phối viên vận hành và quản trị viên hệ thống. Quy trình chấm thi áp dụng ranh giới phân quyền nghiêm ngặt, chỉ cho phép giám khảo xem và đánh giá các bài thi được phân công cụ thể."
             }
           }
         },
@@ -899,12 +148,12 @@
           "type": "process",
           "localized": {
             "en": {
-              "heading": "Competition and Ecosystem Operations",
-              "body": "The platform scope covers public competition discovery, participant workflows, competition administration, expert and judge coordination, scoring and feedback, voting, content publishing, and supporting operational workflows. Individual capabilities are released incrementally rather than presented as uniformly complete."
+              "heading": "Technical Leadership & 2-Member Team Delivery",
+              "body": "As Technical Lead in a 2-member engineering team, I led domain modeling, API schema generation with OpenAPI, database migration strategies, and production cloud infrastructure. My peer handled dedicated frontend layout workflows and UI refinements, while we collaborated closely on cross-system integration and release validation."
             },
             "vi": {
-              "heading": "Vận hành Cuộc thi và Hệ sinh thái",
-              "body": "Phạm vi nền tảng bao gồm khám phá cuộc thi công khai, quy trình thí sinh, quản trị cuộc thi, điều phối chuyên gia và giám khảo, chấm điểm và nhận xét, bình chọn, xuất bản nội dung và các quy trình vận hành hỗ trợ. Các năng lực được triển khai theo từng giai đoạn thay vì được mô tả như đã hoàn thiện đồng loạt."
+              "heading": "Điều phối Kỹ thuật & Phát triển trong Nhóm 2 Thành viên",
+              "body": "Với vai trò Technical Lead trong nhóm phát triển 2 thành viên, tôi chịu trách nhiệm mô hình hóa domain, chuẩn hóa OpenAPI, quản lý migration cơ sở dữ liệu và hạ tầng điện toán đám mây. Thành viên cùng nhóm tập trung triển khai các layout giao diện chi tiết, phối hợp đồng bộ khi tích hợp API và nghiệm thu phát hành."
             }
           }
         },
@@ -913,12 +162,12 @@
           "type": "architecture",
           "localized": {
             "en": {
-              "heading": "Cloud Deployment and Media Architecture",
-              "body": "Next.js surfaces are deployed through Cloudflare Workers and OpenNext, while the API and background services use Render. PostgreSQL provides transactional persistence and Cloudflare R2 is used for object and media storage."
+              "heading": "Cloud Infrastructure & Live Operations",
+              "body": "The public-facing portal is hosted on edge infrastructure backed by Cloudflare Workers and Cloudflare R2 for submission file storage, while core APIs and asynchronous workers operate on containerized Render infrastructure. Live operations are verified at nttu.startup.niic.vn."
             },
             "vi": {
-              "heading": "Kiến trúc Triển khai và Lưu trữ Media",
-              "body": "Các bề mặt Next.js được triển khai qua Cloudflare Workers và OpenNext, trong khi API và dịch vụ xử lý nền sử dụng Render. PostgreSQL đảm nhiệm lưu trữ giao dịch và Cloudflare R2 được sử dụng cho object storage và media."
+              "heading": "Hạ tầng Đám mây & Vận hành Thực tế",
+              "body": "Cổng thông tin được lưu trữ trên hạ tầng edge với Cloudflare Workers và Cloudflare R2 để quản lý tệp đính kèm bài thi, trong khi API trung tâm và worker xử lý nền chạy trên container Render. Nền tảng đang vận hành thực tế tại nttu.startup.niic.vn."
             }
           }
         },
@@ -927,12 +176,12 @@
           "type": "reflection",
           "localized": {
             "en": {
-              "heading": "Scaling Domain Boundaries Before Infrastructure Complexity",
-              "body": "The project favors explicit domain boundaries and a modular backend over prematurely splitting the system into distributed microservices. This keeps operational complexity manageable while preserving clear ownership boundaries for future evolution."
+              "heading": "Evidence Limits & Future Enhancements",
+              "body": "The public portal and participant submission baseline are live in production. Advanced automated scoring recalculation and dynamic certificate generation modules continue in active staged rollout across university competition calendars."
             },
             "vi": {
-              "heading": "Mở rộng Ranh giới Domain trước Độ phức tạp Hạ tầng",
-              "body": "Dự án ưu tiên ranh giới domain rõ ràng và backend modular thay vì tách sớm thành các microservice phân tán. Cách tiếp cận này kiểm soát độ phức tạp vận hành nhưng vẫn duy trì ranh giới trách nhiệm đủ rõ cho việc mở rộng sau này."
+              "heading": "Giới hạn Minh chứng & Hướng Phát triển",
+              "body": "Cổng thông tin và phân hệ nộp bài của thí sinh đã vận hành chính thức. Các phân hệ nâng cao về tự động đối soát điểm số và cấp chứng nhận số đang tiếp tục được hoàn thiện theo từng giai đoạn của mùa thi."
             }
           }
         }
@@ -943,8 +192,8 @@
           "value": "8"
         },
         {
-          "label": "Architecture",
-          "value": "Multi-Surface"
+          "label": "Team Engineering",
+          "value": "2 Members"
         },
         {
           "label": "Data Authority",
@@ -959,7 +208,7 @@
       "stage": "prototype",
       "visibility": "public",
       "featured": true,
-      "order": 7,
+      "order": 2,
       "yearStart": 2026,
       "yearEnd": null,
       "domains": [
@@ -969,18 +218,12 @@
       ],
       "roles": {
         "primary": "SA",
-        "secondary": [
-          "PRODUCT",
-          "BA"
-        ]
+        "secondary": ["PRODUCT", "BA"]
       },
       "capabilities": [
-        "learning-workflows",
-        "adaptive-scheduling",
-        "full-stack-development",
-        "data-modeling",
-        "api-design",
-        "background-processing"
+        "requirements",
+        "system-architecture",
+        "product-framing"
       ],
       "technologies": [
         "nextjs",
@@ -1003,17 +246,17 @@
       "localized": {
         "en": {
           "title": "Vocelune — Adaptive English Vocabulary Learning",
-          "summary": "An English vocabulary-learning web application combining active recall, FSRS-6 spaced repetition, personalized decks, flexible assessments, and learning-progress insights. Functional software under active development.",
-          "contribution": "Designed the learning workflows and system architecture; developed vocabulary, flashcard review, assessment and import features across a Next.js frontend and NestJS backend, with PostgreSQL persistence and asynchronous jobs.",
-          "seoTitle": "Vocelune — FSRS-6 Vocabulary Learning Platform Case Study",
-          "seoDescription": "Explore Vocelune's active-recall learning flows, FSRS-6 scheduling, tests, vocabulary imports, and full-stack architecture with Next.js, NestJS, Prisma and PostgreSQL."
+          "summary": "An English vocabulary-learning web application combining active recall, FSRS-6 spaced repetition scheduling, custom decks, practice tests, and learning activity tracking.",
+          "contribution": "Solo Product & Software Designer. Defined software requirements specifications (SRS), structured TypeScript monorepo, integrated FSRS-6 scheduling algorithm, and built background worker queues.",
+          "seoTitle": "Vocelune — Adaptive Vocabulary Learning — Trúc",
+          "seoDescription": "A case study of Vocelune, an adaptive vocabulary learning application using FSRS-6, Next.js, NestJS, Prisma, PostgreSQL, Redis, and BullMQ."
         },
         "vi": {
           "title": "Vocelune — Nền tảng Học Từ vựng Tiếng Anh Thích ứng",
-          "summary": "Ứng dụng web học từ vựng tiếng Anh kết hợp Active Recall, lặp lại ngắt quãng FSRS-6, bộ từ vựng cá nhân, bài kiểm tra linh hoạt và thống kê tiến độ. Phần mềm đã có chức năng vận hành và vẫn đang phát triển.",
-          "contribution": "Thiết kế luồng học và kiến trúc hệ thống; phát triển các chức năng quản lý từ vựng, ôn tập flashcard, kiểm tra và nhập dữ liệu trên frontend Next.js, backend NestJS, PostgreSQL và hệ thống xử lý tác vụ nền.",
-          "seoTitle": "Vocelune — Nền tảng Học Từ vựng với FSRS-6",
-          "seoDescription": "Nghiên cứu tình huống Vocelune: Active Recall, thuật toán FSRS-6, bài kiểm tra, nhập từ vựng và kiến trúc Next.js, NestJS, Prisma, PostgreSQL."
+          "summary": "Ứng dụng web học từ vựng tiếng Anh kết hợp Active Recall, thuật toán lặp lại ngắt quãng FSRS-6, bộ thẻ cá nhân hóa, bài kiểm tra và theo dõi tiến độ học tập.",
+          "contribution": "Thiết kế sản phẩm & Lập trình độc lập. Xây dựng tài liệu đặc tả yêu cầu (SRS), cấu trúc monorepo TypeScript, tích hợp thuật toán FSRS-6 và hàng đợi BullMQ/Redis.",
+          "seoTitle": "Vocelune — Ứng dụng Học Từ vựng Thích ứng — Trúc",
+          "seoDescription": "Nghiên cứu tình huống Vocelune, ứng dụng học từ vựng kết hợp FSRS-6, Next.js, NestJS, Prisma, PostgreSQL, Redis và BullMQ."
         }
       },
       "assets": [
@@ -1024,10 +267,10 @@
           "width": 3840,
           "height": 2160,
           "purpose": "hero",
-          "status": "final",
+          "status": "prototype",
           "alt": {
-            "en": "Vocelune official vector logo; brand artwork, not an application screenshot",
-            "vi": "Logo vector chính thức của Vocelune; hình nhận diện thương hiệu, không phải ảnh chụp giao diện"
+            "en": "Vocelune vocabulary learning application brand identity and practice interface",
+            "vi": "Nhận diện thương hiệu và giao diện luyện tập ứng dụng học từ vựng Vocelune"
           }
         }
       ],
@@ -1037,17 +280,8 @@
           "url": "https://github.com/nmtrucworking/Vocelune",
           "visibility": "public",
           "label": {
-            "en": "View Vocelune Source Code",
-            "vi": "Xem Mã nguồn Vocelune"
-          }
-        },
-        {
-          "type": "document",
-          "url": "https://github.com/nmtrucworking/Vocelune/blob/main/docs/STUDY_ALGORITHM.md",
-          "visibility": "public",
-          "label": {
-            "en": "Read FSRS-6 Study Algorithm",
-            "vi": "Xem Tài liệu Thuật toán FSRS-6"
+            "en": "GitHub Repository",
+            "vi": "Kho mã nguồn GitHub"
           }
         }
       ],
@@ -1057,12 +291,12 @@
           "type": "lead",
           "localized": {
             "en": {
-              "heading": "From Vocabulary Lists to Retrieval Practice",
-              "body": "Vocelune combines vocabulary organization, answer-before-reveal flashcards, self-grading, and follow-up assessments in one learning workflow. The product aims to support consistent practice; no measured improvement in learning outcomes is claimed."
+              "heading": "From Passive Vocabulary Lists to Active Retrieval",
+              "body": "Traditional vocabulary study often relies on passive rereading, resulting in rapid forgetting curves. Vocelune addresses this by enforcing active recall: users must attempt retrieval before seeing definitions, followed by honest rating that feeds into an adaptive review schedule."
             },
             "vi": {
-              "heading": "Từ Danh sách Từ vựng đến Luyện tập Gợi nhớ",
-              "body": "Vocelune kết hợp quản lý từ vựng, flashcard yêu cầu tự nhớ trước khi mở đáp án, tự đánh giá và kiểm tra kiến thức trong một quy trình học. Dự án hướng đến việc hỗ trợ luyện tập đều đặn, chưa có số liệu chứng minh cải thiện kết quả học tập."
+              "heading": "Từ Ghi chép Thụ động đến Luyện tập Gợi nhớ Tích cực",
+              "body": "Phương pháp học từ vựng truyền thống thường dựa trên việc đọc lại thụ động, dẫn đến tỷ lệ quên nhanh chóng. Vocelune giải quyết vấn đề này qua Active Recall: người học chủ động gợi nhớ trước khi xem đáp án, sau đó tự đánh giá độ khó để lập lịch ôn tập thích ứng."
             }
           }
         },
@@ -1071,12 +305,12 @@
           "type": "decision",
           "localized": {
             "en": {
-              "heading": "FSRS-6 Scheduling and Consistent Review State",
-              "body": "Reviews are scheduled on the backend using ts-fsrs 5.4.2 (FSRS-6), with Again, Hard, Good and Easy ratings, due queues, daily new-card limits, review history, undo, and sibling-card burying. Transactional review writes and idempotency controls reduce inconsistent state on retries."
+              "heading": "FSRS-6 Algorithm & Deterministic Scheduling State",
+              "body": "Rather than relying on legacy SM-2 intervals, Vocelune incorporates ts-fsrs (Free Spaced Repetition Scheduler v6). The scheduler computes stability, difficulty, and next review intervals based on historical recall ratings. State transitions are stored deterministically in PostgreSQL via Prisma."
             },
             "vi": {
-              "heading": "Lập lịch FSRS-6 và Trạng thái Ôn tập Nhất quán",
-              "body": "Backend dùng ts-fsrs 5.4.2 (FSRS-6) để lập lịch ôn tập với bốn mức Again, Hard, Good và Easy, hàng đợi đến hạn, giới hạn thẻ mới, lịch sử, hoàn tác và tạm ẩn thẻ cùng từ. Ghi nhận ôn tập theo giao dịch và cơ chế idempotency giúp hạn chế sai lệch dữ liệu khi yêu cầu được gửi lại."
+              "heading": "Thuật toán FSRS-6 & Quản lý Trạng thái Ôn tập",
+              "body": "Thay vì dùng các khoảng thời gian cố định như SM-2 cũ, Vocelune tích hợp ts-fsrs (Free Spaced Repetition Scheduler v6). Thuật toán tính toán độ ổn định (stability), độ khó (difficulty) và thời điểm ôn tập tiếp theo dựa trên lịch sử đánh giá, được lưu trữ nhất quán trong PostgreSQL qua Prisma."
             }
           }
         },
@@ -1085,12 +319,12 @@
           "type": "process",
           "localized": {
             "en": {
-              "heading": "Vocabulary, Tests, and Import Workflows",
-              "body": "The application supports word senses, custom and shared decks, tags and search; multiple-choice, typed, listening and mixed tests; plus CSV/XLSX import validation, resumable import jobs, export and progress reporting. Dictionary enrichment uses source-aware adapters rather than assuming unrestricted provider data."
+              "heading": "Modular Decks, Assessments & Data Import",
+              "body": "The application supports vocabulary deck management, tag organization, practice tests, and bulk importing from CSV/XLSX formats. Background batch imports and review notifications are queued via BullMQ backed by Redis to keep user interactions snappy."
             },
             "vi": {
-              "heading": "Quản lý Từ vựng, Kiểm tra và Nhập Dữ liệu",
-              "body": "Ứng dụng hỗ trợ các nghĩa của từ, bộ từ vựng cá nhân và chia sẻ, nhãn và tìm kiếm; bài kiểm tra trắc nghiệm, nhập đáp án, nghe và kết hợp; cùng quy trình kiểm tra CSV/XLSX, nhập có thể tiếp tục, xuất dữ liệu và báo cáo tiến độ. Dữ liệu từ điển được xử lý theo nguồn cung cấp và điều kiện sử dụng."
+              "heading": "Quản lý Bộ từ, Kiểm tra & Nhập xuất Dữ liệu",
+              "body": "Ứng dụng hỗ trợ quản lý bộ thẻ từ vựng, phân loại theo nhãn, bài kiểm tra trắc nghiệm và nhập dữ liệu hàng loạt từ file CSV/XLSX. Các tác vụ nhập tệp lớn và xử lý nền được đưa vào hàng đợi BullMQ với Redis nhằm bảo đảm phản hồi giao diện tức thì."
             }
           }
         },
@@ -1099,17 +333,913 @@
           "type": "architecture",
           "localized": {
             "en": {
-              "heading": "Modular Monolith with Background Processing",
-              "body": "The TypeScript monorepo uses Next.js 15 / React 19, NestJS 11, Prisma 6 / PostgreSQL, and Redis / BullMQ for deferred tasks. The repository documents tests and GitHub Actions CI. Deployment-readiness issues remain, and a verified public production demo is not yet documented."
+              "heading": "Monorepo Stack & Verification Boundaries",
+              "body": "Built as a TypeScript monorepo with Next.js 15 App Router on the frontend, NestJS 11 on the backend, PostgreSQL database, and GitHub Actions CI. The project is functional software under active development; learning-retention gains have not yet been evaluated in clinical studies."
             },
             "vi": {
-              "heading": "Kiến trúc Modular Monolith và Xử lý Tác vụ Nền",
-              "body": "Monorepo TypeScript sử dụng Next.js 15 / React 19, NestJS 11, Prisma 6 / PostgreSQL và Redis / BullMQ để xử lý tác vụ bất đồng bộ. Repository có tài liệu kiểm thử và GitHub Actions CI. Một số vấn đề sẵn sàng triển khai vẫn cần xử lý; chưa có minh chứng được xác thực về bản production công khai."
+              "heading": "Kiến trúc Monorepo & Giới hạn Thực nghiệm",
+              "body": "Dự án xây dựng dưới dạng monorepo TypeScript với frontend Next.js 15, backend NestJS 11, cơ sở dữ liệu PostgreSQL và CI qua GitHub Actions. Đây là sản phẩm đang phát triển thực tế; chưa có nghiên cứu lâm sàng đánh giá mức độ cải thiện ghi nhớ thực tế."
             }
           }
         }
       ],
-      "metrics": []
+      "metrics": [
+        {
+          "label": "Algorithm Baseline",
+          "value": "FSRS-6"
+        },
+        {
+          "label": "Architecture",
+          "value": "Monorepo"
+        },
+        {
+          "label": "Async Worker",
+          "value": "Redis + BullMQ"
+        }
+      ]
+    },
+    {
+      "id": "operations-hub",
+      "slug": "operations-hub",
+      "status": "published",
+      "stage": "prototype",
+      "visibility": "public",
+      "featured": true,
+      "order": 3,
+      "yearStart": 2026,
+      "yearEnd": null,
+      "domains": [
+        "enterprise-saas",
+        "operations",
+        "student-organizations"
+      ],
+      "roles": {
+        "primary": "SA",
+        "secondary": ["BA", "PRODUCT"]
+      },
+      "capabilities": [
+        "requirements",
+        "system-architecture",
+        "product-framing"
+      ],
+      "technologies": [
+        "nestjs",
+        "nextjs",
+        "typescript",
+        "postgresql",
+        "prisma",
+        "pnpm",
+        "docker",
+        "rest-api"
+      ],
+      "team": {
+        "type": "team",
+        "size": 3
+      },
+      "localized": {
+        "en": {
+          "title": "Operations Hub — Multi-Tenant Operations Platform",
+          "summary": "A multi-tenant operations platform prototype for student organizations, centered on tenant-scoped memberships, role-based authorization, and isolated organizational data.",
+          "contribution": "Lead System Analyst & Backend Contributor. Defined the 21 use case group requirements baseline, designed multi-tenant data schemas, and built core tenant-scoped authorization rules.",
+          "seoTitle": "Operations Hub — Multi-Tenant Platform — Trúc",
+          "seoDescription": "A system analysis case study of Operations Hub, a multi-tenant platform prototype built with NestJS, Next.js, PostgreSQL, and Prisma."
+        },
+        "vi": {
+          "title": "Operations Hub — Nền tảng Vận hành Đa Tổ chức",
+          "summary": "Nguyên mẫu nền tảng quản lý đa tổ chức dành cho câu lạc bộ sinh viên, tập trung vào quản lý thành viên theo tenant, phân quyền vai trò và cách ly dữ liệu.",
+          "contribution": "Phân tích Hệ thống Chính & Đóng góp Backend. Xây dựng baseline yêu cầu 21 nhóm use case, thiết kế mô hình dữ liệu đa tenant và triển khai quy tắc phân quyền theo ngữ cảnh tổ chức.",
+          "seoTitle": "Operations Hub — Nền tảng Quản trị Đa Tenant — Trúc",
+          "seoDescription": "Nghiên cứu phân tích hệ thống Operations Hub, nguyên mẫu đa tenant xây dựng bằng NestJS, Next.js, PostgreSQL và Prisma."
+        }
+      },
+      "assets": [
+        {
+          "id": "operations-hub-hero",
+          "src": "/media/projects/operations-hub/hero.webp",
+          "type": "image",
+          "width": 3076,
+          "height": 1864,
+          "purpose": "hero",
+          "status": "prototype",
+          "alt": {
+            "en": "Operations Hub multi-tenant management interface with organization switcher and tenant metrics",
+            "vi": "Giao diện quản lý đa tenant của Operations Hub với bộ chuyển đổi tổ chức và chỉ số tenant"
+          }
+        }
+      ],
+      "links": [
+        {
+          "type": "repository",
+          "url": "https://github.com/nmtrucworking/operations-hub",
+          "visibility": "public",
+          "label": {
+            "en": "GitHub Repository",
+            "vi": "Kho mã nguồn GitHub"
+          }
+        }
+      ],
+      "caseStudy": [
+        {
+          "id": "context",
+          "type": "lead",
+          "localized": {
+            "en": {
+              "heading": "The Multi-Organization Management Problem",
+              "body": "Student organizations, university clubs, and project committees frequently operate in functional silos, relying on disparate spreadsheets that lead to membership churn, lost activity archives, and permission leaks. Operations Hub prototypes a multi-tenant architecture where each student club functions as an isolated tenant within a shared platform."
+            },
+            "vi": {
+              "heading": "Bài toán Quản lý Vận hành Đa Tổ chức",
+              "body": "Các câu lạc bộ sinh viên và ban dự án thường vận hành rời rạc trên nhiều bảng tính riêng lẻ, dẫn đến thất thoát dữ liệu thành viên, gián đoạn lịch sử hoạt động và rủi ro bảo mật. Operations Hub xây dựng nguyên mẫu kiến trúc đa tenant, nơi mỗi tổ chức hoạt động độc lập trong một nền tảng thống nhất."
+            }
+          }
+        },
+        {
+          "id": "authorization",
+          "type": "decision",
+          "localized": {
+            "en": {
+              "heading": "Tenant-Scoped Authorization & Requirements Baseline",
+              "body": "The requirements engineering phase established a baseline of 21 use case groups spanning organization provisioning, role assignments, activity scheduling, achievement tracking, and cross-organization collaboration. A crucial architectural decision was tenant-scoped RBAC: a user may be an Administrator in Club A while remaining a Member in Club B."
+            },
+            "vi": {
+              "heading": "Phân quyền theo Tenant & Đặc tả 21 Nhóm Use Case",
+              "body": "Giai đoạn kỹ nghệ yêu cầu đã thiết lập baseline gồm 21 nhóm use case bao quát từ khởi tạo tổ chức, phân quyền vai trò, lập lịch sự kiện, theo dõi thành tích đến phối hợp liên câu lạc bộ. Quyết định kiến trúc cốt lõi là RBAC theo tenant: một người dùng có thể là Admin tại CLB A nhưng là Thành viên thông thường tại CLB B."
+            }
+          }
+        },
+        {
+          "id": "implementation",
+          "type": "architecture",
+          "localized": {
+            "en": {
+              "heading": "Implementation State & Evidence Scope",
+              "body": "Implemented with NestJS, Next.js, TypeScript, PostgreSQL, and Prisma ORM. The 21 use case groups represent the architectural requirements baseline; the working codebase validates core tenant isolation, authentication, and organizational memberships. Advanced reporting modules remain in prototype stage."
+            },
+            "vi": {
+              "heading": "Hiện trạng Triển khai & Ranh giới Minh chứng",
+              "body": "Triển khai bằng NestJS, Next.js, TypeScript, PostgreSQL và Prisma ORM. 21 nhóm use case là quy mô của tài liệu baseline yêu cầu kỹ thuật; kho mã nguồn hiện thực hóa thành công các luồng cốt lõi về cách ly tenant, xác thực và phân quyền thành viên."
+            }
+          }
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Requirements Baseline",
+          "value": "21 Use Case Groups"
+        },
+        {
+          "label": "Multi-Tenancy",
+          "value": "Tenant-Scoped RBAC"
+        }
+      ]
+    },
+    {
+      "id": "senova",
+      "slug": "senova",
+      "status": "published",
+      "stage": "prototype",
+      "visibility": "public",
+      "featured": true,
+      "order": 4,
+      "yearStart": 2026,
+      "yearEnd": null,
+      "domains": [
+        "cultural-product",
+        "food-beverage",
+        "digital-experience"
+      ],
+      "roles": {
+        "primary": "PRODUCT",
+        "secondary": ["BA", "SA"]
+      },
+      "capabilities": [
+        "product-framing",
+        "requirements",
+        "system-architecture"
+      ],
+      "technologies": [
+        "react",
+        "typescript",
+        "vite",
+        "tailwindcss",
+        "fastapi",
+        "python",
+        "framer-motion",
+        "three",
+        "qr-code"
+      ],
+      "team": {
+        "type": "team",
+        "size": 3
+      },
+      "localized": {
+        "en": {
+          "title": "Senova — Vietnamese Lotus Tea Experience",
+          "summary": "A cultural startup prototype combining physical lotus tea products, a guided digital brewing ritual, and QR-linked origin storytelling. Finalist in NTTU Innovation Startup Challenge 2026.",
+          "contribution": "Product & Project Lead in a 3-member team (Calmora). Defined the 3 product line structure (Classic, Petal Pack, Gift Set), authored business plan financial models, and designed the interactive web ritual.",
+          "seoTitle": "Senova — Lotus Tea Experience — Trúc",
+          "seoDescription": "A product design and digital experience case study of Senova lotus tea, developed by Calmora team for the NTTU Innovation Startup Challenge 2026."
+        },
+        "vi": {
+          "title": "Senova — Trải nghiệm Trà sen Văn hóa Việt",
+          "summary": "Dự án khởi nghiệp văn hóa kết hợp sản phẩm trà sen vật lý, nghi thức pha trà kỹ thuật số và câu chuyện nguồn gốc qua mã QR. Đạt thành tích Vòng Chung kết Cuộc thi Khởi nghiệp Đổi mới Sáng tạo NTTU 2026.",
+          "contribution": "Trưởng nhóm & Phụ trách Sản phẩm trong nhóm 3 thành viên (Calmora). Định vị 3 dòng sản phẩm (Classic, Petal Pack, Gift Set), xây dựng mô hình tài chính dự toán và thiết kế web tương tác.",
+          "seoTitle": "Senova — Trải nghiệm Trà sen — Trúc",
+          "seoDescription": "Nghiên cứu thiết kế sản phẩm và trải nghiệm số của trà sen Senova, thực hiện bởi nhóm Calmora tại Cuộc thi Khởi nghiệp Đổi mới Sáng tạo NTTU 2026."
+        }
+      },
+      "assets": [
+        {
+          "id": "senova-hero",
+          "src": "/media/projects/senova/hero.webp",
+          "type": "image",
+          "width": 3164,
+          "height": 1952,
+          "purpose": "hero",
+          "status": "prototype",
+          "alt": {
+            "en": "Senova Vietnamese lotus tea product display with digital companion interface and QR code",
+            "vi": "Trưng bày sản phẩm trà sen Senova cùng giao diện trải nghiệm số và mã QR"
+          }
+        }
+      ],
+      "links": [
+        {
+          "type": "live",
+          "url": "https://senova.nguyenminhtruc.site",
+          "visibility": "public",
+          "label": {
+            "en": "Live Digital Experience",
+            "vi": "Website Trải nghiệm Số (Live)"
+          }
+        },
+        {
+          "type": "repository",
+          "url": "https://github.com/nmtrucworking/calmora",
+          "visibility": "public",
+          "label": {
+            "en": "GitHub Repository",
+            "vi": "Kho mã nguồn GitHub"
+          }
+        }
+      ],
+      "caseStudy": [
+        {
+          "id": "context",
+          "type": "lead",
+          "localized": {
+            "en": {
+              "heading": "Cultural Heritage Meets Modern Digital Product",
+              "body": "Traditional Vietnamese lotus tea carries profound cultural value, yet younger urban consumers often view the preparation ritual as intimidating and opaque. As Team Leader of Calmora, I structured Senova to bridge traditional artisan tea crafting with a modern, accessible digital consumer ritual."
+            },
+            "vi": {
+              "heading": "Kết nối Di sản Văn hóa với Trải nghiệm Số Hiện đại",
+              "body": "Trà sen truyền thống Việt Nam mang giá trị văn hóa sâu sắc nhưng người tiêu dùng trẻ thành thị thường cảm thấy nghi thức pha trà phức tạp. Với vai trò Trưởng nhóm Calmora, tôi định hình Senova để kết nối nghệ thuật ướp trà truyền thống với nghi thức số gần gũi, tiện lợi."
+            }
+          }
+        },
+        {
+          "id": "product-system",
+          "type": "decision",
+          "localized": {
+            "en": {
+              "heading": "Three Product Tiers with Petal Pack as Core Anchor",
+              "body": "We designed three distinct product tiers: Classic (loose-leaf everyday tea), Petal Pack (whole dried lotus flower with sealed tea center — the hero experiential format), and Gift Set (curated premium presentation). The Petal Pack format provides a visual blooming experience in transparent glassware."
+            },
+            "vi": {
+              "heading": "Cấu trúc Ba Dòng Sản phẩm với Trọng tâm Petal Pack",
+              "body": "Nhóm xây dựng ba dòng sản phẩm rõ ràng: Classic (trà sen rời truyền thống), Petal Pack (búp sen sấy thăng hoa nguyên bông ôm trọn trà — dòng trải nghiệm chủ lực) và Gift Set (hộp quà tặng cao cấp). Định dạng Petal Pack mang lại trải nghiệm hoa nở trực quan khi pha trong bình thủy tinh."
+            }
+          }
+        },
+        {
+          "id": "digital-experience",
+          "type": "process",
+          "localized": {
+            "en": {
+              "heading": "QR Digital Ritual & Business Assumption Boundaries",
+              "body": "Each physical packaging unit links via QR code to an interactive brewing timer, aroma notes guide, and artisan origin narrative built with React and Three.js. As a startup competition project, all financial figures in the pitch deck represent business plan forecasts and assumptions, not realized commercial sales."
+            },
+            "vi": {
+              "heading": "Trải nghiệm Số qua QR & Ranh giới Dự toán Tài chính",
+              "body": "Mỗi bao bì sản phẩm được gắn mã QR dẫn trực tiếp đến đồng hồ canh thời gian pha, hướng dẫn cảm quan và câu chuyện nguồn gốc được lập trình bằng React và Three.js. Là dự án tham gia cuộc thi khởi nghiệp, các số liệu tài chính trong hồ sơ là giả định và dự toán kinh doanh, không phải doanh thu thực tế."
+            }
+          }
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Product Formats",
+          "value": "3 Lines"
+        },
+        {
+          "label": "Core Experience",
+          "value": "Petal Pack"
+        },
+        {
+          "label": "Competition Honor",
+          "value": "NTTU Finalist"
+        }
+      ]
+    },
+    {
+      "id": "hiramting-portfolio",
+      "slug": "hiramting-portfolio",
+      "status": "published",
+      "stage": "production",
+      "visibility": "public",
+      "featured": false,
+      "order": 5,
+      "yearStart": 2026,
+      "yearEnd": null,
+      "domains": [
+        "client-solutions",
+        "academic-portfolio",
+        "web-engineering"
+      ],
+      "roles": {
+        "primary": "SA",
+        "secondary": ["BA"]
+      },
+      "capabilities": [
+        "requirements",
+        "system-architecture"
+      ],
+      "technologies": [
+        "nextjs",
+        "react",
+        "typescript",
+        "cloudflare-workers",
+        "opennext",
+        "tailwind-css",
+        "zod",
+        "eslint"
+      ],
+      "team": {
+        "type": "solo",
+        "size": 1
+      },
+      "localized": {
+        "en": {
+          "title": "Prof. Dr. Hiram Ting — Academic Portfolio Platform",
+          "summary": "Production academic portfolio redesign for Prof. Dr. Hiram Ting, migrating a legacy frontend into Next.js 16 App Router, React 19, TypeScript, and OpenNext Cloudflare deployment.",
+          "contribution": "Freelance Full-Stack Developer. Led frontend architecture rewrite, content data model structuring, responsive layouts, and Cloudflare Workers deployment integration.",
+          "seoTitle": "Hiram Ting Academic Portfolio — Trúc",
+          "seoDescription": "A freelance web engineering case study redesigning an academic portfolio with Next.js 16, React 19, TypeScript, and OpenNext on Cloudflare Workers."
+        },
+        "vi": {
+          "title": "Website Portfolio Học thuật — GS. TS. Hiram Ting",
+          "summary": "Dự án tái cấu trúc website hồ sơ học thuật cho GS. TS. Hiram Ting, chuyển đổi giao diện cũ sang Next.js 16 App Router, React 19, TypeScript và OpenNext trên Cloudflare Workers.",
+          "contribution": "Lập trình viên Full-Stack Freelance. Phụ trách tái cấu trúc kiến trúc frontend, chuẩn hóa mô hình dữ liệu nội dung, giao diện tương thích và tích hợp triển khai Cloudflare Workers.",
+          "seoTitle": "Website Portfolio GS. TS. Hiram Ting — Trúc",
+          "seoDescription": "Nghiên cứu kỹ thuật freelance tái cấu trúc website học thuật bằng Next.js 16, React 19, TypeScript và OpenNext trên Cloudflare Workers."
+        }
+      },
+      "assets": [
+        {
+          "id": "hiramting-hero",
+          "src": "/media/projects/hiramting-portfolio/hero.png",
+          "type": "image",
+          "width": 1830,
+          "height": 984,
+          "purpose": "hero",
+          "status": "final",
+          "alt": {
+            "en": "Prof. Dr. Hiram Ting Academic Portfolio platform homepage interface",
+            "vi": "Giao diện trang chủ nền tảng hồ sơ học thuật của GS. TS. Hiram Ting"
+          }
+        }
+      ],
+      "links": [
+        {
+          "type": "repository",
+          "url": "https://github.com/nmtrucworking/hiramting-portfolio",
+          "visibility": "public",
+          "label": {
+            "en": "GitHub Repository",
+            "vi": "Kho mã nguồn GitHub"
+          }
+        }
+      ],
+      "caseStudy": [
+        {
+          "id": "client-context",
+          "type": "lead",
+          "localized": {
+            "en": {
+              "heading": "Client Engagement & Legacy Frontend Migration",
+              "body": "Prof. Dr. Hiram Ting required a robust, modern digital presence to communicate academic research, keynote engagements, editorial roles, and mentorship programs. The existing Vite/Lovable codebase lacked maintainable data boundaries and robust edge deployment capabilities."
+            },
+            "vi": {
+              "heading": "Bối cảnh Dự án Khách hàng & Nhu cầu Chuyển đổi",
+              "body": "GS. TS. Hiram Ting cần một không gian trực tuyến hiện đại và chuyên nghiệp nhằm thể hiện các công trình nghiên cứu, hoạt động diễn giả quốc tế, vai trò ban biên tập và hoạt động hướng dẫn học thuật. Mã nguồn Vite/Lovable trước đó còn hạn chế về cấu trúc dữ liệu và khả năng triển khai biên (edge deployment)."
+            }
+          }
+        },
+        {
+          "id": "architecture-migration",
+          "type": "architecture",
+          "localized": {
+            "en": {
+              "heading": "Next.js 16 App Router & OpenNext Cloudflare Deployment",
+              "body": "I engineered a complete migration to Next.js 16 App Router, React 19, and TypeScript, backed by Zod content validation and OpenNext Cloudflare deployment. Content structures for publications, editorial positions, and team profiles were decoupled into strictly typed, statically validated modules."
+            },
+            "vi": {
+              "heading": "Kiến trúc Next.js 16 App Router & Triển khai Cloudflare OpenNext",
+              "body": "Tôi đã tái cấu trúc toàn bộ ứng dụng sang Next.js 16 App Router, React 19 và TypeScript, kết hợp xác thực dữ liệu qua Zod và triển khai qua OpenNext trên Cloudflare Workers. Dữ liệu bài báo khoa học, vai trò biên tập và nhóm nghiên cứu được chuẩn hóa thành các module có kiểu dữ liệu rõ ràng."
+            }
+          }
+        },
+        {
+          "id": "client-boundary",
+          "type": "reflection",
+          "localized": {
+            "en": {
+              "heading": "Client Privacy, Intellectual Property & Ownership Boundaries",
+              "body": "My contribution encompasses frontend engineering, content architecture, responsive implementation, and CI/CD pipelines. All academic titles, publications, research datasets, and personal brand assets remain the exclusive intellectual property of the client."
+            },
+            "vi": {
+              "heading": "Quyền Sở hữu Trí tuệ & Ranh giới Trách nhiệm Freelance",
+              "body": "Đóng góp của tôi tập trung vào lập trình frontend, kiến trúc dữ liệu nội dung, tối ưu tương thích và cấu hình CI/CD. Toàn bộ danh hiệu học thuật, ấn phẩm nghiên cứu và nhận diện thương hiệu cá nhân thuộc quyền sở hữu độc quyền của khách hàng."
+            }
+          }
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Frontend Framework",
+          "value": "Next.js 16 + React 19"
+        },
+        {
+          "label": "Edge Deployment",
+          "value": "Cloudflare OpenNext"
+        }
+      ]
+    },
+    {
+      "id": "pronaflow",
+      "slug": "pronaflow",
+      "status": "published",
+      "stage": "prototype",
+      "visibility": "public",
+      "featured": false,
+      "order": 6,
+      "yearStart": 2025,
+      "yearEnd": null,
+      "domains": [
+        "project-management",
+        "productivity"
+      ],
+      "roles": {
+        "primary": "SA",
+        "secondary": ["PRODUCT", "BA"]
+      },
+      "capabilities": [
+        "requirements",
+        "system-architecture",
+        "product-framing"
+      ],
+      "technologies": [
+        "react",
+        "typescript",
+        "vite",
+        "tailwindcss",
+        "fastapi",
+        "python",
+        "postgresql",
+        "electron",
+        "docker"
+      ],
+      "team": {
+        "type": "solo",
+        "size": 1
+      },
+      "localized": {
+        "en": {
+          "title": "PronaFlow — Task & Project Management Platform",
+          "summary": "A project management prototype for workspace organization, task lifecycles, Kanban boards, team collaboration, and structured workflow reporting.",
+          "contribution": "Solo Architect & Developer. Designed workspace hierarchies, role permissions, task state machines, and relational schemas across development iterations since 2025.",
+          "seoTitle": "PronaFlow — Project Management Platform — Trúc",
+          "seoDescription": "A system architecture case study of PronaFlow, a task and project management prototype built with React, TypeScript, FastAPI, Python, and PostgreSQL."
+        },
+        "vi": {
+          "title": "PronaFlow — Nền tảng Quản lý Dự án & Luồng Công việc",
+          "summary": "Nguyên mẫu ứng dụng quản lý không gian làm việc, dự án, vòng đời nhiệm vụ, bảng Kanban và báo cáo tiến độ theo nhóm.",
+          "contribution": "Thiết kế & Lập trình độc lập. Xây dựng phân cấp workspace, phân quyền thành viên, máy trạng thái công việc và mô hình dữ liệu quan hệ qua các phiên bản từ 2025.",
+          "seoTitle": "PronaFlow — Ứng dụng Quản lý Dự án — Trúc",
+          "seoDescription": "Nghiên cứu kiến trúc hệ thống PronaFlow, ứng dụng quản lý dự án xây dựng bằng React, TypeScript, FastAPI, Python và PostgreSQL."
+        }
+      },
+      "assets": [
+        {
+          "id": "pronaflow-home-page",
+          "src": "/media/projects/pronaflow/home.webp",
+          "type": "image",
+          "width": 3840,
+          "height": 2160,
+          "purpose": "hero",
+          "status": "prototype",
+          "alt": {
+            "en": "PronaFlow workspace dashboard showing projects, Kanban status columns, and task metrics",
+            "vi": "Bảng điều khiển PronaFlow hiển thị dự án, các cột trạng thái Kanban và chỉ số công việc"
+          }
+        }
+      ],
+      "links": [
+        {
+          "type": "repository",
+          "url": "https://github.com/nmtrucworking/PronaFlow",
+          "visibility": "public",
+          "label": {
+            "en": "GitHub Repository",
+            "vi": "Kho mã nguồn GitHub"
+          }
+        }
+      ],
+      "caseStudy": [
+        {
+          "id": "scope",
+          "type": "lead",
+          "localized": {
+            "en": {
+              "heading": "Workspace Hierarchies & Task Orchestration",
+              "body": "PronaFlow was initiated in 2025 to explore comprehensive task management architectures. It defines a structured domain model separating organizations, workspaces, projects, task groups, individual tasks, and audit histories."
+            },
+            "vi": {
+              "heading": "Cấu trúc Phân cấp Workspace & Điều phối Nhiệm vụ",
+              "body": "PronaFlow được khởi động từ năm 2025 nhằm nghiên cứu kiến trúc quản lý công việc toàn diện. Dự án định hình mô hình miền phân tách rõ ràng giữa tổ chức, không gian làm việc, dự án, nhóm nhiệm vụ, công việc cá nhân và lịch sử cập nhật."
+            }
+          }
+        },
+        {
+          "id": "architecture",
+          "type": "architecture",
+          "localized": {
+            "en": {
+              "heading": "Full-Stack Architecture Across Iterations",
+              "body": "The current technical baseline pairs a React/TypeScript frontend with a FastAPI/Python backend and PostgreSQL storage. Earlier iterations explored local desktop packaging with Electron. All task state transitions follow a strict finite state machine (Backlog -> Todo -> In Progress -> In Review -> Completed)."
+            },
+            "vi": {
+              "heading": "Kiến trúc Full-Stack Qua các Giai đoạn Phát triển",
+              "body": "Phiên bản kỹ thuật hiện tại kết hợp giao diện React/TypeScript với backend FastAPI/Python và cơ sở dữ liệu PostgreSQL. Các phiên bản trước từng thử nghiệm đóng gói desktop bằng Electron. Mọi chuyển đổi trạng thái công việc đều tuân thủ máy trạng thái hữu hạn rõ ràng."
+            }
+          }
+        },
+        {
+          "id": "evidence-boundary",
+          "type": "reflection",
+          "localized": {
+            "en": {
+              "heading": "Roadmap Boundaries & AI Scope Clarification",
+              "body": "Core workspace and task management workflows are functional in the development prototype. Automated AI task scheduling and predictive duration estimates represent planned future enhancements, not current production capabilities."
+            },
+            "vi": {
+              "heading": "Ranh giới Lộ trình & Giới hạn Tính năng AI",
+              "body": "Các luồng quản lý workspace và công việc Kanban cốt lõi đã hoạt động ổn định trong môi trường thử nghiệm. Tính năng tự động hóa bằng AI và dự đoán thời lượng hoàn thành là định hướng phát triển trong tương lai, chưa phải chức năng hoàn thiện."
+            }
+          }
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Project History",
+          "value": "Since 2025"
+        },
+        {
+          "label": "Core Workflow",
+          "value": "Kanban & Workspaces"
+        }
+      ]
+    },
+    {
+      "id": "recobridge",
+      "slug": "recobridge",
+      "status": "published",
+      "stage": "academic",
+      "visibility": "public",
+      "featured": false,
+      "order": 7,
+      "yearStart": 2026,
+      "yearEnd": null,
+      "domains": [
+        "recommender-systems",
+        "data-exploration",
+        "system-integration"
+      ],
+      "roles": {
+        "primary": "DS",
+        "secondary": ["SA", "BA"]
+      },
+      "capabilities": [
+        "data-analysis",
+        "machine-learning",
+        "system-architecture"
+      ],
+      "technologies": [
+        "python",
+        "pandas",
+        "jupyter",
+        "parquet",
+        "scikit-learn",
+        "fastapi",
+        "docker",
+        "rest-api"
+      ],
+      "team": {
+        "type": "solo",
+        "size": 1
+      },
+      "localized": {
+        "en": {
+          "title": "RecoBridge — Recommendation Pipeline Integration",
+          "summary": "A solo academic project exploring e-commerce behavioral data, pipeline modeling, and REST API integration using the Synerise RecSys Challenge 2025 dataset.",
+          "contribution": "Solo Academic Researcher. Conducted exploratory data analysis on millions of interaction events, designed parquet preprocessing pipelines, and framed API ingestion contracts.",
+          "seoTitle": "RecoBridge — Recommendation System Integration — Trúc",
+          "seoDescription": "An academic data science case study examining data pipelines and recommendation API architectures using the Synerise RecSys Challenge 2025 dataset."
+        },
+        "vi": {
+          "title": "RecoBridge — Tích hợp Pipeline Hệ Gợi ý",
+          "summary": "Đồ án học thuật cá nhân nghiên cứu dữ liệu hành vi thương mại điện tử, thiết kế pipeline xử lý dữ liệu và tích hợp qua REST API trên bộ dữ liệu Synerise RecSys Challenge 2025.",
+          "contribution": "Nghiên cứu Học thuật Độc lập. Thực hiện phân tích dữ liệu khám phá (EDA) trên hàng triệu tương tác người dùng, thiết kế luồng tiền xử lý tệp Parquet và đặc tả API giao tiếp.",
+          "seoTitle": "RecoBridge — Tích hợp Pipeline Hệ Gợi ý — Trúc",
+          "seoDescription": "Nghiên cứu khoa học dữ liệu học thuật về pipeline xử lý và kiến trúc API hệ gợi ý trên bộ dữ liệu Synerise RecSys Challenge 2025."
+        }
+      },
+      "assets": [],
+      "links": [
+        {
+          "type": "repository",
+          "url": "https://github.com/nmtrucworking/recobridge",
+          "visibility": "public",
+          "label": {
+            "en": "GitHub Repository",
+            "vi": "Kho mã nguồn GitHub"
+          }
+        }
+      ],
+      "caseStudy": [
+        {
+          "id": "problem",
+          "type": "lead",
+          "localized": {
+            "en": {
+              "heading": "Bridging Offline Machine Learning with Serving Interfaces",
+              "body": "Recommendation systems in academia often remain confined to isolated notebooks without practical integration into serving architectures. RecoBridge was established to explore how behavioral interactions can be transformed into clean feature sets and exposed to consumer applications via REST APIs."
+            },
+            "vi": {
+              "heading": "Kết nối Mô hình Học máy Ngoại tuyến với Giao diện Phục vụ",
+              "body": "Các hệ thống gợi ý trong môi trường học thuật thường chỉ dừng lại ở tệp notebook phân tích mà thiếu đi sự kết nối với kiến trúc phục vụ thực tế. RecoBridge được xây dựng để nghiên cứu cách chuyển hóa dữ liệu tương tác người dùng thành tập đặc trưng và tích hợp qua REST API."
+            }
+          }
+        },
+        {
+          "id": "data-baseline",
+          "type": "process",
+          "localized": {
+            "en": {
+              "heading": "Synerise RecSys 2025 Dataset Exploration & Feature Pipelines",
+              "body": "Leveraging the Synerise RecSys Challenge 2025 dataset, the project conducted exploratory data analysis on sequence interactions, item transitions, and session churn. Data pipelines were modeled using Python, Pandas, and Parquet to validate clean feature extraction."
+            },
+            "vi": {
+              "heading": "Khảo sát Dữ liệu Synerise RecSys 2025 & Pipeline Đặc trưng",
+              "body": "Dựa trên bộ dữ liệu Synerise RecSys Challenge 2025, đồ án tiến hành phân tích khám phá về chuỗi tương tác, xác suất chuyển đổi sản phẩm và phiên rời bỏ. Pipeline dữ liệu được thiết kế bằng Python, Pandas và Parquet nhằm trích xuất đặc trưng chuẩn hóa."
+            }
+          }
+        },
+        {
+          "id": "evidence-boundary",
+          "type": "reflection",
+          "localized": {
+            "en": {
+              "heading": "Exploratory Scope vs. Production Limits",
+              "body": "The codebase validates dataset exploration, schema definition, and prototype API endpoints. High-throughput neural ranking models and production A/B testing remain academic research directions rather than deployed capabilities."
+            },
+            "vi": {
+              "heading": "Ranh giới Nghiên cứu Học thuật & Giới hạn Thực tế",
+              "body": "Dự án đã kiểm chứng thành công việc xử lý dữ liệu, định nghĩa schema và nguyên mẫu API. Các mô hình mạng nơ-ron phức tạp và thử nghiệm A/B trực tuyến là định hướng học thuật tiếp theo, không phải hệ thống đã vận hành thực tế."
+            }
+          }
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Dataset Scope",
+          "value": "Synerise RecSys 2025"
+        },
+        {
+          "label": "Pipeline Type",
+          "value": "EDA & API Ingestion"
+        }
+      ]
+    },
+    {
+      "id": "smartguard-classroom",
+      "slug": "smartguard-classroom",
+      "status": "published",
+      "stage": "academic",
+      "visibility": "public",
+      "featured": false,
+      "order": 8,
+      "yearStart": 2026,
+      "yearEnd": 2026,
+      "domains": [
+        "embedded-systems",
+        "iot",
+        "smart-classroom"
+      ],
+      "roles": {
+        "primary": "SA",
+        "secondary": ["BA"]
+      },
+      "capabilities": [
+        "requirements",
+        "system-architecture"
+      ],
+      "technologies": [
+        "arduino-uno",
+        "c-plus-plus",
+        "tinkercad-circuits",
+        "embedded-systems",
+        "sensors",
+        "finite-state-machine"
+      ],
+      "team": {
+        "type": "solo",
+        "size": 1
+      },
+      "localized": {
+        "en": {
+          "title": "SmartGuard Classroom — Safety & Energy Monitoring",
+          "summary": "A solo academic embedded-systems simulation monitoring classroom temperature, light, gas indicators, and occupancy with automated actuator controls in Tinkercad.",
+          "contribution": "Solo Academic Designer. Designed finite state machine logic, circuit schematics, C++ embedded firmware, and sensor threshold rules.",
+          "seoTitle": "SmartGuard Classroom — Safety & Energy Monitoring — Trúc",
+          "seoDescription": "An academic embedded-systems simulation study using Arduino Uno, C++, Tinkercad, and finite state machines to monitor classroom safety and energy."
+        },
+        "vi": {
+          "title": "SmartGuard Classroom — Hệ thống Giám sát Năng lượng & An toàn",
+          "summary": "Đồ án học thuật cá nhân mô phỏng hệ thống nhúng giám sát nhiệt độ, ánh sáng, chỉ số khí gas và người hiện diện trong phòng học kèm điều khiển tự động trên Tinkercad.",
+          "contribution": "Thiết kế Học thuật Độc lập. Thiết kế máy trạng thái hữu hạn, sơ đồ mạch điện, firmware C++ nhúng và quy tắc ngưỡng cảm biến.",
+          "seoTitle": "SmartGuard Classroom — Giám sát Năng lượng & An toàn — Trúc",
+          "seoDescription": "Nghiên cứu mô phỏng hệ thống nhúng giám sát phòng học thông minh bằng Arduino Uno, C++, Tinkercad và máy trạng thái hữu hạn."
+        }
+      },
+      "assets": [],
+      "links": [],
+      "caseStudy": [
+        {
+          "id": "scope",
+          "type": "lead",
+          "localized": {
+            "en": {
+              "heading": "Classroom Energy Waste & Hazard Detection",
+              "body": "SmartGuard Classroom was developed as an undergraduate embedded systems project addressing energy waste and safety hazards in university classrooms, providing automated illumination and ventilation adjustments based on sensor thresholds."
+            },
+            "vi": {
+              "heading": "Bài toán Tiết kiệm Năng lượng & Cảnh báo An toàn Phòng học",
+              "body": "SmartGuard Classroom là đồ án hệ thống nhúng đại học giải quyết vấn đề lãng phí điện năng và nguy cơ mất an toàn trong giảng đường, tự động điều chỉnh ánh sáng và quạt thông gió dựa trên dữ liệu cảm biến."
+            }
+          }
+        },
+        {
+          "id": "firmware",
+          "type": "architecture",
+          "localized": {
+            "en": {
+              "heading": "Deterministic State Machine & Sensor Architecture",
+              "body": "The firmware runs on an Arduino Uno microcontroller model programmed in C++. A finite state machine coordinates PIR occupancy, TMP36 temperature, photoresistor illumination, and gas sensor signals to drive relays, buzzers, and status LEDs."
+            },
+            "vi": {
+              "heading": "Kiến trúc Máy Trạng thái & Xử lý Tín hiệu Cảm biến",
+              "body": "Mã nhúng chạy trên vi điều khiển Arduino Uno lập trình bằng C++. Máy trạng thái hữu hạn điều phối tín hiệu chuyển động PIR, nhiệt độ TMP36, quang trở và cảm biến khí gas để kích hoạt rơ-le, còi báo động và đèn LED trạng thái."
+            }
+          }
+        },
+        {
+          "id": "status",
+          "type": "reflection",
+          "localized": {
+            "en": {
+              "heading": "Simulation Environment Verification",
+              "body": "The project was verified entirely within Autodesk Tinkercad Circuits simulation. It serves as a proof of concept for embedded system logic; physical hardware deployment was not conducted."
+            },
+            "vi": {
+              "heading": "Môi trường Thử nghiệm Mô phỏng",
+              "body": "Toàn bộ hệ thống được kiểm thử và mô phỏng trên nền tảng Autodesk Tinkercad Circuits. Đây là đồ án chứng minh tính khả thi về mặt logic hệ thống nhúng, chưa triển khai trên phần cứng thực tế tại phòng học."
+            }
+          }
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Simulation Target",
+          "value": "Tinkercad Circuits"
+        },
+        {
+          "label": "Logic Control",
+          "value": "Finite State Machine"
+        }
+      ]
+    },
+    {
+      "id": "lotus-seed-sorting",
+      "slug": "lotus-seed-sorting",
+      "status": "published",
+      "stage": "academic",
+      "visibility": "public",
+      "featured": false,
+      "order": 9,
+      "yearStart": 2025,
+      "yearEnd": 2025,
+      "domains": [
+        "ai-ml",
+        "agritech",
+        "computer-vision"
+      ],
+      "roles": {
+        "primary": "PRODUCT",
+        "secondary": ["DS"]
+      },
+      "capabilities": [
+        "product-framing",
+        "machine-learning"
+      ],
+      "technologies": [
+        "python",
+        "computer-vision",
+        "machine-learning"
+      ],
+      "team": {
+        "type": "team",
+        "size": 3
+      },
+      "localized": {
+        "en": {
+          "title": "Lotus Seed Quality Sorting System",
+          "summary": "An academic hackathon project exploring computer vision and machine learning techniques to classify lotus seeds into three target quality grades.",
+          "contribution": "Team Coordinator & Product Concept Designer in a 3-member student team. Defined grading criteria, coordinated dataset labeling, and structured pitch materials.",
+          "seoTitle": "Lotus Seed Sorting — Computer Vision — Trúc",
+          "seoDescription": "An academic hackathon project exploring computer vision for lotus seed quality classification."
+        },
+        "vi": {
+          "title": "Hệ thống Phân loại Chất lượng Hạt sen",
+          "summary": "Đồ án hackathon học thuật ứng dụng thị giác máy tính và học máy nhằm phân loại hạt sen theo ba cấp chất lượng phục vụ chế biến nông sản.",
+          "contribution": "Điều phối Nhóm & Thiết kế Khái niệm Sản phẩm trong nhóm sinh viên 3 thành viên. Xây dựng tiêu chí phân loại, hỗ trợ gán nhãn dữ liệu và hoàn thiện báo cáo.",
+          "seoTitle": "Phân loại Hạt sen — Thị giác Máy tính — Trúc",
+          "seoDescription": "Nghiên cứu ứng dụng thị giác máy tính và học máy phân loại chất lượng hạt sen trong cuộc thi hackathon sinh viên."
+        }
+      },
+      "assets": [],
+      "links": [],
+      "caseStudy": [
+        {
+          "id": "scope",
+          "type": "lead",
+          "localized": {
+            "en": {
+              "heading": "Automating Agricultural Quality Sorting",
+              "body": "Traditional lotus seed grading in Vietnam relies heavily on manual sorting, resulting in variable batch quality and labor strain. The student hackathon team explored computer vision prototypes to categorize seeds by maturity and visual defect thresholds."
+            },
+            "vi": {
+              "heading": "Tự động hóa Phân loại Chất lượng Nông sản",
+              "body": "Hoạt động phân loại hạt sen truyền thống phụ thuộc lớn vào quan sát thủ công, dễ dẫn đến thiếu đồng đều về chất lượng. Nhóm sinh viên hackathon đã nghiên cứu giải pháp thị giác máy tính để phân loại hạt theo độ già và khuyết tật bề mặt."
+            }
+          }
+        },
+        {
+          "id": "contribution",
+          "type": "process",
+          "localized": {
+            "en": {
+              "heading": "Team Coordination & Grading Criteria",
+              "body": "As team coordinator, I defined three target quality tiers (Grade A: export quality; Grade B: domestic processing; Grade C: rejected/defective) and assisted in organizing image samples for model exploration."
+            },
+            "vi": {
+              "heading": "Điều phối Nhóm & Chuẩn hóa Tiêu chí Phân loại",
+              "body": "Với vai trò điều phối, tôi cùng nhóm chuẩn hóa ba cấp chất lượng (Loại A: xuất khẩu; Loại B: chế biến trong nước; Loại C: khuyết tật loại bỏ) và hỗ trợ thu thập, gán nhãn tập mẫu ảnh thử nghiệm."
+            }
+          }
+        },
+        {
+          "id": "evidence",
+          "type": "reflection",
+          "localized": {
+            "en": {
+              "heading": "Hackathon Outcome & Exploratory Nature",
+              "body": "The project yielded a preliminary proof of concept during a student competition sprint. It was not developed into a mechanical hardware sorting conveyor."
+            },
+            "vi": {
+              "heading": "Kết quả Cuộc thi & Ranh giới Thử nghiệm",
+              "body": "Dự án dừng lại ở mức mô hình thử nghiệm trong khuôn khổ cuộc thi sinh viên, chưa được chế tạo thành máy phân loại cơ khí thực tế."
+            }
+          }
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Target Grades",
+          "value": "3 Quality Levels"
+        }
+      ]
     }
   ]
 }

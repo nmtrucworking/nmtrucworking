@@ -3,10 +3,10 @@
   "id": "nguyen-minh-truc",
   "displayName": "Nguyễn Minh Trúc",
   "positioning": {
-    "en": "I design data-informed systems and products, turning ambiguous problems into structures teams can understand, build, and evaluate.",
-    "vi": "Tôi thiết kế hệ thống và sản phẩm dựa trên dữ liệu, chuyển các vấn đề chưa rõ ràng thành cấu trúc mà đội ngũ có thể hiểu, triển khai và đánh giá."
+    "en": "Systems in Motion — Turning ambiguous requirements into clear domain architectures, reliable data flows, and digital products teams can build and evaluate.",
+    "vi": "Hệ thống vận hành (Systems in Motion) — Chuyển các bài toán nghiệp vụ chưa rõ ràng thành kiến trúc domain mạch lạc, luồng dữ liệu tin cậy và giải pháp số có thể triển khai và đánh giá."
   },
-  "descriptor": "Data / Systems / Product",
+  "descriptor": "Information Systems × Data × Product",
   "location": {
     "en": "Ho Chi Minh City, Vietnam",
     "vi": "Thành phố Hồ Chí Minh, Việt Nam"
@@ -15,20 +15,20 @@
     "status": "open",
     "intents": ["employment", "freelance", "collaboration"],
     "label": {
-      "en": "Open to selected roles and projects",
-      "vi": "Sẵn sàng trao đổi về cơ hội và dự án phù hợp"
+      "en": "Open to IT Business Analyst & Technical Delivery Roles",
+      "vi": "Sẵn sàng cho vị trí IT Business Analyst & Phát triển Kỹ thuật"
     }
   },
-  "targetRoles": ["DA", "DS", "BA", "SA", "PRODUCT"],
+  "targetRoles": ["BA", "SA", "DA", "PRODUCT", "DS"],
   "capabilities": [
-    {"id": "data-analysis", "roles": ["DA", "PRODUCT"]},
-    {"id": "machine-learning", "roles": ["DS"]},
-    {"id": "requirements", "roles": ["BA", "SA", "PRODUCT"]},
+    {"id": "requirements", "roles": ["BA", "SA"]},
     {"id": "system-architecture", "roles": ["SA"]},
-    {"id": "product-framing", "roles": ["PRODUCT", "BA"]}
+    {"id": "data-analysis", "roles": ["DA"]},
+    {"id": "product-framing", "roles": ["PRODUCT", "BA"]},
+    {"id": "machine-learning", "roles": ["DS"]}
   ],
   "cv": {
-    "updatedAt": "2026-07-20",
+    "updatedAt": "2026-10-31",
     "files": {
       "en": "/cv/NguyenMinhTruc_IT_Business_Analyst_Intern_CV_en.pdf",
       "vi": "/cv/NguyenMinhTruc_IT_Business_Analyst_Intern_CV_vi.pdf"

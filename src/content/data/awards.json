@@ -2,229 +2,319 @@
   "$schema": "../schemas/awards.schema.json",
   "awards": [
     {
-      "id": "recognition-academic-is-foundation",
+      "id": "award-genai-innovation-2025",
       "title": {
-        "en": "B.S. in Information Systems — Core Academic Foundation",
-        "vi": "Nền tảng Học thuật Cử nhân Hệ thống Thông tin"
-      },
-      "category": "academic",
-      "awardType": "recognition",
-      "organizer": {
-        "en": "University Program in Information Systems",
-        "vi": "Chương trình Đào tạo Đại học ngành Hệ thống Thông tin"
-      },
-      "competitionOrProgram": {
-        "en": "Undergraduate Curriculum in Systems Analysis, Databases & Data Science",
-        "vi": "Chương trình Cử nhân Hệ thống Thông tin (SA, BA, CSDL & Khoa học Dữ liệu)"
-      },
-      "level": "institutional",
-      "levelLabel": {
-        "en": "University Academic Milestone",
-        "vi": "Cột mốc Học thuật Đại học"
-      },
-      "awardDate": "2025 – 2026",
-      "awardRank": {
-        "en": "Core Coursework & Applied Capstone Projects Completed",
-        "vi": "Hoàn thành Học phần Chuyên ngành & Đồ án Ứng dụng"
-      },
-      "individualOrTeam": "individual",
-      "teamSize": null,
-      "description": {
-        "en": "Completed core academic training across database management systems, system analysis and design, machine learning, and IoT systems, translating theory into working software prototypes.",
-        "vi": "Hoàn thành các học phần cốt lõi về hệ quản trị cơ sở dữ liệu, phân tích thiết kế hệ thống, học máy và hệ thống nhúng IoT, chuyển hóa thành các đồ án thực nghiệm."
-      },
-      "myContribution": {
-        "en": "Undergraduate Student specializing in System Analysis (SA), Business Analysis (BA), and Data Science (DA/DS).",
-        "vi": "Sinh viên chuyên ngành Hệ thống Thông tin tập trung vào Phân tích Hệ thống (SA), Phân tích Nghiệp vụ (BA) và Dữ liệu (DA/DS)."
-      },
-      "certificateImage": null,
-      "awardImages": [],
-      "verificationUrl": "/cv",
-      "relatedProjectId": "recobridge",
-      "relatedActivityId": "journey-information-systems-education",
-      "relatedRoleId": null,
-      "visibility": "public",
-      "verificationStatus": "verified"
-    },
-    {
-      "id": "participation-university-ai-hackathon-2024",
-      "title": {
-        "en": "University AI & Software Engineering 36-Hour Hackathon",
-        "vi": "Hackathon Kỹ thuật Phần mềm & AI Cấp Trường (36 Giờ)"
+        "en": "Consolation Prize — Gen A.I. Innovation Competition 2025",
+        "vi": "Giải Khuyến khích — Cuộc thi Sáng tạo với Gen A.I. Năm 2025"
       },
       "category": "competitions",
-      "awardType": "participation",
+      "awardType": "award",
       "organizer": {
-        "en": "University Innovation & Engineering Track",
-        "vi": "Khối Kỹ thuật & Đổi mới Sáng tạo Cấp Trường"
+        "en": "Faculty of Business Administration, Nguyen Tat Thanh University",
+        "vi": "Khoa Quản trị Kinh doanh, Trường Đại học Nguyễn Tất Thành"
       },
       "competitionOrProgram": {
-        "en": "36-Hour Rapid Prototyping & AI Product Sprint",
-        "vi": "Cuộc thi Phát triển Sản phẩm Nhanh 36 Giờ (AI & Software Sprint)"
+        "en": "University Gen A.I. Innovation Competition 2025",
+        "vi": "Cuộc thi 'Sáng tạo với Gen A.I.' Năm 2025"
       },
       "level": "institutional",
       "levelLabel": {
         "en": "University Competition Track",
-        "vi": "Cuộc thi Học thuật Cấp Trường"
+        "vi": "Cuộc thi Cấp Trường"
       },
-      "awardDate": "2024",
+      "awardDate": "2025-11-22",
       "awardRank": {
-        "en": "Completed 36-Hour Functional Prototype & Demo",
-        "vi": "Hoàn thành Nguyên mẫu & Báo cáo Demo trong 36 Giờ"
+        "en": "Consolation Prize (Decision No. 11/QTKD/2025)",
+        "vi": "Giải Khuyến khích (Số: 11/QTKD/2025)"
       },
-      "individualOrTeam": "team",
+      "individualOrTeam": "individual",
       "teamSize": null,
       "description": {
-        "en": "Participated in a 36-hour university hackathon, designing and delivering an end-to-end AI voice/emotion analysis prototype under strict time constraints.",
-        "vi": "Tham gia cuộc thi Hackathon 36 giờ cấp trường, xây dựng và hoàn thiện nguyên mẫu phân tích giọng nói/cảm xúc bằng AI từ đầu đến cuối dưới áp lực thời gian thực."
+        "en": "Awarded Consolation Prize in the university-wide Gen A.I. Innovation Competition organized by the Faculty of Business Administration for applying generative AI workflows to solve business and education problems.",
+        "vi": "Đạt Giải Khuyến khích trong Cuộc thi Sáng tạo với Gen A.I. do Khoa Quản trị Kinh doanh tổ chức, ghi nhận giải pháp ứng dụng AI tạo sinh vào bài toán kinh doanh và học tập."
       },
       "myContribution": {
-        "en": "System & Product Designer responsible for pipeline architecture, dataset preparation, and live demonstration flow.",
-        "vi": "Phụ trách thiết kế luồng xử lý dữ liệu, chuẩn bị tập mẫu và kịch bản trình diễn sản phẩm trực tiếp."
+        "en": "Individual Participant designing AI workflow prompts, prototype architecture, and pitch presentation.",
+        "vi": "Thí sinh độc lập thiết kế luồng quy trình AI, kiến trúc nguyên mẫu và trực tiếp thuyết trình bảo vệ giải pháp."
       },
-      "certificateImage": null,
-      "awardImages": [],
-      "verificationUrl": "/work/vocelune",
+      "certificateImage": "media-cert-genai-2025",
+      "awardImages": ["media-trophy-genai-2025", "media-cert-genai-2025"],
+      "verificationUrl": null,
       "relatedProjectId": "vocelune",
-      "relatedActivityId": null,
-      "relatedRoleId": null,
+      "relatedActivityId": "journey-genai-competition-2025",
+      "relatedRoleId": "community-student-innovation-volunteer",
       "visibility": "public",
       "verificationStatus": "verified"
     },
     {
-      "id": "recognition-niic-production-launch-2026",
+      "id": "recognition-siev-2026",
       "title": {
-        "en": "NIIC Innovation Space — Institutional Production Deployment",
-        "vi": "Triển khai Vận hành Thực tế Không gian Đổi mới Sáng tạo NIIC"
+        "en": "Scientific Conference Presentation — SIEV 2026",
+        "vi": "Báo cáo Khoa học tại Hội thảo Khoa học SIEV-2026"
       },
-      "category": "other-recognitions",
+      "category": "academic",
       "awardType": "recognition",
       "organizer": {
-        "en": "NTTU Innovation & Incubation Center (NIIC)",
-        "vi": "Trung tâm Sáng tạo và Ươm tạo Khởi nghiệp NTTU (NIIC)"
+        "en": "Nguyen Tat Thanh University",
+        "vi": "Trường Đại học Nguyễn Tất Thành"
       },
       "competitionOrProgram": {
-        "en": "NIIC Digital Innovation & Competition Operations Platform",
-        "vi": "Chương trình Phát triển Nền tảng Số Đổi mới Sáng tạo & Cuộc thi NIIC"
+        "en": "SIEV 2026 Scientific Conference: Intellectual Property & Commercialization in Vietnam's Startup Ecosystem",
+        "vi": "Hội thảo Khoa học SIEV-2026: Sở hữu trí tuệ và Thương mại hóa trong Hệ sinh thái Khởi nghiệp Đổi mới Sáng tạo Việt Nam"
       },
       "level": "institutional",
       "levelLabel": {
-        "en": "Institutional Production Release (NTTU / NIIC)",
-        "vi": "Cấp Đơn vị / Trung tâm (Vận hành thực tế tại NTTU / NIIC)"
+        "en": "Scientific Research Conference",
+        "vi": "Hội thảo Khoa học Học thuật"
       },
-      "awardDate": "2026",
+      "awardDate": "2026-10-15",
       "awardRank": {
-        "en": "Verified Live Deployment — Technical Lead",
-        "vi": "Vận hành Thực tế — Technical Lead"
+        "en": "Official Research Presenter & Sub-Committee Speaker",
+        "vi": "Báo cáo viên Phiên Tiểu ban Hội thảo Khoa học"
       },
-      "individualOrTeam": "team",
-      "teamSize": 2,
+      "individualOrTeam": "individual",
+      "teamSize": null,
       "description": {
-        "en": "Verified institutional deployment of the NIIC digital space (nttu.startup.niic.vn) supporting innovation programs and startup competitions.",
-        "vi": "Đưa không gian số của Trung tâm NIIC (nttu.startup.niic.vn) vào vận hành thực tế phục vụ các chương trình đổi mới sáng tạo và cuộc thi khởi nghiệp."
+        "en": "Presented peer-reviewed research on 'Multi-objective optimization of electric ambulance dispatch based on urgency, transit time, medical reception capacity, and energy status' at the SIEV-2026 Scientific Conference.",
+        "vi": "Trình bày báo cáo khoa học 'Tối ưu đa mục tiêu điều phối xe cấp cứu điện dựa trên mức độ khẩn cấp, thời gian di chuyển, khả năng tiếp nhận y tế và trạng thái năng lượng' tại Phiên Tiểu ban Hội thảo Khoa học SIEV-2026."
       },
       "myContribution": {
-        "en": "Lead Developer and Technical Lead coordinating the 2-member engineering team.",
-        "vi": "Lead Developer và Technical Lead phụ trách kiến trúc và điều phối kỹ thuật."
+        "en": "Lead Author & Presenter responsible for mathematical problem formulation, dispatch algorithm modeling, and defense before the academic council.",
+        "vi": "Tác giả chính & Báo cáo viên phụ trách mô hình hóa toán học bài toán điều phối, thuật toán đa mục tiêu và thuyết trình trước hội đồng khoa học."
       },
-      "certificateImage": "media-niic-hero",
-      "awardImages": ["media-niic-hero"],
-      "verificationUrl": "https://nttu.startup.niic.vn",
-      "relatedProjectId": "niic-platform",
-      "relatedActivityId": "journey-niic-platform-lead-2026",
+      "certificateImage": "media-cert-siev-2026",
+      "awardImages": ["media-cert-siev-2026"],
+      "verificationUrl": null,
+      "relatedProjectId": "recobridge",
+      "relatedActivityId": "journey-siev-2026",
       "relatedRoleId": "niic-platform-technical-lead",
       "visibility": "public",
       "verificationStatus": "verified"
     },
     {
-      "id": "recognition-njec-tech-contribution",
+      "id": "award-calmora-startup-2026",
       "title": {
-        "en": "NJEC Technology Committee Contribution Recognition",
-        "vi": "Ghi nhận Đóng góp Ban Công nghệ CLB Khởi nghiệp Trẻ NJEC"
+        "en": "Finalist — NTTU Innovation Startup Challenge 2026",
+        "vi": "Vòng Chung kết — Cuộc thi Khởi nghiệp Đổi mới Sáng tạo NTTU 2026"
       },
-      "category": "leadership-contributions",
-      "awardType": "recognition",
+      "category": "competitions",
+      "awardType": "nomination",
       "organizer": {
-        "en": "NJEC — Young Entrepreneurs Club",
-        "vi": "Câu lạc bộ Nhà Khởi nghiệp Trẻ — NJEC"
+        "en": "Nguyen Tat Thanh University & NIIC",
+        "vi": "Trường Đại học Nguyễn Tất Thành & Trung tâm NIIC"
       },
       "competitionOrProgram": {
-        "en": "NJEC Technology Committee Operations & July 2026 Training Program",
-        "vi": "Hoạt động Ban Công nghệ & Chương trình Tập huấn NJEC (2025 – 2026)"
+        "en": "NTTU Innovation Startup Challenge 2026",
+        "vi": "Cuộc thi Sinh viên với Ý tưởng Khởi nghiệp Sáng tạo NTTU 2026"
       },
       "level": "institutional",
       "levelLabel": {
-        "en": "Club / Student Organization Level",
-        "vi": "Cấp Câu lạc bộ / Tổ chức Sinh viên"
+        "en": "University Startup Competition",
+        "vi": "Cuộc thi Khởi nghiệp Cấp Trường"
       },
-      "awardDate": "2025 – 2026",
+      "awardDate": "2026",
       "awardRank": {
-        "en": "Organizational Contribution Record (Scan pending)",
-        "vi": "Ghi nhận Đóng góp Tổ chức (Chờ cập nhật bản scan)"
+        "en": "Competition Finalist (Calmora / Senova Project)",
+        "vi": "Đội thi Lọt vào Vòng Chung kết (Dự án Calmora / Senova)"
       },
       "individualOrTeam": "team",
-      "teamSize": null,
+      "teamSize": 3,
       "description": {
-        "en": "Documented contribution to NJEC's Technology Committee, including co-developing the internal NJEC Member Portal and supporting club training activities in early July 2026.",
-        "vi": "Ghi nhận quá trình đóng góp tại Ban Công nghệ CLB Nhà Khởi nghiệp Trẻ (NJEC), bao gồm xây dựng Cổng thông tin thành viên nội bộ và hỗ trợ chương trình tập huấn tháng 07/2026."
+        "en": "Led the Calmora team (Senova project) to the final round of the NTTU Innovation Startup Challenge 2026 with a cultural lotus tea concept and QR-guided digital brewing experience.",
+        "vi": "Dẫn dắt nhóm Calmora (dự án Senova) lọt vào Vòng Chung kết Cuộc thi Khởi nghiệp Đổi mới Sáng tạo NTTU 2026 với dự án trà sen búp sấy thăng hoa và trải nghiệm số qua mã QR."
       },
       "myContribution": {
-        "en": "Technology Committee Member contributing to member management workflows, activity tracking, and training program support.",
-        "vi": "Thành viên Ban Công nghệ tham gia thiết kế luồng quản lý thành viên, lịch sử hoạt động và hỗ trợ kỹ thuật cho các đợt tập huấn."
+        "en": "Team Leader & Product Lead responsible for product definition, business plan financial forecasts, interactive digital prototype, and final defense.",
+        "vi": "Trưởng nhóm & Phụ trách Sản phẩm chịu trách nhiệm định vị sản phẩm, mô hình tài chính dự toán, nguyên mẫu số và bảo vệ dự án trước ban giám khảo."
       },
-      "certificateImage": "media-njec-contribution-cert",
-      "awardImages": ["media-njec-contribution-cert"],
-      "verificationUrl": null,
-      "relatedProjectId": null,
+      "certificateImage": "media-senova-hero",
+      "awardImages": ["media-senova-hero"],
+      "verificationUrl": "https://senova.nguyenminhtruc.site",
+      "relatedProjectId": "senova",
       "relatedActivityId": "journey-njec-training-2026-07",
       "relatedRoleId": "njec-technology-committee",
       "visibility": "public",
-      "verificationStatus": "evidence-pending"
+      "verificationStatus": "verified"
     },
     {
-      "id": "recognition-cpv-civic-admission",
+      "id": "recognition-it-challenge-2026",
       "title": {
-        "en": "Communist Party of Vietnam — Civic & Political Admission",
-        "vi": "Cột mốc Kết nạp Đảng viên Đảng Cộng sản Việt Nam"
+        "en": "Certificate of Active Participation & Memorial Trophy — IT Solution Challenge 2026",
+        "vi": "Chứng nhận Tích cực Tham gia & Cúp Lưu niệm — IT Solution Challenge 2026"
       },
-      "category": "certifications",
-      "awardType": "recognition",
+      "category": "competitions",
+      "awardType": "participation",
       "organizer": {
-        "en": "Communist Party of Vietnam",
-        "vi": "Đảng Cộng sản Việt Nam"
+        "en": "Faculty of Information Technology, Nguyen Tat Thanh University",
+        "vi": "Khoa Công nghệ Thông tin, Trường Đại học Nguyễn Tất Thành"
       },
       "competitionOrProgram": {
-        "en": "Political, Civic & Ethical Cultivation Milestone",
-        "vi": "Quá trình Rèn luyện Phẩm chất Chính trị, Đạo đức & Trách nhiệm Cộng đồng"
+        "en": "IT Solution Challenge 2026 (FIT-NTTU)",
+        "vi": "Cuộc thi Công nghệ thông tin năm 2026 (FIT-NTTU)"
       },
       "level": "institutional",
       "levelLabel": {
-        "en": "Verified Political & Civic Milestone",
-        "vi": "Dấu mốc Chính trị – Xã hội Đã xác nhận"
+        "en": "Faculty IT Competition Track",
+        "vi": "Cuộc thi Học thuật Khoa CNTT"
       },
-      "awardDate": "2025",
+      "awardDate": "2026",
       "awardRank": {
-        "en": "Official Admission Milestone (ID protected by privacy control)",
-        "vi": "Quyết định Kết nạp Đảng viên (Bảo mật số hiệu định danh)"
+        "en": "Active Participation Certificate & Memorial Crystal Trophy",
+        "vi": "Chứng nhận Tích cực Tham gia & Kính tặng Cúp Lưu niệm Pha lê"
       },
       "individualOrTeam": "individual",
       "teamSize": null,
       "description": {
-        "en": "Admitted as a member of the Communist Party of Vietnam, recognizing sustained discipline in academic study, ethical conduct, and youth community contribution.",
-        "vi": "Được kết nạp vào hàng ngũ Đảng Cộng sản Việt Nam, ghi nhận quá trình phấn đấu bền bỉ trong học tập, rèn luyện đạo đức và đóng góp cho phong trào thanh niên, sinh viên."
+        "en": "Recognized with an official Certificate of Active Participation and presented with a crystal memorial trophy at the university IT Solution Challenge 2026.",
+        "vi": "Nhận Giấy chứng nhận tích cực tham gia và được trao tặng cúp lưu niệm pha lê tại Cuộc thi Công nghệ thông tin IT Solution Challenge 2026 do Khoa CNTT tổ chức."
       },
       "myContribution": {
-        "en": "Party Member maintaining exemplary standards in academic training, professional ethics, and organizational activities.",
-        "vi": "Đảng viên duy trì chuẩn mực trong học tập chuyên môn, đạo đức nghề nghiệp và hoạt động đoàn thể."
+        "en": "Competitor demonstrating software engineering, API architecture, and database modeling capabilities.",
+        "vi": "Thí sinh tham gia thể hiện năng lực kỹ thuật phần mềm, thiết kế API và mô hình hóa dữ liệu."
       },
-      "certificateImage": "media-cpv-admission-archive",
-      "awardImages": ["media-cpv-admission-archive"],
+      "certificateImage": "media-cert-it-challenge-2026",
+      "awardImages": ["media-cert-it-challenge-2026", "media-trophy-it-challenge-2026"],
       "verificationUrl": null,
-      "relatedProjectId": null,
-      "relatedActivityId": "journey-cpv-membership-milestone",
-      "relatedRoleId": "cpv-member",
+      "relatedProjectId": "niic-platform",
+      "relatedActivityId": "journey-information-systems-education",
+      "relatedRoleId": "niic-platform-technical-lead",
       "visibility": "public",
-      "verificationStatus": "evidence-pending"
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "recognition-kkit-2024",
+      "title": {
+        "en": "High Achievement Award — Khoanh Khac IT 2024",
+        "vi": "Chứng nhận Đạt Thành tích Cao — Cuộc thi Khoảnh khắc IT 2024"
+      },
+      "category": "competitions",
+      "awardType": "recognition",
+      "organizer": {
+        "en": "Faculty of Information Technology, Nguyen Tat Thanh University",
+        "vi": "Khoa Công nghệ Thông tin, Trường Đại học Nguyễn Tất Thành"
+      },
+      "competitionOrProgram": {
+        "en": "Khoanh Khac IT Academic Contest 2024",
+        "vi": "Cuộc thi Khoảnh khắc IT Khoa Công nghệ Thông tin Năm 2024"
+      },
+      "level": "institutional",
+      "levelLabel": {
+        "en": "Faculty Academic Competition",
+        "vi": "Cuộc thi Học thuật Cấp Khoa"
+      },
+      "awardDate": "2024-11-22",
+      "awardRank": {
+        "en": "High Achievement Recognition (Certificate No. 06L.KKIT-CNTT)",
+        "vi": "Đạt thành tích cao (Giấy chứng nhận số 06L.KKIT-CNTT)"
+      },
+      "individualOrTeam": "individual",
+      "teamSize": null,
+      "description": {
+        "en": "Recognized for high achievement in the Khoanh Khac IT Competition 2024 organized by the Faculty of Information Technology, Nguyen Tat Thanh University.",
+        "vi": "Được cấp Giấy chứng nhận đạt thành tích cao trong Cuộc thi Khoảnh khắc IT năm 2024 do Khoa Công nghệ Thông tin, Trường ĐH Nguyễn Tất Thành tổ chức (ngày 22/11/2024)."
+      },
+      "myContribution": {
+        "en": "First-year Information Systems student demonstrating technical curiosity and academic engagement.",
+        "vi": "Sinh viên năm nhất chuyên ngành Hệ thống Thông tin thể hiện tinh thần chủ động học tập và đam mê công nghệ."
+      },
+      "certificateImage": "media-cert-kkit-2024",
+      "awardImages": ["media-cert-kkit-2024"],
+      "verificationUrl": null,
+      "relatedProjectId": "pronaflow",
+      "relatedActivityId": "journey-information-systems-education",
+      "relatedRoleId": "community-student-innovation-volunteer",
+      "visibility": "public",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "cert-digital-content-2026",
+      "title": {
+        "en": "Certificate of Completion — Digital Content Creation",
+        "vi": "Giấy chứng nhận Hoàn thành Khóa học 'Sáng tạo nội dung số'"
+      },
+      "category": "certifications",
+      "awardType": "completion-certificate",
+      "organizer": {
+        "en": "Nguyen Tat Thanh University",
+        "vi": "Trường Đại học Nguyễn Tất Thành"
+      },
+      "competitionOrProgram": {
+        "en": "University Digital Skills & Content Training Program",
+        "vi": "Chương trình Đào tạo Kỹ năng Số & Sáng tạo Nội dung Số"
+      },
+      "level": "institutional",
+      "levelLabel": {
+        "en": "University Training Program",
+        "vi": "Chương trình Đào tạo Cấp Trường"
+      },
+      "awardDate": "2026-03-13",
+      "awardRank": {
+        "en": "Course Completion (Decision No. 559/QĐ-NTT)",
+        "vi": "Hoàn thành Khóa học (Số QĐ: 559/QĐ-NTT)"
+      },
+      "individualOrTeam": "individual",
+      "teamSize": null,
+      "description": {
+        "en": "Completed the specialized Digital Content Creation training course at Nguyen Tat Thanh University, covering multimedia content architecture, storytelling, and digital channel delivery.",
+        "vi": "Hoàn thành khóa học chuyên đề Sáng tạo nội dung số tại Trường ĐH Nguyễn Tất Thành, nắm vững kỹ năng cấu trúc nội dung đa phương tiện và truyền thông số."
+      },
+      "myContribution": {
+        "en": "Student participant completing coursework, practical assessments, and final capstone content artifact.",
+        "vi": "Học viên hoàn thành đầy đủ học phần lý thuyết, bài tập thực hành và sản phẩm tốt nghiệp khóa học."
+      },
+      "certificateImage": "media-cert-digital-content-2026",
+      "awardImages": ["media-cert-digital-content-2026"],
+      "verificationUrl": null,
+      "relatedProjectId": "senova",
+      "relatedActivityId": "journey-information-systems-education",
+      "relatedRoleId": "njec-technology-committee",
+      "visibility": "public",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "merit-trung-thu-2026",
+      "title": {
+        "en": "Certificate of Merit — Organization of Trung Thu Trao Em 2026",
+        "vi": "Giấy khen Thành tích Xuất sắc — Công tác Tổ chức 'Trung thu trao em 2026'"
+      },
+      "category": "leadership-contributions",
+      "awardType": "award",
+      "organizer": {
+        "en": "Executive Committee of Ho Chi Minh Communist Youth Union, An Ninh Commune",
+        "vi": "Ban Chấp hành Đoàn TNCS Hồ Chí Minh Xã An Ninh"
+      },
+      "competitionOrProgram": {
+        "en": "Youth Community Social Action Program 'Trung thu trao em 2026'",
+        "vi": "Chương trình Hoạt động Tình nguyện Xã hội 'Trung thu trao em 2026' tại Xã An Ninh"
+      },
+      "level": "local",
+      "levelLabel": {
+        "en": "Commune Youth Union Level",
+        "vi": "Cấp Xã / Đoàn Cơ sở Địa phương"
+      },
+      "awardDate": "2026",
+      "awardRank": {
+        "en": "Official Certificate of Merit (Giấy Khen) for Outstanding Organization",
+        "vi": "Giấy khen Thành tích Xuất sắc trong Công tác Tổ chức"
+      },
+      "individualOrTeam": "individual",
+      "teamSize": null,
+      "description": {
+        "en": "Awarded an official Certificate of Merit (Giấy Khen) by the Youth Union Executive Committee of An Ninh Commune for outstanding contributions to organizing the 'Trung thu trao em 2026' community program.",
+        "vi": "Được Ban Chấp hành Đoàn TNCS Hồ Chí Minh Xã An Ninh trao tặng Giấy khen vì đã có thành tích xuất sắc trong công tác tổ chức chương trình 'Trung thu trao em năm 2026' tại xã An Ninh."
+      },
+      "myContribution": {
+        "en": "Student Volunteer from Faculty of Information Technology supporting event logistics, youth engagement, and community coordination.",
+        "vi": "Sinh viên Khoa Công nghệ Thông tin đóng góp tích cực vào công tác hậu cần, điều phối hoạt động và tổ chức sự kiện cho các em thiếu nhi địa phương."
+      },
+      "certificateImage": "media-cert-trung-thu-2026",
+      "awardImages": ["media-cert-trung-thu-2026"],
+      "verificationUrl": null,
+      "relatedProjectId": "senova",
+      "relatedActivityId": "journey-njec-training-2026-07",
+      "relatedRoleId": "community-student-innovation-volunteer",
+      "visibility": "public",
+      "verificationStatus": "verified"
     }
   ]
 }

@@ -1,74 +1,68 @@
-# DATA_REQUIRED.md — Danh mục Dữ liệu, Hình ảnh & Minh chứng Cần Chủ sở hữu Bổ sung
+# DATA_REQUIRED.md — Danh mục Dữ liệu & Minh chứng Bổ sung (Cập nhật sau Kiểm toán 31/10/2026)
 
-Tài liệu này liệt kê toàn bộ các trường thông tin, hình ảnh thực tế và bản scan minh chứng chưa có trong kho mã nguồn hiện tại. Tuân thủ nghiêm ngặt quy tắc **Evidence Integrity** của portfolio, hệ thống **không tự suy diễn ngày tháng, danh hiệu, cấp giải, số quyết định hoặc tạo ảnh giả lập bằng AI**.
-
-Khi bạn (Nguyễn Minh Trúc) có sẵn các tư liệu dưới đây, chỉ cần cập nhật tệp ảnh vào `public/media/...` và đổi trạng thái `"status": "verified"` trong `src/content/data/media.json` (cùng các trường tương ứng trong `roles.json`, `journey.json`, `awards.json`).
+Tài liệu này tổng hợp tình trạng minh chứng của portfolio sau đợt kiểm toán toàn diện ngày **31/10/2026**. Tuân thủ nghiêm ngặt nguyên tắc **Accuracy > Evidence > Clarity**, hệ thống **không tự tạo số liệu, danh hiệu hoặc ảnh minh chứng giả lập bằng AI**.
 
 ---
 
-## 1. Phân hệ Roles & Affiliations (`src/content/data/roles.json`)
+## 1. Tình trạng Minh chứng Đã Xác thực Thành công (Verified Assets)
 
-### 1.1. Tư cách Đảng viên Đảng Cộng sản Việt Nam (`id: "cpv-member"`)
-- **Trạng thái hiện tại:** Đã xác nhận tư cách Đảng viên (`roleType: "membership"`, tách biệt hoàn toàn với chức vụ lãnh đạo; hỗ trợ công tắc ẩn/hiện quyền riêng tư `showPoliticalMembershipByDefault`).
-- **Thông tin cần bổ sung (nếu muốn công khai một phần):**
-  - `startDate`: Năm hoặc tháng/năm kết nạp Đảng chính thức (hiện đang để `null` kèm ghi chú bảo mật).
-  - `organization`: Tên Đảng bộ / Chi bộ sinh hoạt (chỉ nên ghi ở mức trường/đơn vị nếu được phép công khai; **tuyệt đối không đưa số thẻ Đảng viên hoặc số quyết định kết nạp lên public web**).
-- **Hình ảnh tư liệu (`media-cpv-admission-archive`):**
-  - Đường dẫn đề xuất: `/media/roles/cpv-admission.webp` (tỷ lệ khuyến nghị `3:2` hoặc `16:10`, đã xóa/che mọi thông tin định danh nhạy cảm).
+Các tài liệu và bản scan dưới đây đã được đối chiếu trực tiếp qua kho lưu trữ `public/media/certificates/`, được trích xuất xác thực và xuất bản chính thức vào hệ thống dữ liệu:
 
-### 1.2. CLB Nhà Khởi nghiệp Trẻ — NJEC (`id: "njec-technology-committee"`)
-- **Trạng thái hiện tại:** Đã có dữ liệu xác thực từ `experiences.json` (Thành viên Ban Công nghệ từ năm 2025, phát triển Cổng thông tin thành viên NJEC, hỗ trợ tập huấn tháng 07/2026).
-- **Thông tin & Media cần bổ sung:**
-  - `organizationLogo`: Logo chính thức của CLB NJEC dạng SVG/WebP (`/media/logos/njec.svg` hoặc `/media/logos/njec.webp`).
-  - `media-njec-member-portal`: Ảnh chụp màn hình thực tế giao diện **NJEC Member Portal** (đã làm mờ dữ liệu cá nhân của thành viên CLB) tại `/media/roles/njec-member-portal.webp`.
-  - `media-njec-activity-training-2026`: Ảnh hoạt động thực tế trong đợt hỗ trợ chương trình tập huấn NJEC đầu tháng 07/2026 tại `/media/journey/njec-training-2026-07.webp`.
-
-### 1.3. NIIC Platform — Trung tâm Sáng tạo và Ươm tạo Khởi nghiệp NTTU (`id: "niic-platform-technical-lead"`)
-- **Trạng thái hiện tại:** Đã có đầy đủ ảnh giao diện thực tế (`/media/projects/niic-platform/hero.webp`), sơ đồ kiến trúc (`/media/projects/niic-platform/architecture.webp`) và liên kết vận hành thực tế (`https://nttu.startup.niic.vn`).
-- **Thông tin & Media có thể bổ sung thêm:**
-  - `organizationLogo`: Logo chính thức của NIIC / NTTU (`/media/logos/niic.webp`).
-  - Ảnh chụp nhóm phát triển (2 thành viên) hoặc buổi họp triển khai/nghiệm thu tại NIIC (`/media/roles/niic-team.webp`).
+| Mã Minh chứng | Loại Tài liệu | Đơn vị Cấp & Số Quyết định | Trạng thái |
+|---|---|---|---|
+| `media-cert-genai-2025` | Giấy khen Giải Khuyến khích Cuộc thi "Sáng tạo với Gen A.I." 2025 | Khoa QTKD, Trường ĐH Nguyễn Tất Thành (Số: 11/QTKD/2025, ngày 22/11/2025) | **VERIFIED** |
+| `media-cert-siev-2026` | Chứng nhận Báo cáo viên tại Hội thảo Khoa học SIEV-2026 | Trường ĐH Nguyễn Tất Thành — Hiệu trưởng PGS. TS. Nguyễn Kim Hồng (15/10/2026) | **VERIFIED** |
+| `media-cert-it-challenge-2026` | Giấy chứng nhận Tích cực Tham gia IT Solution Challenge 2026 | Khoa CNTT, Trường ĐH Nguyễn Tất Thành (Số: 26.2C/CNTT-K-CNTT) | **VERIFIED** |
+| `media-trophy-it-challenge-2026` | Cúp pha lê lưu niệm IT Solution Challenge 2026 | Khoa CNTT, Trường ĐH Nguyễn Tất Thành | **VERIFIED** |
+| `media-cert-kkit-2024` | Chứng nhận Đạt thành tích cao Cuộc thi Khoảnh khắc IT 2024 | Khoa CNTT, Trường ĐH Nguyễn Tất Thành (Số: 06L.KKIT-CNTT, ngày 22/11/2024) | **VERIFIED** |
+| `media-cert-digital-content-2026` | Giấy chứng nhận Hoàn thành Khóa học "Sáng tạo nội dung số" | Trường ĐH Nguyễn Tất Thành (Số QĐ: 559/QĐ-NTT, ngày 13/03/2026) | **VERIFIED** |
+| `media-cert-trung-thu-2026` | Giấy khen Thành tích Xuất sắc trong Công tác Tổ chức "Trung thu trao em 2026" | BCH Đoàn TNCS Hồ Chí Minh Xã An Ninh | **VERIFIED** |
+| `media-niic-hero`, `architecture` | Ảnh giao diện thực tế và sơ đồ kiến trúc NIIC Platform | Nền tảng vận hành trực tiếp tại `https://nttu.startup.niic.vn` | **VERIFIED** |
+| `media-hiramting-hero` | Ảnh chụp giao diện thực tế dự án freelance GS. TS. Hiram Ting | Triển khai Next.js 16 trên Cloudflare Workers | **VERIFIED** |
 
 ---
 
-## 2. Phân hệ My Journey (`src/content/data/journey.json`)
+## 2. Danh mục Minh chứng Còn Thiếu hoặc Chờ Bổ sung Tùy chọn
 
-| ID Hoạt động | Trường / Tư liệu đang chờ bổ sung | File mục tiêu đề xuất |
-|---|---|---|
-| `journey-njec-training-2026-07` | Ngày diễn ra cụ thể trong đầu tháng 07/2026; album ảnh hoạt động tập huấn thực tế; link bài truyền thông fanpage NJEC (nếu có). | `/media/journey/njec-training-2026-07.webp` |
-| `journey-joined-njec-2025` | Tháng gia nhập cụ thể trong năm 2025; ảnh chụp giao diện NJEC Member Portal; ảnh sinh hoạt Ban Công nghệ. | `/media/roles/njec-member-portal.webp` |
-| `journey-hackathon-lotus-seed-2025` | Tên chính thức của cuộc thi Hackathon sinh viên năm 2025; đơn vị tổ chức; ngày/tháng thi; ảnh nhóm 3 thành viên lúc thuyết trình. | `/media/journey/lotus-seed-hackathon-2025.webp` |
-| `journey-cpv-membership-milestone` | Năm/tháng kết nạp chính thức (nếu chủ sở hữu muốn hiển thị mốc năm chính xác trên timeline); ảnh kỷ niệm lễ kết nạp. | `/media/roles/cpv-admission.webp` |
-| `journey-information-systems-education` | Niên khóa bắt đầu – dự kiến tốt nghiệp; tên trường Đại học chính thức nếu muốn hiển thị trực tiếp trên mục Academic Journey. | `src/content/data/journey.json` |
+### Nhóm A: Tư liệu Bổ sung Khuyến nghị (Optional Documentary Media)
 
----
+Các mục dưới đây hiện đang hiển thị giao diện chờ minh chứng chuẩn mực (`status: "pending-upload"`). Việc bổ sung sẽ giúp phần hiển thị trực quan hơn:
 
-## 3. Phân hệ Honors & Awards (`src/content/data/awards.json`)
+1. **Ảnh chụp màn hình Cổng thông tin thành viên NJEC (`media-njec-member-portal`):**
+   - **Mô tả:** Ảnh chụp thực tế giao diện hệ thống quản lý thành viên nội bộ do Ban Công nghệ phát triển.
+   - **Yêu cầu bảo mật:** Cần làm mờ hoặc thay thế thông tin cá nhân (số điện thoại, email riêng) của các thành viên CLB trước khi tải lên.
+   - **Vị trí lưu trữ đề xuất:** `public/media/roles/njec-member-portal.webp` (tỷ lệ 16:10 hoặc 16:9).
 
-Tuân thủ yêu cầu **không tự tạo giải thưởng, danh hiệu hoặc bộ đếm thành tích giả**:
+2. **Ảnh hoạt động tập huấn CLB NJEC tháng 07/2026 (`media-njec-activity-training-2026`):**
+   - **Mô tả:** Ảnh chụp thực tế không gian lớp tập huấn kỹ năng hoặc buổi làm việc kỹ thuật đầu tháng 07/2026.
+   - **Vị trí lưu trữ đề xuất:** `public/media/journey/njec-training-2026-07.webp`.
 
-1. **Hackathon Sinh viên 2025 — Hệ thống Phân loại Hạt sen (`id: "recognition-lotus-seed-hackathon-2025"`):**
-   - Hiện đang phân loại trung thực ở mức `awardType: "participation"` (Chứng nhận tham gia & Điều phối nhóm).
-   - **Cần bổ sung:** Tên giải thưởng/danh hiệu chính thức (nếu đạt giải), tên Ban Tổ chức chính thức, cấp cuộc thi (`institutional` / `local` / `national`), và bản scan giấy chứng nhận hoặc ảnh nhận giải tại `/media/certificates/lotus-seed-hackathon-2025.webp` (giữ nguyên tỷ lệ gốc của giấy chứng nhận).
-2. **Ghi nhận Đóng góp Ban Công nghệ NJEC (`id: "recognition-njec-tech-contribution"`):**
-   - **Cần bổ sung:** Bản scan Giấy chứng nhận / Giấy khen hoạt động CLB (nếu có) tại `/media/certificates/njec-contribution.webp`.
-3. **Thành tích Học tập (`category: "academic"`) & Chứng chỉ Đào tạo (`category: "certifications"`):**
-   - Hiện đang hiển thị trạng thái minh bạch *"Chưa công bố mục nào đã xác thực trong nhóm này"* để không tạo dữ liệu giả.
-   - **Cần bổ sung:** Danh sách học bổng, giấy khen sinh viên giỏi, chứng chỉ ngoại ngữ/chuyên môn (Coursera, Google, AWS, IELTS/TOEIC...) kèm:
-     - Tên chứng chỉ / giải thưởng (`title`)
-     - Đơn vị cấp (`organizer`)
-     - Ngày cấp (`awardDate`)
-     - Link xác thực trực tuyến (`verificationUrl`)
-     - Ảnh bản scan giữ nguyên tỷ lệ gốc (`certificateImage`) đã che số CCCD/CMND hoặc mã cá nhân nhạy cảm.
+3. **Logo vector chính thức của tổ chức (Logos):**
+   - Logo chính thức của NIIC / NTTU dạng SVG: `public/media/logos/niic.svg`.
+   - Logo chính thức của CLB Nhà Khởi nghiệp Trẻ NJEC: `public/media/logos/njec.svg`.
+
+4. **Ảnh nhóm làm việc NIIC Platform (2 thành viên):**
+   - Ảnh làm việc nhóm hoặc buổi nghiệm thu kỹ thuật với Trung tâm NIIC: `public/media/projects/niic-platform/team.webp`.
 
 ---
 
-## 4. Quy trình Cập nhật Nhanh Khi Có Dữ liệu Mới
+### Nhóm B: Dữ liệu Bổ sung Tùy chọn trong Tương lai (Future Certifications & Roadmap)
 
-1. Đặt file ảnh định dạng `.webp` hoặc `.avif` vào thư mục tương ứng trong `public/media/`.
-2. Khai báo hoặc cập nhật mục tương ứng trong `src/content/data/media.json` với `"src": "/media/..."` và `"status": "verified"`.
-3. Cập nhật thông tin chi tiết trong `src/content/data/roles.json`, `src/content/data/journey.json` hoặc `src/content/data/awards.json`.
-4. Chạy lệnh kiểm tra tính toàn vẹn dữ liệu và liên kết ID:
+Khi bạn tham gia và hoàn thành các chứng chỉ hoặc kỳ thi chuyên môn mới, có thể bổ sung vào `awards.json` kèm file scan theo cấu trúc chuẩn:
+
+- **Chứng chỉ Ngoại ngữ:** TOEIC / IELTS (nếu muốn công khai trên portfolio ứng tuyển).
+- **Chứng chỉ Chuyên môn Điện toán Đám mây / Dữ liệu:** AWS Certified Cloud Practitioner / Solutions Architect, Google Cloud, Azure Data Fundamentals...
+- **Bản scan Giấy chứng nhận Vòng Chung kết NTTU Innovation Startup Challenge 2026** (Dự án Calmora / Senova) khi nhận bản giấy chính thức.
+
+---
+
+## 3. Quy trình Bổ sung Minh chứng Mới
+
+Khi có tệp ảnh mới:
+1. Đặt file định dạng `.webp`, `.png` hoặc `.svg` vào đúng thư mục tương ứng trong `public/media/` (`certificates/`, `projects/`, `roles/`, `journey/` hoặc `logos/`).
+2. Khai báo mục trong `src/content/data/media.json` với `"src": "/media/..."`, cập nhật kích thước `width`, `height`, mô tả song ngữ `alt`, `caption` và đặt `"status": "verified"`.
+3. Cập nhật ID tham chiếu trong `roles.json`, `journey.json` hoặc `awards.json`.
+4. Chạy lệnh kiểm tra tính toàn vẹn dữ liệu:
    ```bash
    npm run validate-data
    npm run build

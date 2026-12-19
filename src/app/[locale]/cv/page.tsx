@@ -178,10 +178,20 @@ export default async function CVPage({ params }: CVPageProps) {
 
         {/* Education & Training */}
         <div className="space-y-3">
-          <h3 className="mono-label text-xs text-muted font-bold tracking-wider">// EDUCATION &amp; FOUNDATIONS</h3>
-          <div className="space-y-1 text-sm text-ink">
-            <div className="font-bold">Information Systems / Computer Science</div>
-            <div className="text-muted text-xs font-mono">B.S. Information Systems Degree</div>
+          <h3 className="mono-label text-xs text-muted font-bold tracking-wider">// EDUCATION &amp; ACADEMIC FOUNDATIONS</h3>
+          <div className="space-y-1 text-sm text-ink border-l-2 border-line/80 pl-4">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+              <div className="font-bold text-base">
+                {locale === 'vi' ? 'Trường Đại học Nguyễn Tất Thành' : 'Nguyen Tat Thanh University'}
+              </div>
+              <span className="mono-label text-xs text-muted">2024 — {locale === 'vi' ? 'Dự kiến 2027' : 'Expected 2027'}</span>
+            </div>
+            <div className="text-muted text-xs font-mono text-signal">
+              {locale === 'vi' ? 'Khoa Công nghệ Thông tin · Cử nhân Hệ thống Thông tin' : 'Faculty of Information Technology · B.S. in Information Systems'}
+            </div>
+            <div className="text-xs text-muted pt-1">
+              {locale === 'vi' ? 'Điểm trung bình tích lũy (GPA):' : 'Cumulative GPA:'} <strong>3.48 / 4.00</strong>
+            </div>
           </div>
         </div>
       </div>

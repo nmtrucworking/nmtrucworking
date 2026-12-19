@@ -128,6 +128,195 @@
       "status": "verified"
     },
     {
+      "id": "media-hiramting-hero",
+      "src": "/media/projects/hiramting-portfolio/hero.png",
+      "alt": {
+        "en": "Prof. Dr. Hiram Ting Academic Portfolio platform homepage interface",
+        "vi": "Giao diện trang chủ nền tảng hồ sơ học thuật của GS. TS. Hiram Ting"
+      },
+      "caption": {
+        "en": "Production academic portfolio redesign for Prof. Dr. Hiram Ting built with Next.js 16, React 19, TypeScript, and OpenNext Cloudflare Workers.",
+        "vi": "Dự án tái cấu trúc website học thuật cho GS. TS. Hiram Ting triển khai bằng Next.js 16, React 19, TypeScript và OpenNext Cloudflare Workers."
+      },
+      "width": 1830,
+      "height": 984,
+      "type": "team-project",
+      "credits": {
+        "en": "Freelance Engineering Engagement by Nguyễn Minh Trúc (Jin)",
+        "vi": "Dự án kỹ thuật freelance thực hiện bởi Nguyễn Minh Trúc (Jin)"
+      },
+      "visibility": "public",
+      "status": "verified"
+    },
+    {
+      "id": "media-cert-genai-2025",
+      "src": "/media/certificates/certificate-KK-GenAI.png",
+      "alt": {
+        "en": "Consolation Prize Certificate — Gen A.I. Innovation Competition 2025",
+        "vi": "Giấy khen Giải Khuyến khích — Cuộc thi Sáng tạo với Gen A.I. Năm 2025"
+      },
+      "caption": {
+        "en": "Consolation Prize certificate awarded to Nguyễn Minh Trúc by the Faculty of Business Administration, Nguyen Tat Thanh University (Nov 22, 2025).",
+        "vi": "Giấy khen Giải Khuyến khích trao tặng cho sinh viên Nguyễn Minh Trúc bởi Khoa Quản trị Kinh doanh, Trường ĐH Nguyễn Tất Thành (22/11/2025)."
+      },
+      "width": 3394,
+      "height": 4525,
+      "type": "certificate",
+      "credits": {
+        "en": "Faculty of Business Administration, Nguyen Tat Thanh University (No. 11/QTKD/2025)",
+        "vi": "Khoa Quản trị Kinh doanh, Trường ĐH Nguyễn Tất Thành (Số: 11/QTKD/2025)"
+      },
+      "visibility": "public",
+      "status": "verified"
+    },
+    {
+      "id": "media-trophy-genai-2025",
+      "src": "/media/certificates/trophy-genai-2025.png",
+      "alt": {
+        "en": "Consolation Prize Crystal Trophy — Gen A.I. Innovation Competition 2025",
+        "vi": "Kỷ niệm chương Pha lê Giải Khuyến khích — Cuộc thi Sáng tạo với Gen A.I. Năm 2025"
+      },
+      "caption": {
+        "en": "Crystal memorial trophy presented to Nguyễn Minh Trúc for Consolation Prize at the Gen A.I. Innovation Competition 2025.",
+        "vi": "Kỷ niệm chương pha lê Giải Khuyến khích trao tặng Nguyễn Minh Trúc tại Cuộc thi Sáng tạo với Gen A.I. Năm 2025."
+      },
+      "width": 800,
+      "height": 1067,
+      "type": "certificate",
+      "credits": {
+        "en": "Faculty of Business Administration, Nguyen Tat Thanh University",
+        "vi": "Khoa Quản trị Kinh doanh, Trường ĐH Nguyễn Tất Thành"
+      },
+      "visibility": "public",
+      "status": "verified"
+    },
+    {
+      "id": "media-cert-siev-2026",
+      "src": "/media/certificates/certificate-SIEV-2026.png",
+      "alt": {
+        "en": "Scientific Conference Presentation Certificate — SIEV 2026",
+        "vi": "Chứng nhận Báo cáo Khoa học — Hội thảo Khoa học SIEV-2026"
+      },
+      "caption": {
+        "en": "Official certificate confirming presentation of research on multi-objective electric ambulance dispatch at SIEV-2026 Conference (Oct 15, 2026).",
+        "vi": "Chứng nhận trình bày báo cáo tối ưu đa mục tiêu điều phối xe cấp cứu điện tại Hội thảo Khoa học SIEV-2026 (15/10/2026)."
+      },
+      "width": 3394,
+      "height": 4525,
+      "type": "certificate",
+      "credits": {
+        "en": "Nguyen Tat Thanh University — Rector Assoc. Prof. Dr. Nguyen Kim Hong",
+        "vi": "Trường ĐH Nguyễn Tất Thành — Hiệu trưởng PGS. TS. Nguyễn Kim Hồng"
+      },
+      "visibility": "public",
+      "status": "verified"
+    },
+    {
+      "id": "media-cert-it-challenge-2026",
+      "src": "/media/certificates/certificate-kkIT-2026.png",
+      "alt": {
+        "en": "IT Solution Challenge 2026 Certificate of Active Participation",
+        "vi": "Giấy chứng nhận tích cực tham gia Cuộc thi CNTT IT Solution Challenge 2026"
+      },
+      "caption": {
+        "en": "Certificate of active participation in the IT Solution Challenge 2026 awarded by the Faculty of Information Technology, Nguyen Tat Thanh University.",
+        "vi": "Giấy chứng nhận tích cực tham gia Cuộc thi Công nghệ thông tin IT Solution Challenge 2026 trao bởi Khoa CNTT, ĐH Nguyễn Tất Thành."
+      },
+      "width": 3394,
+      "height": 4525,
+      "type": "certificate",
+      "credits": {
+        "en": "Faculty of Information Technology, Nguyen Tat Thanh University (No. 26.2C/CNTT-K-CNTT)",
+        "vi": "Khoa Công nghệ Thông tin, Trường ĐH Nguyễn Tất Thành (Số: 26.2C/CNTT-K-CNTT)"
+      },
+      "visibility": "public",
+      "status": "verified"
+    },
+    {
+      "id": "media-trophy-it-challenge-2026",
+      "src": "/media/certificates/trophy-crystal-it-challenge.png",
+      "alt": {
+        "en": "Memorial Trophy — IT Solution Challenge 2026",
+        "vi": "Cúp lưu niệm — Cuộc thi Công nghệ thông tin IT Solution Challenge 2026"
+      },
+      "caption": {
+        "en": "Crystal memorial trophy presented to Nguyễn Minh Trúc for the IT Solution Challenge 2026.",
+        "vi": "Cúp pha lê lưu niệm kính tặng Nguyễn Minh Trúc tại Cuộc thi IT Solution Challenge 2026."
+      },
+      "width": 800,
+      "height": 1067,
+      "type": "certificate",
+      "credits": {
+        "en": "Faculty of Information Technology, Nguyen Tat Thanh University",
+        "vi": "Khoa Công nghệ Thông tin, Trường ĐH Nguyễn Tất Thành"
+      },
+      "visibility": "public",
+      "status": "verified"
+    },
+    {
+      "id": "media-cert-kkit-2024",
+      "src": "/media/certificates/certificate-kkIT-2024.png",
+      "alt": {
+        "en": "Certificate of Achievement — Khoanh Khac IT 2024 Competition",
+        "vi": "Giấy chứng nhận đạt thành tích cao trong Cuộc thi Khoảnh khắc IT 2024"
+      },
+      "caption": {
+        "en": "Certificate of Achievement awarded to Nguyễn Minh Trúc for outstanding performance in the Khoanh Khac IT Competition 2024.",
+        "vi": "Chứng nhận đạt thành tích cao trong Cuộc thi Khoảnh khắc IT năm 2024 của Khoa Công nghệ Thông tin, Trường ĐH Nguyễn Tất Thành (22/11/2024)."
+      },
+      "width": 3394,
+      "height": 4525,
+      "type": "certificate",
+      "credits": {
+        "en": "Faculty of Information Technology, Nguyen Tat Thanh University (No. 06L.KKIT-CNTT)",
+        "vi": "Khoa Công nghệ Thông tin, Trường ĐH Nguyễn Tất Thành (Số: 06L.KKIT-CNTT)"
+      },
+      "visibility": "public",
+      "status": "verified"
+    },
+    {
+      "id": "media-cert-digital-content-2026",
+      "src": "/media/certificates/certificate-sang-tao-noi-dung-so.png",
+      "alt": {
+        "en": "Certificate of Completion — Digital Content Creation Course 2026",
+        "vi": "Giấy chứng nhận hoàn thành khóa học Sáng tạo nội dung số 2026"
+      },
+      "caption": {
+        "en": "Certificate confirming completion of the Digital Content Creation training program at Nguyen Tat Thanh University (March 13, 2026).",
+        "vi": "Giấy chứng nhận hoàn thành khóa học Sáng tạo nội dung số tại Trường ĐH Nguyễn Tất Thành (13/03/2026, QĐ 559/QĐ-NTT)."
+      },
+      "width": 3394,
+      "height": 4525,
+      "type": "certificate",
+      "credits": {
+        "en": "Nguyen Tat Thanh University (Decision No. 559/QĐ-NTT)",
+        "vi": "Trường ĐH Nguyễn Tất Thành (Số QĐ: 559/QĐ-NTT, Reg No: 2/0226/STNDS/44)"
+      },
+      "visibility": "public",
+      "status": "verified"
+    },
+    {
+      "id": "media-cert-trung-thu-2026",
+      "src": "/media/certificates/certificate-trungThuTraoEm2026-NJEC.png",
+      "alt": {
+        "en": "Certificate of Merit — Organization of Trung Thu Trao Em 2026 Program",
+        "vi": "Giấy khen thành tích xuất sắc công tác tổ chức chương trình Trung thu trao em 2026"
+      },
+      "caption": {
+        "en": "Certificate of Merit awarded to Nguyễn Minh Trúc by the Youth Union Executive Committee of An Ninh Commune for contributions to the Trung Thu Trao Em 2026 program.",
+        "vi": "Giấy khen của Ban Chấp hành Đoàn TNCS Hồ Chí Minh Xã An Ninh trao tặng cho đồng chí Nguyễn Minh Trúc vì thành tích xuất sắc trong công tác tổ chức chương trình Trung thu trao em 2026."
+      },
+      "width": 3394,
+      "height": 4525,
+      "type": "certificate",
+      "credits": {
+        "en": "Executive Committee of Ho Chi Minh Communist Youth Union, An Ninh Commune",
+        "vi": "Ban Chấp hành Đoàn TNCS Hồ Chí Minh Xã An Ninh"
+      },
+      "visibility": "public",
+      "status": "verified"
+    },
+    {
       "id": "media-njec-activity-training-2026",
       "src": null,
       "alt": {
@@ -187,7 +376,7 @@
         "en": "Personal Archive (Pending owner upload)",
         "vi": "Tư liệu cá nhân (Chờ chủ sở hữu cập nhật)"
       },
-      "visibility": "public",
+      "visibility": "private",
       "status": "pending-upload"
     },
     {

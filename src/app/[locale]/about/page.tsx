@@ -65,8 +65,8 @@ export default async function AboutPage({ params }: AboutPageProps) {
             </p>
             <p>
               {locale === 'en'
-                ? 'Whether acting as a System Analyst designing multi-tenant SaaS boundaries, a Data Scientist building explainable ML models, or a Product Manager steering feature discovery, I focus on measurable evidence and sustainable structures.'
-                : 'Dù ở vai trò Phân tích Hệ thống (SA) thiết kế ranh giới SaaS đa tổ chức, Khoa học Dữ liệu (DS) xây dựng mô hình ML giải trình được, hay Quản lý Sản phẩm (Product) dẫn dắt Product Discovery, tôi luôn tập trung vào minh chứng có thể đo lường và cấu trúc bền vững.'}
+                ? 'As an Information Systems student at Nguyen Tat Thanh University with hands-on project leadership (NIIC Platform Technical Lead, Calmora Team Lead), I focus on verifiable deliverables: formal requirements specifications, clean domain models, and working digital products.'
+                : 'Là sinh viên ngành Hệ thống Thông tin tại Trường ĐH Nguyễn Tất Thành với kinh nghiệm dẫn dắt kỹ thuật thực tế (Technical Lead dự án NIIC Platform, Trưởng nhóm Calmora), tôi luôn tập trung vào minh chứng thực chất: đặc tả yêu cầu chuẩn mực, mô hình domain rõ ràng và sản phẩm số hoạt động ổn định.'}
             </p>
           </div>
         </div>
@@ -84,37 +84,37 @@ export default async function AboutPage({ params }: AboutPageProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="p-4 sm:p-5 rounded-xl border border-line/60 bg-paper space-y-2">
             <div className="flex items-start justify-between gap-3">
-              <span className="mono-label min-w-0 text-[11px] font-bold text-ink">DATA ANALYST (DA) & DATA SCIENTIST (DS)</span>
-              <LineChart className="h-4 w-4 shrink-0 text-muted" />
+              <span className="mono-label min-w-0 text-[11px] font-bold text-ink">BUSINESS ANALYSIS (BA) &amp; SYSTEM ANALYSIS (SA)</span>
+              <Layers className="h-4 w-4 shrink-0 text-muted" />
             </div>
             <p className="text-xs sm:text-sm text-muted leading-relaxed">
               {locale === 'en'
-                ? 'Exploratory data analysis, SQL/dbt data modeling, predictive modeling (XGBoost/LightGBM), SHAP model interpretability, and operational BI dashboards.'
-                : 'Phân tích dữ liệu khám phá, mô hình hóa SQL/dbt, dự báo ML (XGBoost/LightGBM), giải trình SHAP và dashboard BI vận hành.'}
+                ? 'Software requirements specifications (SRS), 21 use case group domain baselines, tenant-scoped RBAC policies, business rule validation, and REST API/OpenAPI schemas.'
+                : 'Đặc tả yêu cầu phần mềm (SRS), baseline 21 nhóm use case, chính sách phân quyền RBAC theo tenant, chuẩn hóa business rule và schema REST API/OpenAPI.'}
             </p>
           </div>
 
           <div className="p-4 sm:p-5 rounded-xl border border-line/60 bg-paper space-y-2">
             <div className="flex items-start justify-between gap-3">
-              <span className="mono-label min-w-0 text-[11px] font-bold text-ink">BUSINESS ANALYST (BA) & SYSTEM ANALYST (SA)</span>
-              <Layers className="h-4 w-4 shrink-0 text-muted" />
+              <span className="mono-label min-w-0 text-[11px] font-bold text-ink">DATA ANALYSIS (DA) &amp; ALGORITHMIC SYSTEMS</span>
+              <LineChart className="h-4 w-4 shrink-0 text-muted" />
             </div>
             <p className="text-xs sm:text-sm text-muted leading-relaxed">
               {locale === 'en'
-                ? 'Use-case baseline definition, domain service boundaries, multi-tenant RBAC policies, business rule validation, and REST API schemas.'
-                : 'Xác định use-case baseline, ranh giới dịch vụ miền, chính sách RBAC đa tenant, chuẩn hóa business rule và schema REST API.'}
+                ? 'Relational SQL modeling (PostgreSQL/Prisma), exploratory data pipelines (Pandas/Parquet), multi-objective optimization (SIEV 2026), and adaptive algorithms (FSRS-6).'
+                : 'Mô hình hóa SQL quan hệ (PostgreSQL/Prisma), pipeline xử lý dữ liệu khám phá (Pandas/Parquet), tối ưu đa mục tiêu (SIEV 2026) và thuật toán lặp lại ngắt quãng (FSRS-6).'}
             </p>
           </div>
 
           <div className="p-4 sm:p-5 rounded-xl border border-line/60 bg-paper space-y-2 md:col-span-2">
             <div className="flex items-start justify-between gap-3">
-              <span className="mono-label text-[11px] font-bold text-ink">PRODUCT MANAGER (PRODUCT)</span>
+              <span className="mono-label text-[11px] font-bold text-ink">PRODUCT DEVELOPMENT &amp; TECHNICAL DELIVERY</span>
               <Database className="h-4 w-4 shrink-0 text-muted" />
             </div>
             <p className="text-xs sm:text-sm text-muted leading-relaxed">
               {locale === 'en'
-                ? 'Product discovery, telemetry funnel mapping, checkout conversion optimization, RICE backlog prioritization, and cross-functional team alignment.'
-                : 'Product discovery, theo dõi telemetry phễu chuyển đổi, tối ưu thanh toán e-commerce, ưu tiên backlog RICE và phối hợp liên phòng ban.'}
+                ? 'Product concept definition, interactive digital companion rituals (Three.js/React), edge deployments (Cloudflare Workers/OpenNext), and 2-member team technical coordination.'
+                : 'Định hình khái niệm sản phẩm số, trải nghiệm web tương tác (Three.js/React), hạ tầng triển khai edge (Cloudflare Workers/OpenNext) và điều phối kỹ thuật trong nhóm phát triển.'}
             </p>
           </div>
         </div>
@@ -145,7 +145,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
           </div>
           <div className="p-3.5 rounded-lg bg-canvas/5 border border-canvas/10 space-y-1">
             <div className="font-bold text-canvas">5. EVALUATE</div>
-            <div className="text-[11px] text-canvas/65">Measure ROC-AUC, latency, conversion lift</div>
+            <div className="text-[11px] text-canvas/65">Validate requirements, API contracts, system tests</div>
           </div>
         </div>
       </section>
@@ -186,8 +186,8 @@ export default async function AboutPage({ params }: AboutPageProps) {
               </h3>
               <p className="text-xs text-muted leading-relaxed">
                 {locale === 'vi'
-                  ? 'Tư cách Đảng viên ĐCSVN, Thành viên Ban Công nghệ NJEC, Technical Lead tại NIIC và các hoạt động cộng đồng.'
-                  : 'CPV membership, NJEC Technology Committee, Technical Lead at NIIC, and student community engagement.'}
+                  ? 'Thành viên Ban Công nghệ NJEC, Technical Lead tại NIIC, dự án kỹ thuật freelance và hoạt động cộng đồng.'
+                  : 'NJEC Technology Committee, Technical Lead at NIIC, freelance web engineering, and student community activities.'}
               </p>
             </div>
             <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-ink">
@@ -258,8 +258,8 @@ export default async function AboutPage({ params }: AboutPageProps) {
           </h3>
           <p className="text-xs text-muted sm:text-sm">
             {locale === 'en'
-              ? 'Available for full-time opportunities, high-impact consulting, and technical collaboration.'
-              : 'Sẵn sàng thảo luận về cơ hội công việc chính thức, tư vấn giải pháp và hợp tác kỹ thuật.'}
+              ? 'Open to IT Business Analyst internship, technical delivery roles, and project collaboration.'
+              : 'Sẵn sàng thảo luận về vị trí thực tập IT Business Analyst, phát triển kỹ thuật và hợp tác dự án.'}
           </p>
         </div>
         <Link

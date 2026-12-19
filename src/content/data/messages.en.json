@@ -15,16 +15,16 @@
     "availability": "Available for Select Roles & Projects"
   },
   "roles": {
-    "all": "All Roles",
-    "DA": "Data Analyst",
-    "DS": "Data Scientist",
+    "all": "All Lenses",
     "BA": "Business Analyst",
     "SA": "System Analyst",
-    "PRODUCT": "Product Manager"
+    "DA": "Data Analyst",
+    "PRODUCT": "Product Development",
+    "DS": "Data Science (Academic)"
   },
   "work": {
     "title": "Selected Work & Case Studies",
-    "subtitle": "Traceable evidence across system architecture, predictive modeling, data analytics, and product strategy.",
+    "subtitle": "Traceable evidence across system architecture, requirements engineering, data pipelines, and product delivery.",
     "filterRole": "Filter by Role",
     "filterDomain": "Filter by Domain",
     "searchPlaceholder": "Search projects, technologies, capabilities...",
@@ -121,7 +121,7 @@
   "awards": {
     "eyebrow": "Honors, Awards & Verified Recognitions",
     "title": "Honors, Recognitions & Certifications",
-    "subtitle": "Traceable records of institutional deployments, organizational contributions, and academic competition participation. Prizes, nominations, completion certificates, and participation records are strictly distinguished.",
+    "subtitle": "Traceable records of scientific conference presentations, academic competition awards, course completions, and community service merits. All published entries are verified by official scanned certificates.",
     "filterCategory": "Filter by Recognition Group",
     "filterType": "Filter by Classification",
     "categories": {
