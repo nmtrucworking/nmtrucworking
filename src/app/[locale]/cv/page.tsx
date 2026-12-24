@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { Locale, loadMessages, loadProfile } from '@/content/load';
 import { getAwards, getRolesAndAffiliations } from '@/content/selectors';
 import { buildLocalizedMetadata } from '@/lib/seo';
+import { BrandPageBanner } from '@/components/brand/BrandPageBanner';
+import { BrandReveal, BrandSlash } from '@/components/brand/BrandMotionPrimitives';
 import { Download, MapPin, Mail, ArrowUpRight } from 'lucide-react';
 
 interface CVPageProps {
@@ -38,163 +40,192 @@ export default async function CVPage({ params }: CVPageProps) {
   );
 
   return (
-    <div className="mx-auto max-w-4xl space-y-10 py-3 sm:space-y-12 sm:py-6">
-      {/* Title & Download Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-b border-line/60 pb-8">
-        <div className="space-y-2">
-          <span className="mono-label text-xs text-muted">Curriculum Vitae</span>
-          <h1 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            {messages.cv.title}
-          </h1>
-          <p className="text-sm text-muted">
-            {messages.cv.updated}: {profile.cv.updatedAt}
-          </p>
-        </div>
-
-        <div className="grid w-full grid-cols-1 gap-3 min-[420px]:flex min-[420px]:w-auto min-[420px]:flex-wrap min-[420px]:items-center">
+    <div>
+      {/* FULL-BLEED DARK EXECUTIVE CV BANNER */}
+      <BrandPageBanner
+        index="04"
+        eyebrow="Curriculum Vitae"
+        serifBridge={
+          locale === 'vi' ? 'Hồ sơ năng lực tổng hợp' : 'Executive resume & verified record'
+        }
+        title={messages.cv.title}
+        subtitle={`${messages.cv.updated}: ${profile.cv.updatedAt}`}
+      >
+        <div className="flex flex-wrap items-center gap-3">
           <a
             href={profile.cv.files.en}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-xs font-mono font-bold text-canvas transition-all hover:bg-graphite"
+            className="inline-flex h-11 items-center gap-2 border border-signal bg-signal/15 px-5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-canvas transition-colors hover:bg-signal hover:text-ink"
           >
-            <Download className="w-4 h-4 text-signal" />
+            <Download className="h-3.5 w-3.5" />
             <span>{messages.cv.downloadEN}</span>
           </a>
           <a
             href={profile.cv.files.vi}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line bg-paper px-4 py-2.5 text-xs font-mono font-bold text-ink transition-all hover:bg-canvas"
+            className="inline-flex h-11 items-center gap-2 border border-white/25 px-5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-canvas/85 transition-colors hover:border-white hover:text-canvas"
           >
-            <Download className="w-4 h-4 text-muted" />
+            <Download className="h-3.5 w-3.5" />
             <span>{messages.cv.downloadVI}</span>
           </a>
         </div>
-      </div>
+      </BrandPageBanner>
 
-      {/* Online CV Card View */}
-      <div className="space-y-10 rounded-2xl border border-line/60 bg-paper p-5 font-sans shadow-sm sm:space-y-12 sm:p-12">
-        {/* Header Block */}
-        <div className="space-y-4 border-b border-line/40 pb-8">
-          <h2 className="font-display text-3xl font-bold text-ink">{profile.displayName}</h2>
-          <p className="text-lg text-muted font-medium">{profile.descriptor}</p>
+      {/* PURE WHITE ARCHITECTURAL RESUME SHEET */}
+      <section data-slide-theme="light" className="w-full bg-canvas text-ink">
+        <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+          <BrandReveal className="space-y-10 border border-line bg-paper p-6 sm:p-12">
+            {/* Identity Header */}
+            <div className="space-y-3 border-b border-line pb-7">
+              <h2 className="font-display text-2xl font-bold uppercase text-ink sm:text-3xl">
+                {profile.displayName}
+              </h2>
+              <p className="text-sm font-medium text-muted sm:text-base">{profile.descriptor}</p>
 
-          <div className="flex flex-wrap gap-4 text-xs font-mono text-muted pt-2">
-            <span className="flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5" />
-              {profile.location[locale]}
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Mail className="w-3.5 h-3.5" />
-              {profile.contact.email}
-            </span>
-          </div>
-        </div>
+              <div className="flex flex-wrap gap-5 pt-1 font-mono text-xs text-muted">
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="h-3.5 w-3.5 text-signal-ink" />
+                  {profile.location[locale]}
+                </span>
+                <a
+                  href={`mailto:${profile.contact.email}`}
+                  className="inline-flex items-center gap-1.5 hover:text-ink hover:underline"
+                >
+                  <Mail className="h-3.5 w-3.5 text-signal-ink" />
+                  {profile.contact.email}
+                </a>
+              </div>
+            </div>
 
-        {/* Executive Summary */}
-        <div className="space-y-3">
-          <h3 className="mono-label text-xs text-muted font-bold tracking-wider">// SUMMARY</h3>
-          <p className="text-base text-ink leading-relaxed font-light">
-            {profile.positioning[locale]}
-          </p>
-        </div>
+            {/* Summary */}
+            <div className="space-y-2.5">
+              <h3 className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-signal-ink">
+                <span>01</span>
+                <BrandSlash className="h-3 w-2 text-signal" />
+                <span>{locale === 'vi' ? 'Tóm tắt' : 'Summary'}</span>
+              </h3>
+              <p className="text-sm leading-relaxed text-ink sm:text-[15px]">
+                {profile.positioning[locale]}
+              </p>
+            </div>
 
-        {/* Target Roles & Core Skills */}
-        <div className="space-y-3">
-          <h3 className="mono-label text-xs text-muted font-bold tracking-wider">// TARGET ROLES</h3>
-          <div className="flex flex-wrap gap-2">
-            {profile.targetRoles.map((r) => (
-              <span key={r} className="px-3 py-1 rounded bg-graphite text-signal text-xs font-mono font-bold">
-                {r} — {messages.roles[r as keyof typeof messages.roles]}
-              </span>
-            ))}
-          </div>
-        </div>
+            {/* Target Roles */}
+            <div className="space-y-3">
+              <h3 className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-signal-ink">
+                <span>02</span>
+                <BrandSlash className="h-3 w-2 text-signal" />
+                <span>{locale === 'vi' ? 'Vai trò mục tiêu' : 'Target Roles'}</span>
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {profile.targetRoles.map((r) => (
+                  <span key={r} className="border border-line bg-stone/50 px-3 py-1.5 text-xs font-medium text-ink">
+                    <span className="font-mono font-semibold text-signal-ink">{r}</span> ·{' '}
+                    {messages.roles[r as keyof typeof messages.roles]}
+                  </span>
+                ))}
+              </div>
+            </div>
 
-        {/* Verified Roles & Affiliations */}
-        <div className="space-y-6">
-          <div className="flex items-center justify-between gap-4">
-            <h3 className="mono-label text-xs text-muted font-bold tracking-wider">
-              // ROLES, ORGANIZATIONS &amp; PROJECT LEADERSHIP
-            </h3>
-            <Link
-              href={`/${locale}/journey`}
-              className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-ink hover:text-signal"
-            >
-              <span>{locale === 'vi' ? 'Xem hồ sơ đầy đủ' : 'Full Archive'}</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
+            {/* Roles & Leadership */}
+            <div className="space-y-5">
+              <div className="flex items-center justify-between gap-4">
+                <h3 className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-signal-ink">
+                  <span>03</span>
+                  <BrandSlash className="h-3 w-2 text-signal" />
+                  <span>{locale === 'vi' ? 'Vai trò & Tổ chức' : 'Roles & Leadership'}</span>
+                </h3>
+                <Link
+                  href={`/${locale}/journey`}
+                  className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-ink hover:text-signal-ink"
+                >
+                  <span>{locale === 'vi' ? 'Hồ sơ đầy đủ' : 'Full Archive'}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
 
-          <div className="space-y-6 font-sans">
-            {visibleRoles.map((role) => (
-              <div key={role.id} className="space-y-1.5 border-l-2 border-line/80 pl-4">
-                <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between">
-                  <h4 className="font-display text-lg font-bold text-ink">
-                    {role.titleText}
-                  </h4>
-                  <span className="mono-label text-xs text-muted">
-                    {role.startDate
-                      ? `${role.startDate} — ${
-                          role.isCurrent ? messages.about.present : role.endDate || ''
-                        }`
-                      : locale === 'vi'
-                      ? 'Đã xác nhận'
-                      : 'Confirmed'}
+              <div className="space-y-5">
+                {visibleRoles.map((role) => (
+                  <div key={role.id} className="space-y-1 border-l-2 border-line pl-4">
+                    <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                      <h4 className="font-display text-base font-bold text-ink">{role.titleText}</h4>
+                      <span className="font-mono text-xs text-muted">
+                        {role.startDate
+                          ? `${role.startDate} – ${
+                              role.isCurrent ? messages.about.present : role.endDate || ''
+                            }`
+                          : locale === 'vi'
+                          ? 'Đã xác nhận'
+                          : 'Confirmed'}
+                      </span>
+                    </div>
+                    <p className="text-xs font-medium text-signal-ink">
+                      {role.organizationText} · {messages.rolesAffiliations.roleTypes[role.roleType]}
+                    </p>
+                    <p className="text-sm leading-relaxed text-muted">
+                      {role.shortDescriptionText}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Recognitions */}
+            <div className="space-y-5">
+              <h3 className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-signal-ink">
+                <span>04</span>
+                <BrandSlash className="h-3 w-2 text-signal" />
+                <span>{locale === 'vi' ? 'Thành tích & Chứng nhận' : 'Recognitions'}</span>
+              </h3>
+              <div className="space-y-4">
+                {awards.map((item) => (
+                  <div key={item.id} className="space-y-0.5 border-l-2 border-line pl-4">
+                    <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                      <h4 className="font-display text-sm font-bold text-ink sm:text-base">
+                        {item.titleText}
+                      </h4>
+                      <span className="font-mono text-xs text-muted">{item.awardDate}</span>
+                    </div>
+                    <p className="text-xs font-medium text-signal-ink">
+                      {messages.awards.types[item.awardType]} · {item.organizerText}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Education */}
+            <div className="space-y-3">
+              <h3 className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-signal-ink">
+                <span>05</span>
+                <BrandSlash className="h-3 w-2 text-signal" />
+                <span>{locale === 'vi' ? 'Học vấn' : 'Education'}</span>
+              </h3>
+              <div className="space-y-1 border-l-2 border-signal pl-4">
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                  <div className="font-display text-base font-bold text-ink">
+                    {locale === 'vi'
+                      ? 'Trường Đại học Nguyễn Tất Thành'
+                      : 'Nguyen Tat Thanh University'}
+                  </div>
+                  <span className="font-mono text-xs text-muted">
+                    2024 – {locale === 'vi' ? 'Dự kiến 2027' : 'Expected 2027'}
                   </span>
                 </div>
-                <p className="font-mono text-xs text-signal">
-                  {role.organizationText} · {messages.rolesAffiliations.roleTypes[role.roleType]}
-                </p>
-                <p className="text-sm text-muted">{role.shortDescriptionText}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Recognitions & Participations */}
-        <div className="space-y-4">
-          <h3 className="mono-label text-xs text-muted font-bold tracking-wider">
-            // RECOGNITIONS &amp; PARTICIPATIONS
-          </h3>
-          <div className="space-y-4">
-            {awards.map((item) => (
-              <div key={item.id} className="space-y-1 border-l-2 border-line/80 pl-4">
-                <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between">
-                  <h4 className="font-display text-base font-bold text-ink">
-                    {item.titleText}
-                  </h4>
-                  <span className="mono-label text-xs text-muted">{item.awardDate}</span>
+                <div className="text-xs font-medium text-signal-ink">
+                  {locale === 'vi'
+                    ? 'Khoa Công nghệ Thông tin · Cử nhân Hệ thống Thông tin'
+                    : 'Faculty of Information Technology · B.S. in Information Systems'}
                 </div>
-                <p className="font-mono text-xs text-signal">
-                  {messages.awards.types[item.awardType]} · {item.organizerText}
-                </p>
-                <p className="text-xs text-muted">{item.descriptionText}</p>
+                <div className="pt-0.5 text-sm text-muted">
+                  GPA: <strong className="font-semibold text-ink">3.48 / 4.00</strong>
+                </div>
               </div>
-            ))}
-          </div>
+            </div>
+          </BrandReveal>
         </div>
-
-        {/* Education & Training */}
-        <div className="space-y-3">
-          <h3 className="mono-label text-xs text-muted font-bold tracking-wider">// EDUCATION &amp; ACADEMIC FOUNDATIONS</h3>
-          <div className="space-y-1 text-sm text-ink border-l-2 border-line/80 pl-4">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-              <div className="font-bold text-base">
-                {locale === 'vi' ? 'Trường Đại học Nguyễn Tất Thành' : 'Nguyen Tat Thanh University'}
-              </div>
-              <span className="mono-label text-xs text-muted">2024 — {locale === 'vi' ? 'Dự kiến 2027' : 'Expected 2027'}</span>
-            </div>
-            <div className="text-muted text-xs font-mono text-signal">
-              {locale === 'vi' ? 'Khoa Công nghệ Thông tin · Cử nhân Hệ thống Thông tin' : 'Faculty of Information Technology · B.S. in Information Systems'}
-            </div>
-            <div className="text-xs text-muted pt-1">
-              {locale === 'vi' ? 'Điểm trung bình tích lũy (GPA):' : 'Cumulative GPA:'} <strong>3.48 / 4.00</strong>
-            </div>
-          </div>
-        </div>
-      </div>
+      </section>
     </div>
   );
 }

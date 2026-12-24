@@ -1,17 +1,29 @@
 :root {
-  --color-canvas: #F7F8FA;
-  --color-ink: #0F1115;
-  --color-signal: #B88E44;
-  --color-graphite: #1E2026;
-  --color-muted: #5E636E;
-  --color-line: #E1E4EA;
-  --color-paper: #FFFFFF;
-  --color-danger: #B42318;
-  --color-success: #157A48;
-}
+  --color-canvas-rgb: 255 255 255;
+  --color-stone-rgb: 244 241 236;
+  --color-ink-rgb: 17 18 21;
+  --color-obsidian-rgb: 17 18 21;
+  --color-signal-rgb: 184 142 68;
+  --color-signal-light-rgb: 214 178 112;
+  --color-signal-ink-rgb: 140 104 42;
+  --color-graphite-rgb: 28 30 36;
+  --color-muted-rgb: 94 98 108;
+  --color-line-rgb: 232 229 224;
+  --color-paper-rgb: 255 255 255;
+  --color-danger-rgb: 180 35 24;
+  --color-success-rgb: 21 122 72;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* Baseline remains light editorial as per design doc section 10 */
-  }
+  --color-canvas: rgb(var(--color-canvas-rgb));
+  --color-stone: rgb(var(--color-stone-rgb));
+  --color-ink: rgb(var(--color-ink-rgb));
+  --color-obsidian: rgb(var(--color-obsidian-rgb));
+  --color-signal: rgb(var(--color-signal-rgb));
+  --color-signal-light: rgb(var(--color-signal-light-rgb));
+  --color-signal-ink: rgb(var(--color-signal-ink-rgb));
+  --color-graphite: rgb(var(--color-graphite-rgb));
+  --color-muted: rgb(var(--color-muted-rgb));
+  --color-line: rgb(var(--color-line-rgb));
+  --color-paper: rgb(var(--color-paper-rgb));
+  --color-danger: rgb(var(--color-danger-rgb));
+  --color-success: rgb(var(--color-success-rgb));
 }

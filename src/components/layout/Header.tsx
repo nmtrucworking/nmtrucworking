@@ -14,31 +14,50 @@ export const Header: React.FC<HeaderProps> = ({ locale }) => {
   const pathname = usePathname();
   const messages = loadMessages(locale);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolling, setIsScrolling] = useState(false);
+  const [isElevated, setIsElevated] = useState(false);
+  // Every primary route opens with a full-bleed dark executive band
+  const [isDarkSurface, setIsDarkSurface] = useState(true);
 
   useEffect(() => {
     setIsMenuOpen(false);
   }, [pathname]);
 
   useEffect(() => {
-    let scrollEndTimer: ReturnType<typeof setTimeout> | undefined;
+    const updateTheme = () => {
+      setIsElevated(window.scrollY > 10);
 
-    const handleScroll = () => {
-      setIsScrolling(true);
+      const slides = Array.from(
+        document.querySelectorAll<HTMLElement>('[data-slide-theme]')
+      );
+      if (slides.length === 0) {
+        setIsDarkSurface(false);
+        return;
+      }
 
-      if (scrollEndTimer) clearTimeout(scrollEndTimer);
-      scrollEndTimer = setTimeout(() => setIsScrolling(false), 180);
+      // Probe just below the 64px sticky header so top dark bands always match immediately
+      const probeY = 76;
+      const current = slides.find((el) => {
+        const rect = el.getBoundingClientRect();
+        return rect.top <= probeY && rect.bottom > probeY;
+      });
+      if (current) {
+        setIsDarkSurface(current.dataset.slideTheme === 'dark');
+      } else {
+        setIsDarkSurface(slides[0]?.dataset.slideTheme === 'dark' && window.scrollY < 40);
+      }
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-
+    updateTheme();
+    const raf = requestAnimationFrame(updateTheme);
+    window.addEventListener('scroll', updateTheme, { passive: true });
+    window.addEventListener('resize', updateTheme, { passive: true });
     return () => {
-      window.removeEventListener('scroll', handleScroll);
-      if (scrollEndTimer) clearTimeout(scrollEndTimer);
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', updateTheme);
+      window.removeEventListener('resize', updateTheme);
     };
-  }, []);
+  }, [pathname]);
 
-  // Helper to switch locale while preserving path
   const getOtherLocaleHref = () => {
     const targetLocale = locale === 'en' ? 'vi' : 'en';
     if (!pathname) return `/${targetLocale}`;
@@ -51,31 +70,34 @@ export const Header: React.FC<HeaderProps> = ({ locale }) => {
     { id: 'work', href: `/${locale}/work`, label: messages.nav.work },
     { id: 'journey', href: `/${locale}/journey`, label: messages.nav.journey },
     { id: 'about', href: `/${locale}/about`, label: messages.nav.about },
-    { id: 'contact', href: `/${locale}/contact`, label: messages.nav.contact },
     { id: 'cv', href: `/${locale}/cv`, label: messages.nav.cv },
   ];
 
   return (
-    <header className={`site-header sticky top-0 z-50 w-full ${isScrolling ? 'site-header--scrolling text-ink' : 'text-canvas'}`}>
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:h-16 sm:px-6 lg:px-8">
-        {/* Brand Mark */}
-        <Link href={`/${locale}`} className="group flex shrink-0 items-center gap-3" aria-label="TRÚC. home">
-          <div className="flex flex-col">
-            <img
-              src={`/brand/01-truc-wordmark-${isScrolling ? 'light' : 'dark'}.svg`}
-              width="84"
-              height="22"
-              alt="TRÚC."
-              className="h-auto w-[5.25rem] transition-transform group-hover:translate-x-0.5"
-            />
-            <span className={`mono-label mt-0.5 hidden text-[8px] tracking-[0.18em] sm:block ${isScrolling ? 'text-muted' : 'text-canvas/55'}`}>
-              Data / Systems / Product
-            </span>
-          </div>
+    <header
+      className={`sticky top-0 z-50 w-full transition-colors duration-300 ${
+        isDarkSurface
+          ? 'border-b border-white/10 bg-[#101216]/95 text-canvas backdrop-blur-md'
+          : `site-header ${isElevated ? 'site-header--elevated' : ''}`
+      }`}
+    >
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <Link
+          href={`/${locale}`}
+          className="flex shrink-0 items-center transition-opacity hover:opacity-75"
+          aria-label="TRÚC. home"
+        >
+          <img
+            src={`/brand/01-truc-wordmark-${isDarkSurface ? 'dark' : 'light'}.svg`}
+            width="80"
+            height="21"
+            alt="TRÚC."
+            className="h-auto w-[4.75rem]"
+          />
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden min-w-0 items-center gap-5 md:flex lg:gap-8" aria-label="Primary navigation">
+        <nav className="hidden min-w-0 items-center gap-7 md:flex" aria-label="Primary navigation">
           {navItems.map((item) => {
             const isActive = pathname?.startsWith(item.href);
             return (
@@ -83,10 +105,14 @@ export const Header: React.FC<HeaderProps> = ({ locale }) => {
                 key={item.id}
                 href={item.href}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative flex min-h-10 items-center text-sm font-medium transition-colors ${
+                className={`relative flex h-16 items-center text-[13px] transition-colors ${
                   isActive
-                    ? isScrolling ? 'font-semibold text-ink' : 'font-semibold text-canvas'
-                    : isScrolling ? 'text-muted hover:text-ink' : 'text-canvas/60 hover:text-canvas'
+                    ? isDarkSurface
+                      ? 'font-semibold text-canvas'
+                      : 'font-semibold text-ink'
+                    : isDarkSurface
+                    ? 'font-medium text-canvas/65 hover:text-canvas'
+                    : 'font-medium text-muted hover:text-ink'
                 }`}
               >
                 {item.label}
@@ -97,60 +123,100 @@ export const Header: React.FC<HeaderProps> = ({ locale }) => {
             );
           })}
 
-          {/* Locale Switcher Button */}
-          <Link
-            href={getOtherLocaleHref()}
-            aria-label={`Switch language to ${locale === 'en' ? 'Vietnamese' : 'English'}`}
-            className={`flex min-h-10 items-center gap-1.5 rounded-lg border px-3 py-1 text-xs font-semibold transition-all ${isScrolling ? 'border-line bg-paper text-ink hover:border-ink' : 'border-white/15 bg-white/5 text-canvas hover:border-signal/70 hover:bg-white/10'}`}
-          >
-            <span className={locale === 'en' ? 'font-bold text-signal' : isScrolling ? 'text-muted' : 'text-canvas/50'}>EN</span>
-            <span className={isScrolling ? 'text-muted/50' : 'text-canvas/25'}>/</span>
-            <span className={locale === 'vi' ? 'font-bold text-signal' : isScrolling ? 'text-muted' : 'text-canvas/50'}>VI</span>
-          </Link>
+          <div className="flex items-center gap-3 pl-2">
+            <Link
+              href={getOtherLocaleHref()}
+              aria-label={`Switch language to ${locale === 'en' ? 'Vietnamese' : 'English'}`}
+              className={`flex h-9 items-center gap-1 border px-2.5 font-mono text-[11px] transition-colors ${
+                isDarkSurface
+                  ? 'border-white/20 text-canvas/65 hover:border-white/50 hover:text-canvas'
+                  : 'border-line bg-stone/60 text-muted hover:border-ink/40 hover:text-ink'
+              }`}
+            >
+              <span className={locale === 'en' ? (isDarkSurface ? 'font-bold text-signal' : 'font-bold text-ink') : ''}>
+                EN
+              </span>
+              <span className="opacity-35">/</span>
+              <span className={locale === 'vi' ? (isDarkSurface ? 'font-bold text-signal' : 'font-bold text-ink') : ''}>
+                VI
+              </span>
+            </Link>
+
+            <Link
+              href={`/${locale}/contact`}
+              className={`inline-flex h-9 items-center px-4 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${
+                isDarkSurface
+                  ? 'border border-signal bg-signal/10 text-canvas hover:bg-signal hover:text-ink'
+                  : 'bg-ink text-canvas hover:bg-graphite'
+              }`}
+            >
+              {messages.nav.contact}
+            </Link>
+          </div>
         </nav>
 
+        {/* Mobile Menu Button */}
         <button
           type="button"
-          className={`flex h-10 w-10 items-center justify-center rounded-lg border transition-colors md:hidden ${isScrolling ? 'border-line bg-paper text-ink hover:border-ink' : 'border-white/15 bg-white/5 text-canvas hover:border-signal'}`}
+          className={`flex h-9 w-9 items-center justify-center border transition-colors md:hidden ${
+            isDarkSurface
+              ? 'border-white/20 text-canvas hover:border-white/50'
+              : 'border-line bg-paper text-ink hover:border-ink/40'
+          }`}
           aria-expanded={isMenuOpen}
           aria-controls="mobile-navigation"
           aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           onClick={() => setIsMenuOpen((open) => !open)}
         >
-          {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {isMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
         </button>
       </div>
 
+      {/* Mobile Navigation */}
       <nav
         id="mobile-navigation"
         aria-label="Mobile navigation"
-        className={`${isMenuOpen ? 'grid' : 'hidden'} grid-cols-1 gap-1 border-t px-4 py-3 sm:grid-cols-2 sm:px-6 md:hidden ${isScrolling ? 'border-line bg-canvas' : 'border-white/10 bg-ink'}`}
+        className={`${
+          isMenuOpen ? 'grid' : 'hidden'
+        } grid-cols-1 gap-1 border-t px-4 py-3 sm:grid-cols-2 sm:px-6 md:hidden ${
+          isDarkSurface
+            ? 'border-white/10 bg-[#101216] text-canvas'
+            : 'border-line bg-canvas text-ink'
+        }`}
       >
-        {navItems.map((item) => {
+        {[...navItems, { id: 'contact', href: `/${locale}/contact`, label: messages.nav.contact }].map((item) => {
           const isActive = pathname?.startsWith(item.href);
           return (
             <Link
               key={item.id}
               href={item.href}
               aria-current={isActive ? 'page' : undefined}
-              className={`flex min-h-11 items-center justify-between rounded-lg px-3 text-sm font-medium transition-colors ${
+              className={`flex min-h-10 items-center justify-between px-3 text-sm font-medium transition-colors ${
                 isActive
-                  ? isScrolling ? 'bg-paper text-ink' : 'bg-graphite text-signal'
-                  : isScrolling ? 'text-muted hover:bg-paper hover:text-ink' : 'text-canvas/65 hover:bg-white/5 hover:text-canvas'
+                  ? isDarkSurface
+                    ? 'bg-white/10 text-signal'
+                    : 'bg-stone text-ink'
+                  : isDarkSurface
+                  ? 'text-canvas/70 hover:bg-white/5 hover:text-canvas'
+                  : 'text-muted hover:bg-stone/60 hover:text-ink'
               }`}
             >
               {item.label}
-              <span className="font-mono text-xs" aria-hidden="true">→</span>
+              <span className="font-mono text-xs opacity-50" aria-hidden="true">→</span>
             </Link>
           );
         })}
         <Link
           href={getOtherLocaleHref()}
           aria-label={`Switch language to ${locale === 'en' ? 'Vietnamese' : 'English'}`}
-          className={`flex min-h-11 items-center justify-between rounded-lg border px-3 text-sm font-semibold sm:col-span-2 ${isScrolling ? 'border-line bg-paper text-ink' : 'border-white/15 bg-white/5 text-canvas'}`}
+          className={`flex min-h-10 items-center justify-between border px-3 text-sm font-medium sm:col-span-2 ${
+            isDarkSurface
+              ? 'border-white/15 bg-white/5 text-canvas'
+              : 'border-line bg-paper text-ink'
+          }`}
         >
           <span>{locale === 'en' ? 'Tiếng Việt' : 'English'}</span>
-          <span aria-hidden="true">{locale === 'en' ? 'VI' : 'EN'}</span>
+          <span className="font-mono text-xs" aria-hidden="true">{locale === 'en' ? 'VI' : 'EN'}</span>
         </Link>
       </nav>
     </header>

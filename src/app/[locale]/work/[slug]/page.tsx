@@ -8,6 +8,7 @@ import { buildLocalizedMetadata } from '@/lib/seo';
 import { ArrowLeft, ExternalLink, Layers, ShieldCheck } from 'lucide-react';
 import { ProjectMedia } from '@/components/projects/ProjectMedia';
 import { DiagramViewer } from '@/components/projects/DiagramViewer';
+import { BrandSlash } from '@/components/brand/BrandMotionPrimitives';
 
 interface ProjectDetailPageProps {
   params: Promise<{ locale: string; slug: string }>;
@@ -32,7 +33,10 @@ export async function generateMetadata({ params }: ProjectDetailPageProps): Prom
   const project = getProjectBySlug(slug, locale);
 
   if (!project) {
-    return { title: locale === 'vi' ? 'Không tìm thấy dự án' : 'Project not found', robots: { index: false } };
+    return {
+      title: locale === 'vi' ? 'Không tìm thấy dự án' : 'Project not found',
+      robots: { index: false },
+    };
   }
 
   return buildLocalizedMetadata({
@@ -68,332 +72,293 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
   );
 
   return (
-    <article className="space-y-12 py-3 sm:space-y-16 sm:py-6">
-      {/* Back Button */}
-      <div>
-        <Link
-          href={`/${locale}/work`}
-          className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-muted hover:text-ink transition-colors"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>{locale === 'en' ? 'Back to All Projects' : 'Quay lại danh sách dự án'}</span>
-        </Link>
-      </div>
-
-      {/* Case Study Header */}
-      <header className="space-y-8 border-b border-line/60 pb-12">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="mono-label text-xs px-3 py-1 rounded bg-graphite text-signal font-bold">
-            {project.roles.primary} ROLE
-          </span>
-          {project.roles.secondary.map((sec) => (
-            <span key={sec} className="mono-label text-xs px-2.5 py-1 rounded border border-line text-muted">
-              {sec}
-            </span>
-          ))}
-          <span className="mono-label w-full text-xs text-muted sm:ml-auto sm:w-auto">
-            {project.yearStart} {project.yearEnd ? `– ${project.yearEnd}` : ''} • STAGE: {project.stage.toUpperCase()}
-          </span>
-        </div>
-
-        <h1 className="font-display text-3xl font-bold leading-tight tracking-tight text-ink sm:text-5xl md:text-6xl">
-          {project.localizedContent.title}
-        </h1>
-
-        <p className="max-w-4xl text-lg font-light leading-relaxed text-muted sm:text-xl">
-          {project.localizedContent.summary}
-        </p>
-
-        <ProjectMedia
-          asset={project.heroAsset}
-          projectTitle={project.localizedContent.title}
-          projectSlug={project.slug}
-          role={project.roles.primary}
-          locale={locale}
-          variant="hero"
+    <article>
+      {/* FULL-BLEED DARK EXECUTIVE CASE STUDY HERO */}
+      <header
+        data-slide-theme="dark"
+        className="relative w-full overflow-hidden bg-[#101216] text-canvas"
+      >
+        <img
+          src="/brand/03-truc-monogram-dark.svg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute right-8 top-10 hidden w-36 opacity-[0.05] lg:block"
         />
 
-        {/* Metadata Summary Box */}
-        <div className="grid grid-cols-1 gap-5 rounded-xl border border-line/60 bg-paper p-4 font-mono text-xs sm:p-6 md:grid-cols-3 md:gap-6">
-          <div className="space-y-1">
-            <span className="text-muted block text-[10px] uppercase">My Contribution</span>
-            <span className="text-ink font-sans text-sm block font-medium">
-              {project.localizedContent.contribution}
-            </span>
-          </div>
+        <div className="relative z-10 mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <Link
+              href={`/${locale}/work`}
+              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-canvas/65 transition-colors hover:text-signal-light"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>{locale === 'en' ? 'All Projects' : 'Danh sách dự án'}</span>
+            </Link>
 
-          <div className="space-y-1">
-            <span className="text-muted block text-[10px] uppercase">Tech Stack</span>
-            <div className="flex flex-wrap gap-1">
-              {project.technologies.map((t) => (
-                <span key={t} className="px-2 py-0.5 rounded bg-canvas border border-line/40 text-muted">
-                  #{t}
+            <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+              <span className="border border-signal/60 bg-signal/10 px-2.5 py-0.5 font-semibold text-signal-light">
+                {project.roles.primary}
+              </span>
+              {project.roles.secondary.map((sec) => (
+                <span key={sec} className="border border-white/15 px-2 py-0.5 text-canvas/70">
+                  {sec}
                 </span>
               ))}
+              <span className="pl-2 text-canvas/50">
+                {project.yearStart} {project.yearEnd ? `– ${project.yearEnd}` : ''} ·{' '}
+                {project.stage.toUpperCase()}
+              </span>
             </div>
           </div>
 
-          <div className="space-y-1">
-            <span className="text-muted block text-[10px] uppercase">Team & Artifacts</span>
-            <div className="text-ink text-sm font-sans">
-              {project.team.type === 'solo' ? 'Solo Lead' : `Team of ${project.team.size}`}
-            </div>
-            {project.links.map((link, i) => (
-              <a
-                key={i}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs text-ink hover:underline pt-1 font-mono"
-              >
-                {link.label[locale] || link.label.en}
-                <ExternalLink className="w-3 h-3 text-muted" />
-              </a>
-            ))}
+          <div className="space-y-3">
+            <h1 className="font-display text-2xl font-bold uppercase leading-[1.2] tracking-tight text-canvas sm:text-4xl">
+              {project.localizedContent.title}
+            </h1>
+            <p className="max-w-3xl text-sm leading-relaxed text-canvas/70 sm:text-base">
+              {project.localizedContent.summary}
+            </p>
           </div>
+
+          <ProjectMedia
+            asset={project.heroAsset}
+            projectTitle={project.localizedContent.title}
+            projectSlug={project.slug}
+            role={project.roles.primary}
+            locale={locale}
+            variant="hero"
+          />
+
+          {/* Executive Metrics Strip integrated cleanly at base of dark hero */}
+          {project.metrics.length > 0 && (
+            <div className="grid grid-cols-1 gap-6 border-t border-white/10 pt-7 sm:grid-cols-3">
+              {project.metrics.map((m, idx) => (
+                <div key={idx} className="space-y-1">
+                  <div className="font-display text-2xl font-bold text-canvas sm:text-3xl">
+                    {m.value}
+                  </div>
+                  <div className="font-mono text-[11px] uppercase tracking-wider text-signal">
+                    {m.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </header>
 
-      {/* Metrics Banner */}
-      {project.metrics.length > 0 && (
-        <section className="space-y-6 rounded-2xl bg-graphite p-5 text-canvas sm:p-8">
-          <div className="flex items-start justify-between gap-4 border-b border-canvas/20 pb-4">
-            <span className="mono-label text-xs text-signal">SYSTEM IMPACT & MEASURED METRICS</span>
-            <ShieldCheck className="w-5 h-5 text-signal" />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
-            {project.metrics.map((m, idx) => (
-              <div key={idx} className="space-y-1">
-                <div className="font-display font-bold text-3xl sm:text-4xl text-signal">
-                  {m.value}
-                </div>
-                <div className="text-xs font-mono text-canvas/80">
-                  {m.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* 2-Column Editorial Grid: Main Case Study Narrative + Sticky Sidebar */}
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 items-start">
-        {/* Left Column: Story Blocks & Architecture Diagram */}
-        <div className="lg:col-span-8 space-y-10 min-w-0">
-          {project.caseStudyLocalized.map((block, idx) => (
-            <section
-              key={block.id}
-              id={block.id}
-              className={`scroll-mt-24 space-y-4 rounded-2xl border p-5 sm:p-8 transition-all ${
-                block.type === 'decision'
-                  ? 'border-signal bg-paper/90 shadow-sm'
-                  : block.type === 'architecture'
-                  ? 'border-line/60 bg-canvas'
-                  : 'border-line/60 bg-paper'
-              }`}
-            >
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-graphite" />
-                <span className="mono-label text-xs text-muted uppercase">
-                  // 0{idx + 1}. {block.type.toUpperCase()}
-                </span>
-              </div>
-
-              <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
-                {block.heading}
-              </h2>
-
-              <p className="text-base text-muted leading-relaxed font-sans sm:text-lg">
-                {block.body}
+      {/* PURE WHITE EDITORIAL READING CANVAS */}
+      <div data-slide-theme="light" className="w-full bg-canvas text-ink">
+        <div className="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+          {/* Hairline Metadata Bar */}
+          <div className="grid grid-cols-1 border-y border-line md:grid-cols-3 md:divide-x md:divide-line">
+            <div className="space-y-1 py-5 md:pr-6">
+              <span className="mono-label text-signal-ink">{messages.work.contribution}</span>
+              <p className="text-sm font-medium leading-relaxed text-ink">
+                {project.localizedContent.contribution}
               </p>
+            </div>
 
-              {/* Architecture Diagram Blueprint Embedding */}
-              {block.type === 'architecture' && diagramAsset && (
-                <div className="pt-2">
+            <div className="space-y-2 border-t border-line py-5 md:border-t-0 md:px-6">
+              <span className="mono-label text-signal-ink">{messages.work.technologies}</span>
+              <div className="flex flex-wrap gap-1.5">
+                {project.technologies.map((t) => (
+                  <span key={t} className="border border-line bg-stone/50 px-2 py-0.5 font-mono text-[11px] text-ink">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-1 border-t border-line py-5 md:border-t-0 md:pl-6">
+              <span className="mono-label text-signal-ink">
+                {locale === 'vi' ? 'Quy mô đội ngũ' : 'Team Scope'}
+              </span>
+              <p className="text-sm font-medium text-ink">
+                {project.team.type === 'solo'
+                  ? locale === 'vi'
+                    ? 'Thực hiện độc lập'
+                    : 'Solo Lead'
+                  : locale === 'vi'
+                  ? `Nhóm ${project.team.size} thành viên`
+                  : `Team of ${project.team.size}`}
+              </p>
+            </div>
+          </div>
+
+          {/* 2-Column Editorial Narrative */}
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="min-w-0 space-y-10 lg:col-span-8">
+              {project.caseStudyLocalized.map((block, idx) => (
+                <section
+                  key={block.id}
+                  id={block.id}
+                  className={`scroll-mt-24 space-y-3.5 ${
+                    block.type === 'decision'
+                      ? 'border-l-2 border-signal bg-stone/60 p-6 sm:p-7'
+                      : 'border-b border-line pb-8 last:border-b-0'
+                  }`}
+                >
+                  <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+                    <span className="text-ink">0{idx + 1}</span>
+                    <BrandSlash className="h-3 w-2 text-signal" />
+                    <span className="text-signal-ink">{block.type}</span>
+                  </div>
+
+                  <h2 className="font-display text-xl font-bold text-ink sm:text-2xl">
+                    {block.heading}
+                  </h2>
+
+                  <p className="text-sm leading-[1.8] text-muted sm:text-[15px]">
+                    {block.body}
+                  </p>
+
+                  {block.type === 'architecture' && diagramAsset && (
+                    <div className="pt-2">
+                      <DiagramViewer
+                        asset={diagramAsset}
+                        locale={locale}
+                        projectTitle={project.localizedContent.title}
+                      />
+                    </div>
+                  )}
+                </section>
+              ))}
+
+              {!hasArchitectureBlock && diagramAsset && (
+                <section id="architecture-blueprint" className="scroll-mt-24 space-y-4">
+                  <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em]">
+                    <BrandSlash className="h-3 w-2 text-signal" />
+                    <span className="text-signal-ink">
+                      {locale === 'vi' ? 'Kiến trúc hệ thống' : 'System Blueprint'}
+                    </span>
+                  </div>
+                  <h2 className="font-display text-xl font-bold text-ink sm:text-2xl">
+                    {locale === 'vi'
+                      ? 'Sơ đồ Kiến trúc & Thiết kế Hệ thống'
+                      : 'System Architecture & Technical Blueprint'}
+                  </h2>
                   <DiagramViewer
                     asset={diagramAsset}
                     locale={locale}
                     projectTitle={project.localizedContent.title}
                   />
-                </div>
+                </section>
               )}
-            </section>
-          ))}
 
-          {/* Fallback Architecture Diagram Section if not attached to a block */}
-          {!hasArchitectureBlock && diagramAsset && (
-            <section id="architecture-blueprint" className="scroll-mt-24 space-y-4 rounded-2xl border border-line/60 bg-canvas p-5 sm:p-8">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-signal" />
-                <span className="mono-label text-xs text-muted uppercase">
-                  // ARCHITECTURE & SYSTEM BLUEPRINT
-                </span>
-              </div>
-              <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
-                {locale === 'vi' ? 'Sơ đồ Kiến trúc & Thiết kế Hệ thống' : 'System Architecture & Technical Blueprint'}
-              </h2>
-              <DiagramViewer
-                asset={diagramAsset}
-                locale={locale}
-                projectTitle={project.localizedContent.title}
-              />
-            </section>
-          )}
-
-          {/* Additional Project Artifacts & Gallery */}
-          {additionalAssets.length > 0 && (
-            <section className="space-y-6 pt-4">
-              <h2 className="font-display text-2xl font-bold text-ink">
-                {locale === 'vi' ? 'Tài liệu & Hình ảnh Minh họa' : 'Artifacts & Project Gallery'}
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {additionalAssets.map((asset) => (
-                  <ProjectMedia
-                    key={asset.id}
-                    asset={asset}
-                    projectTitle={project.localizedContent.title}
-                    projectSlug={project.slug}
-                    role={project.roles.primary}
-                    locale={locale}
-                  />
-                ))}
-              </div>
-            </section>
-          )}
-        </div>
-
-        {/* Right Column: Sticky Navigation & System Context Sidebar */}
-        <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
-          {/* Box 1: Table of Contents / Quick Jump */}
-          <div className="rounded-xl border border-line/60 bg-paper p-5 space-y-4 shadow-sm">
-            <div className="flex items-center justify-between border-b border-line/40 pb-2">
-              <span className="mono-label text-[11px] font-bold text-muted">
-                {locale === 'vi' ? 'MỤC LỤC TÌNH HUỐNG' : 'CASE STUDY CONTENTS'}
-              </span>
-              <span className="h-1.5 w-1.5 rounded-full bg-signal" />
-            </div>
-            <nav className="space-y-1 font-mono text-xs">
-              {project.caseStudyLocalized.map((block, idx) => (
-                <a
-                  key={block.id}
-                  href={`#${block.id}`}
-                  className="group flex items-center justify-between py-1.5 px-2 rounded-lg text-muted hover:bg-canvas hover:text-ink transition-colors"
-                >
-                  <span className="truncate pr-2">
-                    0{idx + 1}. {block.heading}
-                  </span>
-                  <span className="text-[10px] text-muted/60 uppercase group-hover:text-signal transition-colors shrink-0">
-                    {block.type}
-                  </span>
-                </a>
-              ))}
-              {diagramAsset && (
-                <a
-                  href={hasArchitectureBlock ? '#architecture' : '#architecture-blueprint'}
-                  className="group flex items-center justify-between py-1.5 px-2 rounded-lg text-signal font-semibold bg-signal/10 hover:bg-signal/15 transition-colors mt-2"
-                >
-                  <span className="flex items-center gap-1.5">
-                    <Layers className="h-3 w-3" />
-                    <span>{locale === 'vi' ? 'Xem sơ đồ kiến trúc' : 'View Blueprint Diagram'}</span>
-                  </span>
-                  <span className="text-[10px] font-mono">↓</span>
-                </a>
+              {additionalAssets.length > 0 && (
+                <section className="space-y-5 pt-2">
+                  <h2 className="font-display text-xl font-bold text-ink">
+                    {locale === 'vi' ? 'Tài liệu & Hình ảnh Minh họa' : 'Artifacts & Gallery'}
+                  </h2>
+                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                    {additionalAssets.map((asset) => (
+                      <ProjectMedia
+                        key={asset.id}
+                        asset={asset}
+                        projectTitle={project.localizedContent.title}
+                        projectSlug={project.slug}
+                        role={project.roles.primary}
+                        locale={locale}
+                        compact
+                      />
+                    ))}
+                  </div>
+                </section>
               )}
-            </nav>
-          </div>
-
-          {/* Box 2: System Spec & Project Parameters */}
-          <div className="rounded-xl border border-line/60 bg-paper p-5 space-y-4 shadow-sm font-mono text-xs">
-            <div className="border-b border-line/40 pb-2">
-              <span className="mono-label text-[11px] font-bold text-muted">
-                {locale === 'vi' ? 'THÔNG SỐ HỆ THỐNG' : 'SYSTEM PARAMETERS'}
-              </span>
             </div>
 
-            <div className="space-y-3">
-              <div>
-                <span className="text-muted block text-[10px] uppercase">Primary Role</span>
-                <span className="font-sans font-semibold text-ink text-sm">
-                  {project.roles.primary} ({project.roles.secondary.join(', ')})
+            {/* Sharp Hairline Sticky Sidebar */}
+            <aside className="space-y-6 lg:sticky lg:top-24 lg:col-span-4">
+              <div className="space-y-3 border border-line bg-stone/40 p-5">
+                <span className="mono-label block text-signal-ink">
+                  {locale === 'vi' ? 'Mục lục' : 'Contents'}
                 </span>
-              </div>
-
-              <div>
-                <span className="text-muted block text-[10px] uppercase">Stage & Lifecycle</span>
-                <span className="text-ink font-semibold">
-                  {project.stage.toUpperCase()} ({project.yearStart} {project.yearEnd ? `– ${project.yearEnd}` : ''})
-                </span>
-              </div>
-
-              <div>
-                <span className="text-muted block text-[10px] uppercase">Domain Scope</span>
-                <div className="flex flex-wrap gap-1 pt-1 font-sans">
-                  {project.domains.map((d) => (
-                    <span key={d} className="rounded bg-canvas px-2 py-0.5 text-[11px] border border-line/50 text-muted">
-                      {d}
-                    </span>
+                <nav className="space-y-1">
+                  {project.caseStudyLocalized.map((block, idx) => (
+                    <a
+                      key={block.id}
+                      href={`#${block.id}`}
+                      className="flex items-baseline gap-2.5 px-2 py-1.5 text-muted transition-colors hover:bg-paper hover:text-ink"
+                    >
+                      <span className="font-mono text-[11px] text-signal-ink">0{idx + 1}</span>
+                      <span className="truncate text-xs font-medium">{block.heading}</span>
+                    </a>
                   ))}
-                </div>
+                  {diagramAsset && (
+                    <a
+                      href={hasArchitectureBlock ? '#architecture' : '#architecture-blueprint'}
+                      className="mt-2 flex items-center gap-2 border border-line bg-paper px-3 py-2 text-xs font-semibold text-ink transition-colors hover:border-ink"
+                    >
+                      <Layers className="h-3.5 w-3.5 text-signal-ink" />
+                      <span>{locale === 'vi' ? 'Sơ đồ kiến trúc' : 'System Blueprint'}</span>
+                    </a>
+                  )}
+                </nav>
               </div>
 
-              <div>
-                <span className="text-muted block text-[10px] uppercase">Core Capabilities</span>
-                <div className="flex flex-wrap gap-1 pt-1 font-sans">
+              <div className="space-y-3 border border-line bg-paper p-5">
+                <span className="mono-label block text-muted">{messages.work.capabilities}</span>
+                <div className="flex flex-wrap gap-1.5">
                   {project.capabilities.map((c) => (
-                    <span key={c} className="rounded bg-graphite text-canvas px-2 py-0.5 text-[11px]">
+                    <span key={c} className="bg-stone/70 px-2.5 py-1 text-xs font-medium text-ink">
                       {c}
                     </span>
                   ))}
                 </div>
               </div>
-            </div>
-          </div>
 
-          {/* Box 3: Live Verification & Links */}
-          {project.links.length > 0 && (
-            <div className="rounded-xl border border-line/60 bg-paper p-5 space-y-3 shadow-sm">
-              <div className="border-b border-line/40 pb-2">
-                <span className="mono-label text-[11px] font-bold text-muted">
-                  {locale === 'vi' ? 'TRUY CẬP TRỰC TIẾP' : 'LIVE VERIFICATION'}
-                </span>
-              </div>
-              <div className="space-y-2">
-                {project.links.map((link, i) => (
-                  <a
-                    key={i}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-lg border border-line px-3 py-2 text-xs font-mono font-medium text-ink hover:border-signal hover:bg-canvas transition-colors"
-                  >
-                    <span>{link.label[locale] || link.label.en}</span>
-                    <ExternalLink className="h-3.5 w-3.5 text-signal" />
-                  </a>
-                ))}
-              </div>
-            </div>
-          )}
-        </aside>
+              {project.links.length > 0 && (
+                <div className="space-y-2.5 border border-line bg-paper p-5">
+                  <span className="mono-label flex items-center gap-1.5 text-muted">
+                    <ShieldCheck className="h-3.5 w-3.5 text-signal-ink" />
+                    <span>{locale === 'vi' ? 'Liên kết trực tiếp' : 'Live Verification'}</span>
+                  </span>
+                  <div className="space-y-2">
+                    {project.links.map((link, i) => (
+                      <a
+                        key={i}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-between border border-line px-3 py-2 font-mono text-xs font-semibold text-ink transition-colors hover:border-ink hover:bg-stone/40"
+                      >
+                        <span>{link.label[locale] || link.label.en}</span>
+                        <ExternalLink className="h-3.5 w-3.5 text-signal-ink" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </aside>
+          </div>
+        </div>
       </div>
 
-      {/* Next Case Study Navigation */}
-      <footer className="flex flex-col items-start gap-6 border-t border-line/60 pt-10 sm:flex-row sm:items-center sm:justify-between sm:pt-12">
-        <div className="min-w-0">
-          <span className="mono-label text-xs text-muted block">Up Next</span>
+      {/* FULL-BLEED DARK CLOSING NEXT PROJECT BAND */}
+      <footer
+        data-slide-theme="dark"
+        className="w-full border-t border-white/10 bg-[#101216] text-canvas"
+      >
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-12 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+          <div className="min-w-0 space-y-1.5">
+            <span className="mono-label block text-signal">
+              {locale === 'vi' ? 'Dự án tiếp theo' : 'Up Next'}
+            </span>
+            <Link
+              href={`/${locale}/work/${nextProject.slug}`}
+              className="font-display text-xl font-bold uppercase text-canvas transition-colors hover:text-signal-light sm:text-2xl"
+            >
+              {nextProject.localized[locale]?.title || nextProject.localized.en.title} →
+            </Link>
+          </div>
           <Link
-            href={`/${locale}/work/${nextProject.slug}`}
-            className="font-display text-xl font-bold text-ink hover:underline sm:text-2xl"
+            href={`/${locale}/work`}
+            className="inline-flex h-11 shrink-0 items-center border border-white/30 px-6 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-canvas transition-colors hover:border-signal hover:bg-signal hover:text-ink"
           >
-            {nextProject.localized[locale]?.title || nextProject.localized.en.title} →
+            {locale === 'vi' ? 'Tất cả dự án' : 'All Projects'}
           </Link>
         </div>
-        <Link
-          href={`/${locale}/work`}
-          className="flex min-h-11 items-center rounded border border-line px-4 py-2 text-xs font-mono font-semibold hover:border-ink"
-        >
-          View All Projects
-        </Link>
       </footer>
     </article>
   );

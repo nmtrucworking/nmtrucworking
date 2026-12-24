@@ -6,16 +6,14 @@ import { Locale, loadJourneyItems, loadMessages } from '@/content/load';
 import { getJourneyItemBySlug, getJourneyItems } from '@/content/selectors';
 import { buildLocalizedMetadata } from '@/lib/seo';
 import { MediaGallery, MediaItemFrame } from '@/components/media/MediaGallery';
+import { BrandSlash } from '@/components/brand/BrandMotionPrimitives';
 import {
   ArrowLeft,
   ArrowUpRight,
   Calendar,
   CheckCircle2,
   ExternalLink,
-  FolderGit2,
-  Award,
   ShieldCheck,
-  Users,
 } from 'lucide-react';
 
 interface ActivityDetailPageProps {
@@ -74,325 +72,265 @@ export default async function ActivityDetailPage({ params }: ActivityDetailPageP
   const nextItem = allItems[(currentIdx + 1) % allItems.length];
 
   return (
-    <article className="space-y-8 py-2 sm:space-y-12 sm:py-4">
-      {/* Back Link */}
-      <div>
-        <Link
-          href={`/${locale}/journey`}
-          className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-muted transition-colors hover:text-ink"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          <span>{messages.journey.backToJourney}</span>
-        </Link>
-      </div>
-
-      {/* Activity Header & Cover Image */}
-      <header className="space-y-5 border-b border-line/60 pb-8">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded bg-ink px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-canvas">
-            {messages.journey.categories[item.category]}
-          </span>
-          <span className="rounded border border-line bg-paper px-2 py-0.5 font-mono text-[10px] text-ink">
-            {messages.rolesAffiliations.roleTypes[item.roleType]}
-          </span>
-          <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted sm:ml-auto">
-            <Calendar className="h-3.5 w-3.5 text-muted" />
-            <span>{item.dateDisplayText}</span>
-          </span>
-        </div>
-
-        <div className="space-y-2">
-          <h1 className="font-display text-2xl font-bold leading-snug tracking-tight text-ink sm:text-3xl">
-            {item.titleText}
-          </h1>
-          <p className="font-mono text-xs font-medium text-muted">
-            <strong className="text-ink">{item.roleText}</strong> · {item.organizationText}
-          </p>
-        </div>
-
-        <p className="max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
-          {item.summaryText}
-        </p>
-
-        {/* Cover Image */}
-        <MediaItemFrame
-          asset={item.coverAsset}
-          locale={locale}
-          fallbackTitle={item.titleText}
+    <article>
+      {/* FULL-BLEED DARK EXECUTIVE ACTIVITY HEADER */}
+      <header
+        data-slide-theme="dark"
+        className="relative w-full overflow-hidden bg-[#101216] text-canvas"
+      >
+        <img
+          src="/brand/03-truc-monogram-dark.svg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute right-8 top-10 hidden w-32 opacity-[0.05] lg:block"
         />
+
+        <div className="relative z-10 mx-auto max-w-6xl space-y-6 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <Link
+              href={`/${locale}/journey`}
+              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-canvas/65 transition-colors hover:text-signal-light"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>{messages.journey.backToJourney}</span>
+            </Link>
+
+            <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+              <span className="border border-signal/60 bg-signal/10 px-2.5 py-0.5 font-semibold text-signal-light">
+                {messages.journey.categories[item.category]}
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-canvas/60">
+                <Calendar className="h-3.5 w-3.5" />
+                <span>{item.dateDisplayText}</span>
+              </span>
+            </div>
+          </div>
+
+          <div className="space-y-2.5">
+            <h1 className="font-display text-2xl font-bold uppercase leading-[1.2] tracking-tight text-canvas sm:text-4xl">
+              {item.titleText}
+            </h1>
+            <p className="text-sm font-medium text-signal-light">
+              {item.roleText} · <span className="text-canvas/70">{item.organizationText}</span>
+            </p>
+            <p className="max-w-3xl pt-1 text-sm leading-relaxed text-canvas/70 sm:text-base">
+              {item.summaryText}
+            </p>
+          </div>
+
+          {item.verifiedMetricsLocalized.length > 0 && (
+            <div className="grid grid-cols-1 gap-6 border-t border-white/10 pt-6 sm:grid-cols-3">
+              {item.verifiedMetricsLocalized.map((m, idx) => (
+                <div key={idx} className="space-y-0.5">
+                  <div className="font-display text-2xl font-bold text-canvas">
+                    {m.value}
+                  </div>
+                  <div className="font-mono text-[11px] uppercase tracking-wider text-signal">
+                    {m.labelText}
+                  </div>
+                  <div className="text-xs text-canvas/50">{m.sourceNoteText}</div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </header>
 
-      {/* Source-Verified Metrics Banner (only rendered when verified metrics exist) */}
-      {item.verifiedMetricsLocalized.length > 0 && (
-        <section className="space-y-4 rounded-xl bg-graphite p-4 text-canvas sm:p-6">
-          <div className="flex items-center justify-between border-b border-canvas/15 pb-2.5">
-            <span className="mono-label text-[10px] text-canvas/70">
-              // {messages.journey.metricsHeading}
-            </span>
-            <ShieldCheck className="h-4 w-4 text-signal" />
-          </div>
+      {/* PURE WHITE EDITORIAL NARRATIVE */}
+      <div data-slide-theme="light" className="w-full bg-canvas text-ink">
+        <div className="mx-auto max-w-6xl space-y-10 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+          <MediaItemFrame
+            asset={item.coverAsset}
+            locale={locale}
+            fallbackTitle={item.titleText}
+          />
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {item.verifiedMetricsLocalized.map((m, idx) => (
-              <div key={idx} className="space-y-0.5">
-                <div className="font-display text-xl font-bold text-canvas sm:text-2xl">
-                  {m.value}
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="min-w-0 space-y-10 lg:col-span-8">
+              <section className="space-y-3 border-b border-line pb-8">
+                <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal-ink">
+                  <span>01</span>
+                  <BrandSlash className="h-3 w-2 text-signal" />
+                  <span>{messages.journey.overviewHeading}</span>
+                </span>
+                <p className="text-sm leading-[1.8] text-muted sm:text-[15px]">{item.overviewText}</p>
+              </section>
+
+              <section className="space-y-3 border-b border-line pb-8">
+                <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal-ink">
+                  <span>02</span>
+                  <BrandSlash className="h-3 w-2 text-signal" />
+                  <span>{messages.journey.personalRoleHeading}</span>
+                </span>
+                <h2 className="font-display text-xl font-bold text-ink">{item.roleText}</h2>
+                <p className="text-sm leading-[1.8] text-ink sm:text-[15px]">
+                  {item.personalRoleDetailText}
+                </p>
+              </section>
+
+              {item.executedWorkLocalized.length > 0 && (
+                <section className="space-y-4 border-b border-line pb-8">
+                  <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal-ink">
+                    <span>03</span>
+                    <BrandSlash className="h-3 w-2 text-signal" />
+                    <span>{messages.journey.executedWorkHeading}</span>
+                  </span>
+                  <ul className="space-y-2.5">
+                    {item.executedWorkLocalized.map((work, idx) => (
+                      <li key={idx} className="flex items-start gap-3 text-sm leading-relaxed text-ink">
+                        <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-signal-ink" />
+                        <span>{work}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
+              {item.outcomesAndImpactLocalized.length > 0 && (
+                <section className="space-y-4 border-b border-line pb-8">
+                  <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal-ink">
+                    <span>04</span>
+                    <BrandSlash className="h-3 w-2 text-signal" />
+                    <span>{messages.journey.outcomesHeading}</span>
+                  </span>
+                  <ul className="space-y-2.5">
+                    {item.outcomesAndImpactLocalized.map((outcome, idx) => (
+                      <li key={idx} className="flex items-start gap-3 text-sm leading-relaxed text-ink">
+                        <ShieldCheck className="mt-1 h-4 w-4 shrink-0 text-signal-ink" />
+                        <span>{outcome}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
+              {item.galleryAssets.length > 0 && (
+                <section className="space-y-4">
+                  <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal-ink">
+                    <span>05</span>
+                    <BrandSlash className="h-3 w-2 text-signal" />
+                    <span>{messages.journey.galleryHeading}</span>
+                  </span>
+                  <MediaGallery
+                    assets={item.galleryAssets}
+                    locale={locale}
+                    title={item.titleText}
+                    mode={item.galleryAssets.length > 1 ? 'carousel' : 'grid'}
+                  />
+                </section>
+              )}
+            </div>
+
+            <aside className="space-y-5 lg:sticky lg:top-24 lg:col-span-4">
+              {item.relatedRolesLocalized.length > 0 && (
+                <div className="space-y-3 border border-line bg-stone/40 p-5">
+                  <span className="mono-label block text-signal-ink">
+                    {messages.journey.relatedRolesHeading}
+                  </span>
+                  <div className="space-y-2">
+                    {item.relatedRolesLocalized.map((role) => (
+                      <Link
+                        key={role.id}
+                        href={`/${locale}/journey#roles`}
+                        className="block border border-line bg-paper p-3 transition-colors hover:border-ink"
+                      >
+                        <div className="font-display text-sm font-bold text-ink">{role.titleText}</div>
+                        <div className="text-xs text-muted">{role.organizationText}</div>
+                      </Link>
+                    ))}
+                  </div>
                 </div>
-                <div className="font-mono text-xs font-semibold text-canvas/90">
-                  {m.labelText}
+              )}
+
+              {item.relatedProjectsLocalized.length > 0 && (
+                <div className="space-y-3 border border-line bg-paper p-5">
+                  <span className="mono-label block text-muted">
+                    {messages.journey.relatedProjectsHeading}
+                  </span>
+                  <div className="space-y-2">
+                    {item.relatedProjectsLocalized.map((proj) => (
+                      <Link
+                        key={proj.id}
+                        href={`/${locale}/work/${proj.slug}`}
+                        className="group flex items-center justify-between gap-2.5 border border-line p-3 transition-colors hover:border-ink"
+                      >
+                        <div className="min-w-0">
+                          <div className="truncate font-display text-sm font-bold text-ink">
+                            {proj.title}
+                          </div>
+                          <span className="font-mono text-xs text-muted">
+                            {proj.primaryRole} · {proj.stage}
+                          </span>
+                        </div>
+                        <ArrowUpRight className="h-4 w-4 shrink-0 text-signal-ink" />
+                      </Link>
+                    ))}
+                  </div>
                 </div>
-                <div className="text-[11px] text-canvas/55">{m.sourceNoteText}</div>
-              </div>
-            ))}
+              )}
+
+              {item.evidenceLinksLocalized.length > 0 && (
+                <div className="space-y-2.5 border border-line bg-paper p-5">
+                  <span className="mono-label block text-muted">
+                    {messages.journey.evidenceLinksHeading}
+                  </span>
+                  <div className="space-y-2">
+                    {item.evidenceLinksLocalized.map((link, i) =>
+                      link.url.startsWith('/') ? (
+                        <Link
+                          key={i}
+                          href={`/${locale}${link.url}`}
+                          className="flex items-center justify-between border border-line px-3 py-2 font-mono text-xs font-semibold text-ink hover:border-ink"
+                        >
+                          <span>{link.labelText}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5 text-signal-ink" />
+                        </Link>
+                      ) : (
+                        <a
+                          key={i}
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center justify-between border border-line px-3 py-2 font-mono text-xs font-semibold text-ink hover:border-ink"
+                        >
+                          <span>{link.labelText}</span>
+                          <ExternalLink className="h-3.5 w-3.5 text-signal-ink" />
+                        </a>
+                      )
+                    )}
+                  </div>
+                </div>
+              )}
+            </aside>
           </div>
-        </section>
-      )}
-
-      {/* 2-Column Editorial Detail Layout */}
-      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-        {/* Main Content Column */}
-        <div className="min-w-0 space-y-6 lg:col-span-8">
-          {/* 01. Overview */}
-          <section className="space-y-2.5 rounded-xl border border-line/60 bg-paper p-4 sm:p-6">
-            <span className="mono-label text-[10px] text-muted">
-              // 01. {messages.journey.overviewHeading}
-            </span>
-            <h2 className="font-display text-lg font-bold text-ink sm:text-xl">
-              {messages.journey.overviewHeading}
-            </h2>
-            <p className="text-xs leading-relaxed text-muted sm:text-sm">
-              {item.overviewText}
-            </p>
-          </section>
-
-          {/* 02. Personal Role */}
-          <section className="space-y-2.5 rounded-xl border border-line bg-paper p-4 shadow-sm sm:p-6">
-            <span className="mono-label text-[10px] text-muted">
-              // 02. {messages.journey.personalRoleHeading}
-            </span>
-            <h2 className="font-display text-lg font-bold text-ink sm:text-xl">
-              {item.roleText}
-            </h2>
-            <p className="text-xs leading-relaxed text-ink sm:text-sm">
-              {item.personalRoleDetailText}
-            </p>
-          </section>
-
-          {/* 03. Executed Work */}
-          {item.executedWorkLocalized.length > 0 && (
-            <section className="space-y-3 rounded-xl border border-line/60 bg-paper p-4 sm:p-6">
-              <span className="mono-label text-[10px] text-muted">
-                // 03. {messages.journey.executedWorkHeading}
-              </span>
-              <h2 className="font-display text-lg font-bold text-ink sm:text-xl">
-                {messages.journey.executedWorkHeading}
-              </h2>
-              <ul className="space-y-2">
-                {item.executedWorkLocalized.map((work, idx) => (
-                  <li
-                    key={idx}
-                    className="flex items-start gap-2.5 rounded-lg border border-line/60 bg-canvas/60 p-3 text-xs leading-relaxed text-ink sm:text-sm"
-                  >
-                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted" />
-                    <span>{work}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          {/* 04. Verified Outcomes & Impact */}
-          {item.outcomesAndImpactLocalized.length > 0 && (
-            <section className="space-y-3 rounded-xl border border-line/60 bg-paper p-4 sm:p-6">
-              <span className="mono-label text-[10px] text-muted">
-                // 04. {messages.journey.outcomesHeading}
-              </span>
-              <h2 className="font-display text-lg font-bold text-ink sm:text-xl">
-                {messages.journey.outcomesHeading}
-              </h2>
-              <ul className="space-y-2">
-                {item.outcomesAndImpactLocalized.map((outcome, idx) => (
-                  <li
-                    key={idx}
-                    className="flex items-start gap-2.5 rounded-lg border border-line/60 bg-canvas/60 p-3 text-xs leading-relaxed text-ink sm:text-sm"
-                  >
-                    <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted" />
-                    <span>{outcome}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          {/* 05. Image Gallery */}
-          {item.galleryAssets.length > 0 && (
-            <section className="space-y-3">
-              <span className="mono-label text-[10px] text-muted">
-                // 05. {messages.journey.galleryHeading}
-              </span>
-              <h2 className="font-display text-lg font-bold text-ink sm:text-xl">
-                {messages.journey.galleryHeading}
-              </h2>
-              <MediaGallery
-                assets={item.galleryAssets}
-                locale={locale}
-                title={item.titleText}
-                mode={item.galleryAssets.length > 1 ? 'carousel' : 'grid'}
-              />
-            </section>
-          )}
         </div>
-
-        {/* Right Sidebar: Related Roles, Projects, Awards & Evidence Links */}
-        <aside className="space-y-4 lg:sticky lg:top-24 lg:col-span-4">
-          {/* Related Roles */}
-          {item.relatedRolesLocalized.length > 0 && (
-            <div className="space-y-2.5 rounded-xl border border-line/60 bg-paper p-4 shadow-sm">
-              <div className="flex items-center justify-between border-b border-line/40 pb-2">
-                <span className="mono-label text-[10px] font-bold text-muted">
-                  {messages.journey.relatedRolesHeading}
-                </span>
-                <Users className="h-3.5 w-3.5 text-muted" />
-              </div>
-              <div className="space-y-2">
-                {item.relatedRolesLocalized.map((role) => (
-                  <Link
-                    key={role.id}
-                    href={`/${locale}/journey#roles`}
-                    className="block rounded-lg border border-line/70 bg-canvas p-2.5 transition-colors hover:border-ink/40"
-                  >
-                    <span className="mono-label block text-[10px] font-bold text-muted">
-                      {role.organizationShort}
-                    </span>
-                    <div className="font-display text-xs font-bold text-ink">
-                      {role.titleText}
-                    </div>
-                    <div className="text-[11px] text-muted">{role.organizationText}</div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Related Projects */}
-          {item.relatedProjectsLocalized.length > 0 && (
-            <div className="space-y-2.5 rounded-xl border border-line/60 bg-paper p-4 shadow-sm">
-              <div className="flex items-center justify-between border-b border-line/40 pb-2">
-                <span className="mono-label text-[10px] font-bold text-muted">
-                  {messages.journey.relatedProjectsHeading}
-                </span>
-                <FolderGit2 className="h-3.5 w-3.5 text-muted" />
-              </div>
-              <div className="space-y-2">
-                {item.relatedProjectsLocalized.map((proj) => (
-                  <Link
-                    key={proj.id}
-                    href={`/${locale}/work/${proj.slug}`}
-                    className="group flex items-center justify-between gap-2.5 rounded-lg border border-line/70 bg-canvas p-2.5 transition-colors hover:border-ink/40"
-                  >
-                    <div className="min-w-0">
-                      <div className="truncate font-display text-xs font-bold text-ink">
-                        {proj.title}
-                      </div>
-                      <span className="font-mono text-[10px] uppercase text-muted">
-                        {proj.primaryRole} · {proj.stage}
-                      </span>
-                    </div>
-                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-muted group-hover:text-ink" />
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Related Awards / Recognitions */}
-          {item.relatedAwardsLocalized.length > 0 && (
-            <div className="space-y-2.5 rounded-xl border border-line/60 bg-paper p-4 shadow-sm">
-              <div className="flex items-center justify-between border-b border-line/40 pb-2">
-                <span className="mono-label text-[10px] font-bold text-muted">
-                  {messages.journey.relatedAwardsHeading}
-                </span>
-                <Award className="h-3.5 w-3.5 text-muted" />
-              </div>
-              <div className="space-y-2">
-                {item.relatedAwardsLocalized.map((aw) => (
-                  <Link
-                    key={aw.id}
-                    href={`/${locale}/journey#awards`}
-                    className="block rounded-lg border border-line/70 bg-canvas p-2.5 transition-colors hover:border-ink/40"
-                  >
-                    <span className="font-mono text-[10px] font-bold uppercase text-muted">
-                      {messages.awards.types[aw.awardType]} · {aw.awardDate}
-                    </span>
-                    <div className="font-display text-xs font-bold text-ink">
-                      {aw.titleText}
-                    </div>
-                    <div className="text-[11px] text-muted">{aw.organizerText}</div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Evidence & Reference Links */}
-          {item.evidenceLinksLocalized.length > 0 && (
-            <div className="space-y-2.5 rounded-xl border border-line/60 bg-paper p-4 shadow-sm">
-              <div className="border-b border-line/40 pb-2">
-                <span className="mono-label text-[10px] font-bold text-muted">
-                  {messages.journey.evidenceLinksHeading}
-                </span>
-              </div>
-              <div className="space-y-1.5">
-                {item.evidenceLinksLocalized.map((link, i) =>
-                  link.url.startsWith('/') ? (
-                    <Link
-                      key={i}
-                      href={`/${locale}${link.url}`}
-                      className="flex items-center justify-between rounded-lg border border-line px-2.5 py-1.5 font-mono text-[11px] font-medium text-ink hover:border-ink/40 hover:bg-canvas"
-                    >
-                      <span>{link.labelText}</span>
-                      <ArrowUpRight className="h-3 w-3 text-muted" />
-                    </Link>
-                  ) : (
-                    <a
-                      key={i}
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-between rounded-lg border border-line px-2.5 py-1.5 font-mono text-[11px] font-medium text-ink hover:border-ink/40 hover:bg-canvas"
-                    >
-                      <span>{link.labelText}</span>
-                      <ExternalLink className="h-3 w-3 text-muted" />
-                    </a>
-                  )
-                )}
-              </div>
-            </div>
-          )}
-        </aside>
       </div>
 
-      {/* Next Milestone Footer */}
+      {/* DARK CLOSING NEXT MILESTONE */}
       {nextItem && nextItem.slug !== item.slug && (
-        <footer className="flex flex-col items-start justify-between gap-4 border-t border-line/60 pt-8 sm:flex-row sm:items-center">
-          <div>
-            <span className="mono-label block text-[10px] text-muted">
-              {locale === 'vi' ? 'Hoạt động tiếp theo' : 'Next Journey Milestone'}
-            </span>
+        <footer
+          data-slide-theme="dark"
+          className="w-full border-t border-white/10 bg-[#101216] text-canvas"
+        >
+          <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-12 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+            <div className="space-y-1.5">
+              <span className="mono-label block text-signal">
+                {locale === 'vi' ? 'Hoạt động tiếp theo' : 'Next Milestone'}
+              </span>
+              <Link
+                href={`/${locale}/journey/${nextItem.slug}`}
+                className="font-display text-lg font-bold uppercase text-canvas transition-colors hover:text-signal-light sm:text-xl"
+              >
+                {nextItem.titleText} →
+              </Link>
+            </div>
             <Link
-              href={`/${locale}/journey/${nextItem.slug}`}
-              className="font-display text-base font-bold text-ink hover:underline sm:text-lg"
+              href={`/${locale}/journey`}
+              className="inline-flex h-11 shrink-0 items-center border border-white/30 px-6 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-canvas transition-colors hover:border-signal hover:bg-signal hover:text-ink"
             >
-              {nextItem.titleText} →
+              {messages.journey.backToJourney}
             </Link>
           </div>
-
-          <Link
-            href={`/${locale}/journey`}
-            className="inline-flex min-h-9 items-center rounded-lg border border-line px-3.5 py-1.5 font-mono text-xs font-semibold text-ink hover:border-ink"
-          >
-            {messages.journey.backToJourney}
-          </Link>
         </footer>
       )}
     </article>

@@ -4,7 +4,9 @@ import Link from 'next/link';
 import { Locale, loadMessages } from '@/content/load';
 import { getProfile } from '@/content/selectors';
 import { buildLocalizedMetadata } from '@/lib/seo';
-import { ArrowRight, Award, Compass, Database, Layers, LineChart, Shield } from 'lucide-react';
+import { BrandPageBanner } from '@/components/brand/BrandPageBanner';
+import { BrandChapter, BrandReveal, BrandSlash } from '@/components/brand/BrandMotionPrimitives';
+import { ArrowRight, ArrowUpRight, Database, Layers, LineChart } from 'lucide-react';
 
 interface AboutPageProps {
   params: Promise<{ locale: string }>;
@@ -32,242 +34,230 @@ export default async function AboutPage({ params }: AboutPageProps) {
   const profile = getProfile(locale);
 
   return (
-    <div className="space-y-10 py-2 sm:space-y-14 sm:py-4">
-      {/* Title */}
-      <div className="space-y-2.5 border-b border-line/60 pb-6">
-        <span className="mono-label text-[11px] text-muted">About & Background</span>
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight">
-          {messages.about.title}
-        </h1>
-        <p className="max-w-3xl text-sm font-normal leading-relaxed text-muted sm:text-base">
-          {messages.about.subtitle}
-        </p>
-      </div>
+    <div>
+      {/* FULL-BLEED DARK EXECUTIVE BANNER */}
+      <BrandPageBanner
+        index="03"
+        eyebrow={locale === 'vi' ? 'Giới thiệu' : 'About'}
+        serifBridge={
+          locale === 'vi' ? 'Tư duy hệ thống & kỷ luật dữ liệu' : 'Systems thinking & data discipline'
+        }
+        title={messages.about.title}
+        subtitle={messages.about.subtitle}
+      />
 
-      {/* 01 // Positioning & Philosophy */}
-      <section className="grid grid-cols-1 items-start gap-5 md:grid-cols-12 md:gap-8">
-        <div className="md:col-span-4 space-y-1.5">
-          <span className="mono-label text-[11px] text-muted">01 // PHILOSOPHY</span>
-          <h2 className="font-display text-xl font-bold text-ink">
-            {messages.about.positioningHeading}
-          </h2>
-        </div>
-
-        <div className="space-y-4 rounded-xl border border-line/60 bg-paper p-5 sm:p-6 md:col-span-8">
-          <p className="text-base text-ink font-serif leading-relaxed italic">
-            &ldquo;{profile.positioningText}&rdquo;
-          </p>
-          <div className="space-y-3 text-muted text-xs sm:text-sm leading-relaxed font-sans">
-            <p>
-              {locale === 'en'
-                ? 'Modern organizations produce vast amounts of data, yet struggle with architectural fragmentation and ambiguous business requirements. My approach bridges the gap between software design, data modeling, and business execution.'
-                : 'Các tổ chức hiện đại tạo ra khối lượng dữ liệu khổng lồ nhưng thường gặp khó khăn với sự phân mảnh kiến trúc và yêu cầu nghiệp vụ chưa rõ ràng. Phương pháp của tôi là cầu nối giữa thiết kế phần mềm, mô hình hóa dữ liệu và thực thi sản phẩm.'}
-            </p>
-            <p>
-              {locale === 'en'
-                ? 'As an Information Systems student at Nguyen Tat Thanh University with hands-on project leadership (NIIC Platform Technical Lead, Calmora Team Lead), I focus on verifiable deliverables: formal requirements specifications, clean domain models, and working digital products.'
-                : 'Là sinh viên ngành Hệ thống Thông tin tại Trường ĐH Nguyễn Tất Thành với kinh nghiệm dẫn dắt kỹ thuật thực tế (Technical Lead dự án NIIC Platform, Trưởng nhóm Calmora), tôi luôn tập trung vào minh chứng thực chất: đặc tả yêu cầu chuẩn mực, mô hình domain rõ ràng và sản phẩm số hoạt động ổn định.'}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 02 // Target Roles Breakdown */}
-      <section className="space-y-5">
-        <div className="border-b border-line/60 pb-3">
-          <span className="mono-label text-[11px] text-muted">02 // CAPABILITIES MATRIX</span>
-          <h2 className="font-display text-xl font-bold text-ink sm:text-2xl">
-            {messages.about.capabilitiesHeading}
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-4 sm:p-5 rounded-xl border border-line/60 bg-paper space-y-2">
-            <div className="flex items-start justify-between gap-3">
-              <span className="mono-label min-w-0 text-[11px] font-bold text-ink">BUSINESS ANALYSIS (BA) &amp; SYSTEM ANALYSIS (SA)</span>
-              <Layers className="h-4 w-4 shrink-0 text-muted" />
-            </div>
-            <p className="text-xs sm:text-sm text-muted leading-relaxed">
-              {locale === 'en'
-                ? 'Software requirements specifications (SRS), 21 use case group domain baselines, tenant-scoped RBAC policies, business rule validation, and REST API/OpenAPI schemas.'
-                : 'Đặc tả yêu cầu phần mềm (SRS), baseline 21 nhóm use case, chính sách phân quyền RBAC theo tenant, chuẩn hóa business rule và schema REST API/OpenAPI.'}
-            </p>
+      {/* BAND 01: PURE WHITE — PHILOSOPHY */}
+      <section data-slide-theme="light" className="relative w-full overflow-hidden bg-canvas text-ink">
+        <div
+          className="pointer-events-none absolute -right-28 top-1/2 hidden h-96 w-96 -translate-y-1/2 rounded-full bg-stone/70 lg:block"
+          aria-hidden="true"
+        />
+        <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-start gap-8 px-4 py-16 sm:px-6 md:grid-cols-12 md:gap-12 lg:px-8">
+          <div className="md:col-span-4">
+            <BrandChapter
+              index="01"
+              eyebrow={locale === 'vi' ? 'Triết lý' : 'Philosophy'}
+              title={messages.about.positioningHeading}
+            />
           </div>
 
-          <div className="p-4 sm:p-5 rounded-xl border border-line/60 bg-paper space-y-2">
-            <div className="flex items-start justify-between gap-3">
-              <span className="mono-label min-w-0 text-[11px] font-bold text-ink">DATA ANALYSIS (DA) &amp; ALGORITHMIC SYSTEMS</span>
-              <LineChart className="h-4 w-4 shrink-0 text-muted" />
-            </div>
-            <p className="text-xs sm:text-sm text-muted leading-relaxed">
-              {locale === 'en'
-                ? 'Relational SQL modeling (PostgreSQL/Prisma), exploratory data pipelines (Pandas/Parquet), multi-objective optimization (SIEV 2026), and adaptive algorithms (FSRS-6).'
-                : 'Mô hình hóa SQL quan hệ (PostgreSQL/Prisma), pipeline xử lý dữ liệu khám phá (Pandas/Parquet), tối ưu đa mục tiêu (SIEV 2026) và thuật toán lặp lại ngắt quãng (FSRS-6).'}
-            </p>
-          </div>
+          <BrandReveal delay={0.08} className="space-y-6 md:col-span-8">
+            <blockquote className="border-l-2 border-signal pl-6 font-serif text-xl italic leading-relaxed text-ink sm:text-2xl">
+              “{profile.positioningText}”
+            </blockquote>
 
-          <div className="p-4 sm:p-5 rounded-xl border border-line/60 bg-paper space-y-2 md:col-span-2">
-            <div className="flex items-start justify-between gap-3">
-              <span className="mono-label text-[11px] font-bold text-ink">PRODUCT DEVELOPMENT &amp; TECHNICAL DELIVERY</span>
-              <Database className="h-4 w-4 shrink-0 text-muted" />
-            </div>
-            <p className="text-xs sm:text-sm text-muted leading-relaxed">
+            <p className="text-sm leading-[1.85] text-muted sm:text-[15px]">
               {locale === 'en'
-                ? 'Product concept definition, interactive digital companion rituals (Three.js/React), edge deployments (Cloudflare Workers/OpenNext), and 2-member team technical coordination.'
-                : 'Định hình khái niệm sản phẩm số, trải nghiệm web tương tác (Three.js/React), hạ tầng triển khai edge (Cloudflare Workers/OpenNext) và điều phối kỹ thuật trong nhóm phát triển.'}
+                ? 'As an Information Systems student at Nguyen Tat Thanh University with hands-on leadership across NIIC Platform and NJEC, I focus on verifiable deliverables: formal SRS baselines, clean relational models, and working digital products.'
+                : 'Là sinh viên Hệ thống Thông tin tại Trường ĐH Nguyễn Tất Thành với vai trò dẫn dắt kỹ thuật thực tế tại NIIC Platform và NJEC, tôi tập trung vào minh chứng thực chất: đặc tả SRS chuẩn mực, mô hình dữ liệu rõ ràng và sản phẩm vận hành ổn định.'}
             </p>
-          </div>
+          </BrandReveal>
         </div>
       </section>
 
-      {/* 03 // System Methodology */}
-      <section className="space-y-4 rounded-xl bg-graphite p-5 text-canvas sm:p-6">
-        <span className="mono-label text-[11px] text-canvas/65">03 // SYSTEM METHODOLOGY</span>
-        <h2 className="font-display text-xl font-bold sm:text-2xl">
-          {messages.about.methodologyHeading}
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-5 gap-3 font-mono text-xs text-canvas/80 pt-2">
-          <div className="p-3.5 rounded-lg bg-canvas/5 border border-canvas/10 space-y-1">
-            <div className="font-bold text-canvas">1. INPUT</div>
-            <div className="text-[11px] text-canvas/65">Gather requirements, telemetry, raw domain signals</div>
-          </div>
-          <div className="p-3.5 rounded-lg bg-canvas/5 border border-canvas/10 space-y-1">
-            <div className="font-bold text-canvas">2. INTERPRET</div>
-            <div className="text-[11px] text-canvas/65">Identify bottlenecks, noise, data distributions</div>
-          </div>
-          <div className="p-3.5 rounded-lg bg-canvas/5 border border-canvas/10 space-y-1">
-            <div className="font-bold text-canvas">3. STRUCTURE</div>
-            <div className="text-[11px] text-canvas/65">Design schemas, service bounds, RBAC rules</div>
-          </div>
-          <div className="p-3.5 rounded-lg bg-canvas/5 border border-canvas/10 space-y-1">
-            <div className="font-bold text-canvas">4. BUILD</div>
-            <div className="text-[11px] text-canvas/65">Implement code, models, pipelines, & UX</div>
-          </div>
-          <div className="p-3.5 rounded-lg bg-canvas/5 border border-canvas/10 space-y-1">
-            <div className="font-bold text-canvas">5. EVALUATE</div>
-            <div className="text-[11px] text-canvas/65">Validate requirements, API contracts, system tests</div>
-          </div>
-        </div>
-      </section>
+      {/* BAND 02: FULL-BLEED DARK OBSIDIAN — CAPABILITIES & 5-STAGE METHODOLOGY */}
+      <section
+        data-slide-theme="dark"
+        className="relative w-full overflow-hidden bg-[#101216] text-canvas"
+      >
+        <img
+          src="/brand/03-truc-monogram-dark.svg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute right-8 top-12 hidden w-36 opacity-[0.05] lg:block"
+        />
 
-      {/* 04 // Leadership, Organizations & Personal Journey Hub Gateway (No duplicate cards) */}
-      <section className="space-y-6 border-t border-line/60 pt-8 sm:pt-10">
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-8">
-          <div className="space-y-1.5 md:col-span-4">
-            <span className="mono-label text-[11px] text-muted">04 // ROLES, JOURNEY &amp; HONORS</span>
-            <h2 className="font-display text-xl font-bold text-ink sm:text-2xl">
-              {messages.about.communityHeading}
+        <div className="relative z-10 mx-auto max-w-6xl space-y-12 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <div className="space-y-2 border-b border-white/15 pb-5">
+            <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-signal">
+              <span>02</span>
+              <BrandSlash className="h-3.5 w-2 text-signal" />
+              <span>{locale === 'vi' ? 'Năng lực & Phương pháp' : 'Capabilities & Method'}</span>
+            </div>
+            <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-canvas sm:text-3xl">
+              {messages.about.capabilitiesHeading}
             </h2>
           </div>
-          <div className="space-y-2.5 md:col-span-8">
-            <p className="max-w-3xl font-serif text-base italic leading-relaxed text-ink sm:text-lg">
-              “{messages.about.communityLead}”
-            </p>
-            <p className="max-w-3xl text-xs leading-relaxed text-muted sm:text-sm">
-              {messages.about.communityIntro}
-            </p>
-          </div>
-        </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          <Link
-            href={`/${locale}/journey#roles`}
-            className="group flex flex-col justify-between space-y-3 rounded-xl border border-line/60 bg-paper p-5 transition-all hover:border-ink/40"
-          >
-            <div className="space-y-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-line/60 bg-canvas text-ink">
-                <Shield className="h-4 w-4" />
-              </div>
-              <span className="mono-label block text-[10px] text-muted">
-                01 // ROLES &amp; AFFILIATIONS
-              </span>
-              <h3 className="font-display text-base font-bold text-ink group-hover:underline">
-                {messages.rolesAffiliations.title}
-              </h3>
-              <p className="text-xs text-muted leading-relaxed">
-                {locale === 'vi'
-                  ? 'Thành viên Ban Công nghệ NJEC, Technical Lead tại NIIC, dự án kỹ thuật freelance và hoạt động cộng đồng.'
-                  : 'NJEC Technology Committee, Technical Lead at NIIC, freelance web engineering, and student community activities.'}
-              </p>
+          {/* 3-Column Sharp Hairline Dark Grid */}
+          <BrandReveal>
+            <div className="grid grid-cols-1 border-l border-t border-white/15 md:grid-cols-3">
+            {[
+              {
+                code: 'BA · SA',
+                icon: Layers,
+                title: locale === 'vi' ? 'Nghiệp vụ & Hệ thống' : 'Business & System Analysis',
+                desc:
+                  locale === 'en'
+                    ? 'SRS documentation, 21 use-case baselines, tenant-scoped RBAC, and OpenAPI contracts.'
+                    : 'Đặc tả SRS, baseline 21 nhóm use case, phân quyền RBAC đa tổ chức và hợp đồng OpenAPI.',
+              },
+              {
+                code: 'DA · DS',
+                icon: LineChart,
+                title: locale === 'vi' ? 'Dữ liệu & Thuật toán' : 'Data & Algorithmic Systems',
+                desc:
+                  locale === 'en'
+                    ? 'PostgreSQL modeling, Pandas/Parquet pipelines, multi-objective optimization (SIEV 2026) & FSRS-6.'
+                    : 'Mô hình hóa PostgreSQL, pipeline Pandas/Parquet, tối ưu đa mục tiêu (SIEV 2026) và FSRS-6.',
+              },
+              {
+                code: 'PRODUCT',
+                icon: Database,
+                title: locale === 'vi' ? 'Sản phẩm & Triển khai' : 'Product & Edge Delivery',
+                desc:
+                  locale === 'en'
+                    ? 'Product strategy, interactive web experiences (React/Next.js), and Cloudflare Workers deployment.'
+                    : 'Chiến lược sản phẩm, trải nghiệm web tương tác (React/Next.js) và triển khai Cloudflare Workers.',
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.code}
+                  className="space-y-4 border-b border-r border-white/15 bg-white/[0.02] p-7 transition-colors hover:bg-white/[0.05]"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs font-semibold text-signal">{item.code}</span>
+                    <Icon className="h-4 w-4 text-canvas/55" />
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-canvas">{item.title}</h3>
+                  <p className="text-xs leading-relaxed text-canvas/65 sm:text-sm">{item.desc}</p>
+                </div>
+              );
+            })}
             </div>
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-ink">
-              <span>{locale === 'vi' ? 'Xem phân hệ Vai trò' : 'Inspect Roles'}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </span>
-          </Link>
+          </BrandReveal>
 
-          <Link
-            href={`/${locale}/journey#timeline`}
-            className="group flex flex-col justify-between space-y-3 rounded-xl border border-line/60 bg-paper p-5 transition-all hover:border-ink/40"
-          >
-            <div className="space-y-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-line/60 bg-canvas text-ink">
-                <Compass className="h-4 w-4" />
+          {/* 5-Stage Horizontal Flow Strip */}
+          <BrandReveal delay={0.1}>
+            <div className="grid grid-cols-1 divide-y divide-white/10 border-y border-white/15 sm:grid-cols-5 sm:divide-x sm:divide-y-0">
+            {[
+              { code: '01', label: messages.signalFlow.input },
+              { code: '02', label: messages.signalFlow.interpret },
+              { code: '03', label: messages.signalFlow.structure },
+              { code: '04', label: messages.signalFlow.build },
+              { code: '05', label: messages.signalFlow.evaluate },
+            ].map((step) => (
+              <div key={step.code} className="py-5 sm:px-5 first:sm:pl-0 last:sm:pr-0">
+                <span className="font-mono text-xs font-bold text-signal">{step.code} /</span>
+                <div className="mt-1 font-display text-sm font-bold tracking-wider text-canvas">
+                  {step.label}
+                </div>
               </div>
-              <span className="mono-label block text-[10px] text-muted">
-                02 // MY JOURNEY TIMELINE
-              </span>
-              <h3 className="font-display text-base font-bold text-ink group-hover:underline">
-                {locale === 'vi' ? 'Lịch sử Cá nhân & Hoạt động' : 'Personal & Activity Timeline'}
-              </h3>
-              <p className="text-xs text-muted leading-relaxed">
-                {locale === 'vi'
-                  ? 'Dòng thời gian tương tác các cột mốc học thuật, hoạt động câu lạc bộ, sự kiện tập huấn và dẫn dắt kỹ thuật.'
-                  : 'Interactive chronological timeline across academic training, club operations, events, and leadership milestones.'}
-              </p>
+            ))}
             </div>
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-ink">
-              <span>{locale === 'vi' ? 'Xem dòng thời gian' : 'Explore Timeline'}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </span>
-          </Link>
-
-          <Link
-            href={`/${locale}/journey#awards`}
-            className="group flex flex-col justify-between space-y-3 rounded-xl border border-line/60 bg-paper p-5 transition-all hover:border-ink/40"
-          >
-            <div className="space-y-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-line/60 bg-canvas text-ink">
-                <Award className="h-4 w-4" />
-              </div>
-              <span className="mono-label block text-[10px] text-muted">
-                03 // HONORS &amp; RECOGNITIONS
-              </span>
-              <h3 className="font-display text-base font-bold text-ink group-hover:underline">
-                {messages.awards.title}
-              </h3>
-              <p className="text-xs text-muted leading-relaxed">
-                {locale === 'vi'
-                  ? 'Các ghi nhận triển khai thực tế, đóng góp tổ chức và tham gia cuộc thi học thuật kèm minh chứng.'
-                  : 'Verified institutional deployments, organizational contribution records, and academic hackathon participation.'}
-              </p>
-            </div>
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-ink">
-              <span>{locale === 'vi' ? 'Xem thành tích & minh chứng' : 'View Recognitions'}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </span>
-          </Link>
+          </BrandReveal>
         </div>
       </section>
 
-      {/* Call to Action */}
-      <section className="flex flex-col items-start justify-between gap-4 rounded-xl border border-line/60 bg-paper p-5 sm:flex-row sm:items-center sm:p-6">
-        <div className="min-w-0 space-y-1">
-          <h3 className="font-display text-lg font-bold text-ink sm:text-xl">
-            {messages.about.contactHeading}
-          </h3>
-          <p className="text-xs text-muted sm:text-sm">
-            {locale === 'en'
-              ? 'Open to IT Business Analyst internship, technical delivery roles, and project collaboration.'
-              : 'Sẵn sàng thảo luận về vị trí thực tập IT Business Analyst, phát triển kỹ thuật và hợp tác dự án.'}
-          </p>
+      {/* BAND 03: PURE WHITE — COMMUNITY & EXECUTIVE CTA */}
+      <section data-slide-theme="light" className="w-full bg-canvas text-ink">
+        <div className="mx-auto max-w-6xl space-y-12 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-12">
+            <div className="md:col-span-4">
+              <BrandChapter
+                index="03"
+                eyebrow={locale === 'vi' ? 'Cộng đồng' : 'Community'}
+                title={messages.about.communityHeading}
+              />
+            </div>
+            <div className="space-y-3 md:col-span-8">
+              <p className="font-serif text-xl italic leading-relaxed text-ink">
+                “{messages.about.communityLead}”
+              </p>
+              <p className="text-sm leading-relaxed text-muted sm:text-[15px]">
+                {messages.about.communityIntro}
+              </p>
+            </div>
+          </div>
+
+          {/* Sharp 1px Hairline Archive Cards */}
+          <BrandReveal>
+            <div className="grid grid-cols-1 border-l border-t border-line md:grid-cols-3">
+            {[
+              {
+                num: '01',
+                href: `/${locale}/journey#roles`,
+                title: locale === 'vi' ? 'Vai trò & Tổ chức' : 'Roles & Affiliations',
+                desc: locale === 'vi' ? 'Ban Công nghệ NJEC & Technical Lead NIIC.' : 'NJEC Tech Committee & NIIC Technical Lead.',
+              },
+              {
+                num: '02',
+                href: `/${locale}/journey#timeline`,
+                title: locale === 'vi' ? 'Dòng thời gian' : 'Activity Timeline',
+                desc: locale === 'vi' ? 'Các cột mốc học thuật, tổ chức & sự kiện.' : 'Academic, club, and leadership milestones.',
+              },
+              {
+                num: '03',
+                href: `/${locale}/journey#awards`,
+                title: locale === 'vi' ? 'Giải thưởng & Chứng nhận' : 'Honors & Recognitions',
+                desc: locale === 'vi' ? 'Minh chứng hội thảo khoa học & cuộc thi.' : 'Verified conference & competition honors.',
+              },
+            ].map((card) => (
+              <Link
+                key={card.num}
+                href={card.href}
+                className="group flex flex-col justify-between gap-5 border-b border-r border-line bg-paper p-6 transition-colors hover:bg-ink hover:text-canvas"
+              >
+                <div className="space-y-1.5">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-signal-ink group-hover:text-signal">
+                    <span>{card.num}</span>
+                    <BrandSlash className="h-3 w-2" />
+                  </span>
+                  <h3 className="font-display text-base font-bold">{card.title}</h3>
+                  <p className="text-xs text-muted group-hover:text-canvas/70">{card.desc}</p>
+                </div>
+                <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold uppercase tracking-wider">
+                  <span>{locale === 'vi' ? 'Xem thêm' : 'Explore'}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-signal-ink group-hover:text-signal" />
+                </span>
+              </Link>
+            ))}
+            </div>
+          </BrandReveal>
+
+          {/* Closing Contact Bar */}
+          <div className="flex flex-col items-start justify-between gap-5 border border-line bg-stone/60 p-7 sm:flex-row sm:items-center sm:p-9">
+            <div className="space-y-1">
+              <h2 className="font-display text-xl font-bold uppercase text-ink">
+                {messages.about.contactHeading}
+              </h2>
+              <p className="text-sm text-muted">
+                {locale === 'en'
+                  ? 'Open to IT Business Analyst internship & technical delivery roles.'
+                  : 'Sẵn sàng cho vị trí thực tập IT Business Analyst & phát triển kỹ thuật.'}
+              </p>
+            </div>
+            <Link
+              href={`/${locale}/contact`}
+              className="inline-flex h-11 shrink-0 items-center gap-2 bg-ink px-6 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-canvas transition-colors hover:bg-graphite"
+            >
+              <span>{messages.hero.ctaContact}</span>
+              <ArrowRight className="h-3.5 w-3.5 text-signal" />
+            </Link>
+          </div>
         </div>
-        <Link
-          href={`/${locale}/contact`}
-          className="flex min-h-10 w-full items-center justify-center whitespace-nowrap rounded-lg bg-ink px-5 py-2.5 text-xs font-semibold text-canvas transition-all hover:bg-graphite sm:w-auto"
-        >
-          {messages.hero.ctaContact} →
-        </Link>
       </section>
     </div>
   );
