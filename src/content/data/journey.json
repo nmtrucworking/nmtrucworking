@@ -75,62 +75,62 @@
       },
       "sortOrder": 2,
       "title": {
-        "en": "Assumed Technical Lead Role for NIIC Digital Ecosystem",
-        "vi": "Đảm nhận Vai trò Technical Lead Nền tảng Số NIIC"
+        "en": "Assumed Lead Developer Role for NIIC Digital Platform",
+        "vi": "Đảm nhận Vai trò Lead Developer cho Nền tảng Số NIIC"
       },
       "organization": {
         "en": "NTTU Innovation & Incubation Center (NIIC)",
         "vi": "Trung tâm Sáng tạo và Ươm tạo Khởi nghiệp NTTU (NIIC)"
       },
       "role": {
-        "en": "Lead Developer & Technical Lead",
-        "vi": "Lead Developer & Technical Lead"
+        "en": "Lead Developer",
+        "vi": "Lead Developer"
       },
       "roleType": "leadership",
       "isCurrent": true,
       "summary": {
-        "en": "Stepped into technical leadership at NIIC, coordinating a 2-member engineering team to design, build, and deploy the institutional competition and incubation operations platform.",
-        "vi": "Đảm nhận vai trò dẫn dắt kỹ thuật tại NIIC, điều phối nhóm phát triển 2 thành viên thiết kế, xây dựng và đưa vào vận hành nền tảng số quản lý cuộc thi và ươm tạo khởi nghiệp."
+        "en": "Took on technical ownership for NIIC Platform—designing, developing, and operating the institutional digital platform supporting innovation and entrepreneurship at NTTU.",
+        "vi": "Đảm nhận vai trò dẫn dắt phát triển NIIC Platform — phân tích nghiệp vụ, thiết kế giải pháp, xây dựng và vận hành nền tảng số hỗ trợ đổi mới sáng tạo và khởi nghiệp tại NTTU."
       },
       "overview": {
-        "en": "This milestone marks my transition into leading an institutional production system for NTTU Innovation & Incubation Center. Rather than an employment position, this role represents project-level technical ownership: translating institutional workflows into a sustainable, multi-surface software architecture operating at nttu.startup.niic.vn.",
-        "vi": "Cột mốc này đánh dấu bước chuyển mình quan trọng sang đảm nhận trách nhiệm kỹ thuật cho hệ thống vận hành thực tế của Trung tâm NIIC. Đây là vai trò dẫn dắt dự án chuyên môn: chuyển hóa quy trình ươm tạo và cuộc thi thành kiến trúc phần mềm đa phân hệ vận hành tại nttu.startup.niic.vn."
+        "en": "This milestone marks my transition into leading delivery for an institutional production platform at NTTU Innovation & Incubation Center. My contribution spans business analysis, system design, product development, technical coordination, and ongoing production operations for the live platform at nttu.startup.niic.vn.",
+        "vi": "Cột mốc này đánh dấu bước chuyển mình sang dẫn dắt triển khai một hệ thống vận hành thực tế cho Trung tâm NIIC. Đóng góp bao gồm phân tích nghiệp vụ, thiết kế hệ thống, phát triển sản phẩm, điều phối kỹ thuật và duy trì vận hành nền tảng tại nttu.startup.niic.vn."
       },
       "personalRoleDetail": {
-        "en": "Lead Developer coordinating requirements with center stakeholders, defining domain boundaries, and directing full-stack delivery.",
-        "vi": "Lead Developer trực tiếp làm việc với các bên liên quan tại trung tâm, thiết kế ranh giới domain và điều phối triển khai full-stack."
+        "en": "Lead Developer aligning institutional requirements with structured system design, integration, and production delivery.",
+        "vi": "Lead Developer kết nối nhu cầu tổ chức với thiết kế hệ thống, tích hợp thành phần sản phẩm và triển khai vận hành thực tế."
       },
       "executedWork": [
         {
-          "en": "Designed Turborepo monorepo architecture connecting 8 application surfaces with centralized NestJS API.",
-          "vi": "Xây dựng kiến trúc Turborepo monorepo kết nối 8 phân hệ ứng dụng với NestJS API trung tâm."
+          "en": "Analyzed institutional needs and designed cohesive digital workflows supporting innovation, entrepreneurship, and incubation operations.",
+          "vi": "Phân tích nhu cầu tổ chức và thiết kế giải pháp số hóa quy trình phục vụ hoạt động đổi mới sáng tạo, khởi nghiệp và ươm tạo."
         },
         {
-          "en": "Modeled PostgreSQL schema and blind-review RBAC boundaries for competition judges and administrators.",
-          "vi": "Thiết kế mô hình cơ sở dữ liệu PostgreSQL và cơ chế phân quyền chấm thi ẩn danh cho giám khảo và ban tổ chức."
+          "en": "Coordinated system integration, role-based access management, centralized data management, and continuous lifecycle updates in production.",
+          "vi": "Điều phối tích hợp hệ thống, quản lý truy cập theo vai trò, quản trị dữ liệu tập trung và cập nhật vòng đời hệ thống trong quá trình vận hành."
         }
       ],
       "outcomesAndImpact": [
         {
-          "en": "Successfully brought the NIIC platform to live operations at nttu.startup.niic.vn supporting university startup initiatives.",
-          "vi": "Đưa thành công nền tảng NIIC vào vận hành trực tuyến tại nttu.startup.niic.vn phục vụ phong trào khởi nghiệp sinh viên."
+          "en": "Brought NIIC Platform into active production at nttu.startup.niic.vn while upholding strict institutional confidentiality and operational reliability.",
+          "vi": "Đưa nền tảng NIIC Platform vào vận hành thực tế tại nttu.startup.niic.vn, bảo đảm tính ổn định vận hành và nguyên tắc bảo mật thông tin tổ chức."
         }
       ],
       "verifiedMetrics": [],
       "coverImage": "media-niic-hero",
-      "galleryImages": ["media-niic-hero", "media-niic-architecture"],
+      "galleryImages": ["media-niic-hero"],
       "evidenceLinks": [
         {
           "label": {
-            "en": "Live NIIC Innovation Space",
-            "vi": "Không gian Đổi mới Sáng tạo NIIC"
+            "en": "Visit Public Platform",
+            "vi": "Truy cập Nền tảng Công khai"
           },
           "url": "https://nttu.startup.niic.vn",
           "type": "live",
           "visibility": "public"
         }
       ],
-      "tags": ["NIIC", "Technical Lead", "Production", "System Architecture"],
+      "tags": ["NIIC", "Lead Developer", "Production", "Institutional Platform"],
       "relatedRoleIds": ["niic-platform-technical-lead"],
       "relatedProjectIds": ["niic-platform"],
       "relatedAwardIds": ["recognition-it-challenge-2026"],

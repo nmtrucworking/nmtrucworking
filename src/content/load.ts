@@ -60,11 +60,30 @@ export interface CaseStudyBlock {
   localized: Record<Locale, { heading: string; body: string }>;
 }
 
+export type ProjectOwnership =
+  | 'institutional'
+  | 'client'
+  | 'personal'
+  | 'team'
+  | 'academic';
+
+export type DisclosureLevel = 'open' | 'selective' | 'restricted';
+
+export type PresentationType =
+  | 'professional-showcase'
+  | 'client-case-study'
+  | 'technical-case-study'
+  | 'research-case-study'
+  | 'product-showcase';
+
 export interface Project {
   id: string;
   slug: string;
   status: string;
   stage: 'production' | 'prototype' | 'concept' | 'academic' | 'archived';
+  ownership: ProjectOwnership;
+  disclosureLevel: DisclosureLevel;
+  presentationType: PresentationType;
   visibility: string;
   featured: boolean;
   order: number;

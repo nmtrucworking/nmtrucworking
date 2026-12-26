@@ -9,38 +9,38 @@
       },
       "organizationShort": "NIIC / NTTU",
       "role": {
-        "en": "Lead Developer & Technical Lead",
-        "vi": "Lead Developer & Technical Lead"
+        "en": "Lead Developer",
+        "vi": "Lead Developer"
       },
       "period": {
         "start": "2026",
         "end": null
       },
-      "tags": ["Technical Leadership", "System Architecture", "Multi-Surface Platform", "Competition Operations"],
+      "tags": ["Institutional Platform", "Business Analysis", "System Design", "Production Operations"],
       "summary": {
-        "en": "Guiding technical architecture, full-stack implementation, and multi-surface deployment for NIIC's digital competition and incubation platform in a 2-member development team.",
-        "vi": "Phụ trách định hướng kiến trúc kỹ thuật, triển khai full-stack và vận hành nền tảng đa phân hệ phục vụ cuộc thi và ươm tạo khởi nghiệp của NIIC trong nhóm kỹ thuật 2 thành viên."
+        "en": "Contributing end-to-end across business analysis, solution design, product development, technical coordination, and production operations for NIIC's innovation ecosystem platform.",
+        "vi": "Tham gia xuyên suốt phân tích nghiệp vụ, thiết kế giải pháp, phát triển sản phẩm, điều phối kỹ thuật và vận hành thực tế cho nền tảng hệ sinh thái đổi mới sáng tạo của NIIC."
       },
       "dimensions": [
         {
           "label": "ROLE",
           "value": {
-            "en": "Technical Lead & System Analyst",
-            "vi": "Technical Lead & Phân tích Hệ thống"
+            "en": "Lead Developer",
+            "vi": "Lead Developer"
           }
         },
         {
           "label": "FOCUS",
           "value": {
-            "en": "Multi-surface competition operations & RBAC",
-            "vi": "Vận hành cuộc thi đa phân hệ & phân quyền RBAC"
+            "en": "Systems & Technical Delivery",
+            "vi": "Hệ thống & Triển khai Kỹ thuật"
           }
         },
         {
-          "label": "TEAM",
+          "label": "TYPE",
           "value": {
-            "en": "2-member engineering team",
-            "vi": "Nhóm phát triển 2 thành viên"
+            "en": "Institutional Platform (Production)",
+            "vi": "Nền tảng Tổ chức (Production)"
           }
         }
       ],
@@ -50,31 +50,31 @@
           "year": 2026,
           "month": null,
           "title": {
-            "en": "Platform Architecture & Staged Rollout",
-            "vi": "Kiến trúc Nền tảng & Triển khai Theo giai đoạn"
+            "en": "Solution Design & Staged Production Operations",
+            "vi": "Thiết kế Giải pháp & Vận hành Thực tế Theo Giai đoạn"
           },
           "description": {
-            "en": "Designed domain models, REST API specifications, and multi-tenant authentication boundaries for public, participant, and operational workflows.",
-            "vi": "Thiết kế mô hình dữ liệu, đặc tả REST API và cơ chế xác thực đa phân hệ phục vụ cổng thông tin công khai, thí sinh và ban tổ chức."
+            "en": "Translated institutional requirements into structured digital workflows, role-based access management, and system integration supporting public and operational users.",
+            "vi": "Chuyển hóa yêu cầu nghiệp vụ thành giải pháp số mạch lạc, quản lý truy cập theo vai trò và tích hợp hệ thống phục vụ các nhóm người dùng."
           }
         }
       ],
       "contributions": [
         {
-          "id": "niic-architecture-delivery",
+          "id": "niic-platform-delivery",
           "title": {
-            "en": "Multi-Surface Platform Architecture",
-            "vi": "Kiến trúc Nền tảng Đa Phân hệ"
+            "en": "Institutional Platform Development & Operations",
+            "vi": "Phát triển & Vận hành Nền tảng Số Tổ chức"
           },
           "subtitle": {
-            "en": "Centralized PostgreSQL authority with isolated surfaces",
-            "vi": "Hệ thống dữ liệu tập trung với các phân hệ độc lập"
+            "en": "Centralized data management and continuous product delivery",
+            "vi": "Quản trị dữ liệu tập trung và vận hành sản phẩm liên tục"
           },
           "description": {
-            "en": "Architected Turborepo monorepo connecting Next.js interfaces with NestJS API, Prisma ORM, and PostgreSQL single source of truth.",
-            "vi": "Xây dựng kiến trúc monorepo Turborepo kết nối các giao diện Next.js với NestJS API, Prisma ORM và cơ sở dữ liệu PostgreSQL chuẩn."
+            "en": "Designed, developed, and maintained core digital workflows enabling innovation, entrepreneurship, and incubation management at Nguyen Tat Thanh University.",
+            "vi": "Thiết kế, phát triển và duy trì các chức năng số hóa phục vụ quản lý hoạt động đổi mới sáng tạo, khởi nghiệp và ươm tạo tại Trường ĐH Nguyễn Tất Thành."
           },
-          "evidence": ["System Architecture", "OpenAPI Specifications", "Docker Deployment"]
+          "evidence": ["Business Analysis", "System Design", "Production Operations"]
         }
       ],
       "relatedProjects": ["niic-platform"]

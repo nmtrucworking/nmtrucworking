@@ -25,9 +25,9 @@ My work centers on **bridging business requirements, software architecture, and 
 | Domain Lens | Core Focus & Capability Baseline | Verifiable Artifacts & Deliverables |
 |---|---|---|
 | **Business Analysis (BA)** | Stakeholder requirement gathering, Software Requirements Specifications (SRS), business rules, process modeling | **Operations Hub** (21 use case group baseline), **Vocelune** (SRS specifications) |
-| **System Analysis (SA)** | Multi-surface monorepo architectures, tenant-scoped RBAC, relational data modeling, REST API & OpenAPI contracts | **NIIC Platform** (Multi-surface system design), **Hiram Ting Portfolio** (Next.js 16 App Router) |
+| **System Analysis (SA)** | System design, role-based access management, relational data modeling, and system integration | **NIIC Platform** (Institutional platform design & delivery), **Hiram Ting Portfolio** (Next.js 16 App Router) |
 | **Data Analysis & Systems (DA)** | Relational SQL schemas, parquet data pipelines, exploratory data analysis (EDA), multi-objective optimization | **SIEV 2026 Conference Research** (Ambulance dispatch optimization), **RecoBridge** (Synerise RecSys EDA) |
-| **Product & Technical Delivery** | Product definition, physical/digital experiential concepts, edge deployments, 2-member team coordination | **Senova / Calmora** (NTTU Startup Finalist, 3 product tiers), **NIIC Platform** (Live production release) |
+| **Product & Technical Delivery** | Product definition, digital experiential concepts, technical coordination, and production operations | **Senova / Calmora** (NTTU Startup Finalist, 3 product tiers), **NIIC Platform** (Institutional production operations) |
 
 ---
 
@@ -44,10 +44,11 @@ My work centers on **bridging business requirements, software architecture, and 
 
 ### 🌟 Selected Projects & Engineering Case Studies
 
-#### 1. [NIIC Platform — Innovation & Competition Operations Platform](https://nguyenminhtruc.site/en/work/niic-platform)
-* **Stage:** Production · Live at [nttu.startup.niic.vn](https://nttu.startup.niic.vn) · **Role:** Lead Developer & Technical Lead (2-member engineering team)
-* **Architecture:** Turborepo monorepo encompassing 8 application packages: public discovery (`@niic/public-web`), participant workspace (`@niic/participant-web`), judging portal (`@niic/lecturer-web`), operations and admin surfaces, centralized NestJS API (`@niic/api`), and BullMQ background worker.
-* **Key Delivery:** Centralized PostgreSQL Single Source of Truth via Prisma ORM, blind-review scoring RBAC, Cloudflare R2 file storage, and edge cloud infrastructure.
+#### 1. [NIIC Platform — Innovation & Entrepreneurship Ecosystem Platform](https://nguyenminhtruc.site/en/work/niic-platform)
+* **Stage:** Production (`Institutional Platform`) · Live at [nttu.startup.niic.vn](https://nttu.startup.niic.vn) · **Role:** Lead Developer
+* **Overview:** Institutional digital platform supporting the management and operation of innovation, entrepreneurship, and incubation activities at Nguyen Tat Thanh University.
+* **Key Contributions:** Business analysis, solution and system design, product development, centralized data management, role-based access management, technical coordination, and ongoing production operations.
+* **Disclosure Policy:** Internal technical architecture, infrastructure details, and institutional operational data are intentionally omitted to protect system security and stakeholder interests.
 
 #### 2. [Vocelune — Adaptive English Vocabulary Learning](https://github.com/nmtrucworking/Vocelune)
 * **Stage:** Functional Prototype in Active Development · **Role:** Solo Product & Software Designer

@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import type { Locale } from '@/content/load';
 import { loadProfile } from '@/content/load';
-import type { getFeaturedProjects } from '@/content/selectors';
+import type { getFeaturedProjects, HomeKpiMetrics } from '@/content/selectors';
 import { ProtectedPortrait } from '@/components/brand/ProtectedPortrait';
 import { ProjectMedia } from '@/components/projects/ProjectMedia';
 import {
@@ -35,6 +35,7 @@ interface ExecutiveHomeDeckProps {
   featuredProjects: FeaturedProject[];
   targetRoles: string[];
   roleLabels: Record<string, string>;
+  kpiMetrics: HomeKpiMetrics;
 }
 
 const SLIDES = [
@@ -75,6 +76,7 @@ export function ExecutiveHomeDeck({
   featuredProjects,
   targetRoles,
   roleLabels,
+  kpiMetrics,
 }: ExecutiveHomeDeckProps) {
   const profile = loadProfile();
   const [activeSlide, setActiveSlide] = useState(0);
@@ -162,18 +164,70 @@ export function ExecutiveHomeDeck({
   const kpis =
     locale === 'vi'
       ? [
-          { top: 'ĐÃ TRIỂN KHAI', value: 9, suffix: '+', bottom: 'DỰ ÁN THỰC TẾ' },
-          { top: 'ĐẶC TẢ HỆ THỐNG', value: 21, suffix: '', bottom: 'NHÓM USE CASE' },
-          { top: 'HỌC THUẬT NTTU', value: 3.48, decimals: 2, suffix: '', bottom: 'GPA / 4.00' },
-          { top: 'ĐƯỢC GHI NHẬN', value: 7, suffix: '+', bottom: 'GIẢI THƯỞNG' },
-          { top: 'ĐỒNG HÀNH', value: 2, suffix: '', bottom: 'NIIC · NJEC' },
+          {
+            top: 'DANH MỤC CÔNG KHAI',
+            value: kpiMetrics.publishedProjects,
+            suffix: '',
+            bottom: 'DỰ ÁN & CASE STUDY',
+          },
+          {
+            top: 'VẬN HÀNH THỰC TẾ',
+            value: kpiMetrics.productionSystems,
+            suffix: '',
+            bottom: 'HỆ THỐNG PRODUCTION',
+          },
+          {
+            top: 'PHÁT TRIỂN SẢN PHẨM',
+            value: kpiMetrics.productPrototypes,
+            suffix: '',
+            bottom: 'NGUYÊN MẪU SẢN PHẨM',
+          },
+          {
+            top: 'HỌC THUẬT NTTU',
+            value: kpiMetrics.cumulativeGpa,
+            decimals: 2,
+            suffix: '',
+            bottom: `GPA / ${kpiMetrics.gpaScale}`,
+          },
+          {
+            top: 'HỒ SƠ CÔNG KHAI',
+            value: kpiMetrics.recognitionsCount,
+            suffix: '',
+            bottom: 'GHI NHẬN & CHỨNG NHẬN',
+          },
         ]
       : [
-          { top: 'DELIVERED', value: 9, suffix: '+', bottom: 'CASE STUDIES' },
-          { top: 'SPECIFICATIONS', value: 21, suffix: '', bottom: 'USE CASE GROUPS' },
-          { top: 'ACADEMIC NTTU', value: 3.48, decimals: 2, suffix: '', bottom: 'GPA / 4.00' },
-          { top: 'VERIFIED', value: 7, suffix: '+', bottom: 'HONORS & AWARDS' },
-          { top: 'AFFILIATIONS', value: 2, suffix: '', bottom: 'NIIC · NJEC' },
+          {
+            top: 'PUBLISHED',
+            value: kpiMetrics.publishedProjects,
+            suffix: '',
+            bottom: 'PROJECTS & CASE STUDIES',
+          },
+          {
+            top: 'LIVE SYSTEMS',
+            value: kpiMetrics.productionSystems,
+            suffix: '',
+            bottom: 'PRODUCTION SYSTEMS',
+          },
+          {
+            top: 'PRODUCT BUILDS',
+            value: kpiMetrics.productPrototypes,
+            suffix: '',
+            bottom: 'PRODUCT PROTOTYPES',
+          },
+          {
+            top: 'ACADEMIC NTTU',
+            value: kpiMetrics.cumulativeGpa,
+            decimals: 2,
+            suffix: '',
+            bottom: `GPA / ${kpiMetrics.gpaScale}`,
+          },
+          {
+            top: 'PUBLIC RECORDS',
+            value: kpiMetrics.recognitionsCount,
+            suffix: '',
+            bottom: 'RECOGNITIONS & CREDENTIALS',
+          },
         ];
 
   return (
@@ -648,7 +702,11 @@ export function ExecutiveHomeDeck({
                     href={`/${locale}/work`}
                     className="inline-flex w-fit items-center gap-1.5 pt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-canvas/50 transition-colors hover:text-signal-light"
                   >
-                    <span>{locale === 'vi' ? 'Xem toàn bộ 9 dự án' : 'Explore all 9 projects'}</span>
+                    <span>
+                      {locale === 'vi'
+                        ? `Xem toàn bộ ${kpiMetrics.publishedProjects} dự án`
+                        : `Explore all ${kpiMetrics.publishedProjects} projects`}
+                    </span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>

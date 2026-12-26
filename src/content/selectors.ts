@@ -118,6 +118,53 @@ export function getFeaturedProjects(locale: Locale) {
   return getProjects(locale).filter((p) => p.featured);
 }
 
+export interface HomeKpiMetrics {
+  publishedProjects: number;
+  productionSystems: number;
+  productPrototypes: number;
+  academicProjects: number;
+  recognitionsCount: number;
+  cumulativeGpa: number;
+  gpaScale: string;
+}
+
+export function getHomeKpiMetrics(): HomeKpiMetrics {
+  const publicProjects = loadProjects().filter(
+    (project) => project.status === 'published' && project.visibility === 'public'
+  );
+  const publicAwards = loadAwards().filter((award) => award.visibility === 'public');
+  const publicJourney = loadJourneyItems().filter((item) => item.visibility === 'public');
+
+  let cumulativeGpa = 3.48;
+  let gpaScale = '4.00';
+  const educationItem = publicJourney.find(
+    (item) => item.id === 'journey-information-systems-education'
+  );
+  const gpaMetric = educationItem?.verifiedMetrics.find((metric) =>
+    metric.label.en.toLowerCase().includes('gpa')
+  );
+  if (gpaMetric) {
+    const match = gpaMetric.value.match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/);
+    if (match) {
+      const parsedGpa = Number.parseFloat(match[1]);
+      if (!Number.isNaN(parsedGpa)) {
+        cumulativeGpa = parsedGpa;
+        gpaScale = match[2];
+      }
+    }
+  }
+
+  return {
+    publishedProjects: publicProjects.length,
+    productionSystems: publicProjects.filter((p) => p.stage === 'production').length,
+    productPrototypes: publicProjects.filter((p) => p.stage === 'prototype').length,
+    academicProjects: publicProjects.filter((p) => p.stage === 'academic').length,
+    recognitionsCount: publicAwards.length,
+    cumulativeGpa,
+    gpaScale,
+  };
+}
+
 export function getExperiences(locale: Locale) {
   const projects = loadProjects();
 

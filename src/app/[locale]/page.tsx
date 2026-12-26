@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { Locale, loadMessages, loadProfile, loadSiteConfig } from '@/content/load';
-import { getProfile, getFeaturedProjects } from '@/content/selectors';
+import { getProfile, getFeaturedProjects, getHomeKpiMetrics } from '@/content/selectors';
 import { buildLocalizedMetadata } from '@/lib/seo';
 import { ExecutiveHomeDeck } from '@/components/home/ExecutiveHomeDeck';
 
@@ -32,6 +32,7 @@ export default async function HomePage({ params }: HomePageProps) {
   const messages = loadMessages(locale);
   const profile = getProfile(locale);
   const featuredProjects = getFeaturedProjects(locale);
+  const kpiMetrics = getHomeKpiMetrics();
   const rawProfile = loadProfile();
   const site = loadSiteConfig();
   const sameAs = site.socials
@@ -100,6 +101,7 @@ export default async function HomePage({ params }: HomePageProps) {
         featuredProjects={featuredProjects}
         targetRoles={profile.targetRoles}
         roleLabels={messages.roles}
+        kpiMetrics={kpiMetrics}
       />
     </>
   );

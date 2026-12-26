@@ -45,12 +45,15 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "slug", "status", "stage", "visibility", "featured", "order", "yearStart", "yearEnd", "domains", "roles", "capabilities", "technologies", "team", "localized", "assets", "links", "caseStudy", "metrics"],
+        "required": ["id", "slug", "status", "stage", "ownership", "disclosureLevel", "presentationType", "visibility", "featured", "order", "yearStart", "yearEnd", "domains", "roles", "capabilities", "technologies", "team", "localized", "assets", "links", "caseStudy", "metrics"],
         "properties": {
           "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
           "slug": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
           "status": {"enum": ["draft", "review", "approved", "published", "archived"]},
           "stage": {"enum": ["production", "prototype", "concept", "academic", "archived"]},
+          "ownership": {"enum": ["institutional", "client", "personal", "team", "academic"]},
+          "disclosureLevel": {"enum": ["open", "selective", "restricted"]},
+          "presentationType": {"enum": ["professional-showcase", "client-case-study", "technical-case-study", "research-case-study", "product-showcase"]},
           "visibility": {"enum": ["public", "private", "unlisted"]},
           "featured": {"type": "boolean"},
           "order": {"type": "integer", "minimum": 0},

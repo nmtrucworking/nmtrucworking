@@ -8,12 +8,12 @@
     {
       "id": "niic-platform-technical-lead",
       "title": {
-        "en": "Lead Developer & Technical Lead",
-        "vi": "Lead Developer & Technical Lead"
+        "en": "Lead Developer",
+        "vi": "Lead Developer"
       },
       "organization": {
-        "en": "NTTU Innovation & Incubation Center (NIIC) — Platform Engineering Team",
-        "vi": "Trung tâm Sáng tạo và Ươm tạo Khởi nghiệp NTTU (NIIC) — Đội ngũ Phát triển Nền tảng"
+        "en": "NTTU Innovation & Incubation Center (NIIC) — Platform Development",
+        "vi": "Trung tâm Sáng tạo và Ươm tạo Khởi nghiệp NTTU (NIIC) — Phát triển Nền tảng"
       },
       "organizationShort": "NIIC / NTTU",
       "organizationLogo": null,
@@ -24,51 +24,51 @@
       "endDate": null,
       "isCurrent": true,
       "shortDescription": {
-        "en": "Technical Lead responsible for system architecture, domain and RBAC boundaries, and engineering coordination for NIIC's multi-surface platform.",
-        "vi": "Phụ trách định hướng kiến trúc hệ thống, phân quyền RBAC đa phân hệ và điều phối phát triển nền tảng số cho Trung tâm Sáng tạo và Ươm tạo Khởi nghiệp NTTU."
+        "en": "Lead Developer contributing across business analysis, system design, product development, technical coordination, and production operations for NIIC's digital platform.",
+        "vi": "Lead Developer phụ trách phân tích nghiệp vụ, thiết kế giải pháp hệ thống, phát triển sản phẩm, điều phối kỹ thuật và vận hành thực tế cho nền tảng số của NIIC."
       },
       "detailedDescription": {
-        "en": "Leading technical delivery in a 2-member engineering team for the NIIC digital ecosystem. Responsible for translating competition and incubation workflows into software boundaries, database migrations, and production edge deployments at nttu.startup.niic.vn.",
-        "vi": "Đảm nhận vai trò dẫn dắt kỹ thuật trong nhóm 2 thành viên cho hệ sinh thái số của NIIC. Chịu trách nhiệm chuyển hóa quy trình tổ chức cuộc thi và ươm tạo thành kiến trúc phần mềm, quản lý database migration và triển khai vận hành thực tế tại nttu.startup.niic.vn."
+        "en": "Contributing end-to-end to the NIIC digital ecosystem supporting innovation, entrepreneurship, and incubation activities at Nguyen Tat Thanh University. Focused on translating institutional needs into structured digital workflows, centralized data management, system integration, and continuous production operations.",
+        "vi": "Tham gia xuyên suốt quá trình phát triển hệ sinh thái số NIIC phục vụ hoạt động đổi mới sáng tạo, khởi nghiệp và ươm tạo tại Trường Đại học Nguyễn Tất Thành. Tập trung chuyển hóa yêu cầu tổ chức thành giải pháp số mạch lạc, quản trị dữ liệu tập trung, tích hợp hệ thống và vận hành liên tục."
       },
       "responsibilities": [
         {
-          "en": "Translate institutional requirements from NIIC into domain boundaries, database models, and release milestones.",
-          "vi": "Chuyển hóa nhu cầu nghiệp vụ của Trung tâm NIIC thành ranh giới domain, mô hình dữ liệu và lộ trình phát hành."
+          "en": "Analyze institutional requirements and translate operational needs into cohesive digital product workflows.",
+          "vi": "Phân tích yêu cầu nghiệp vụ của tổ chức và chuyển hóa thành giải pháp sản phẩm số phù hợp với các nhóm người dùng."
         },
         {
-          "en": "Coordinate technical standards, code ownership, and deployment operations across the 2-member engineering team.",
-          "vi": "Điều phối tiêu chuẩn kỹ thuật, phân chia đầu việc phát triển và vận hành hạ tầng triển khai trong nhóm 2 thành viên."
+          "en": "Lead system design, technical coordination, system lifecycle management, and ongoing production operations.",
+          "vi": "Thiết kế hệ thống, điều phối kỹ thuật, quản lý vòng đời hệ thống và duy trì cải tiến nền tảng trong quá trình vận hành thực tế."
         }
       ],
       "contributions": [
         {
           "id": "niic-org-coordination",
           "title": {
-            "en": "Competition Operations Digitalization",
-            "vi": "Số hóa Vận hành Cuộc thi Khởi nghiệp"
+            "en": "Innovation Ecosystem Digitalization",
+            "vi": "Số hóa Vận hành Hệ sinh thái Đổi mới Sáng tạo"
           },
           "subtitle": {
-            "en": "Bridging incubator workflows with production software",
-            "vi": "Kết nối nghiệp vụ ươm tạo với thực thi phần mềm"
+            "en": "Aligning institutional workflows with production digital delivery",
+            "vi": "Kết nối quy trình tổ chức với triển khai sản phẩm số thực tế"
           },
           "description": {
-            "en": "Established the live platform at nttu.startup.niic.vn with 8 application packages, blind scoring workflows, and PostgreSQL authority.",
-            "vi": "Đưa không gian đổi mới sáng tạo đi vào vận hành thực tế tại nttu.startup.niic.vn với 8 phân hệ ứng dụng, chấm thi ẩn danh và dữ liệu chuẩn PostgreSQL."
+            "en": "Delivered and maintained the institutional digital platform at nttu.startup.niic.vn supporting public discovery, role-based access management, and centralized data governance.",
+            "vi": "Đưa nền tảng số của tổ chức đi vào vận hành thực tế tại nttu.startup.niic.vn, hỗ trợ cổng thông tin công khai, quản lý truy cập theo vai trò và quản trị dữ liệu tập trung."
           },
-          "evidence": ["System Architecture", "OpenAPI Specifications", "Production Edge Deployment"]
+          "evidence": ["Business Analysis", "System Design", "Production Operations"]
         }
       ],
       "relatedProjects": ["niic-platform"],
       "relatedActivityIds": ["journey-niic-platform-lead-2026"],
       "relatedAwardIds": ["recognition-it-challenge-2026"],
       "coverImage": "media-niic-hero",
-      "galleryImages": ["media-niic-hero", "media-niic-architecture"],
+      "galleryImages": ["media-niic-hero"],
       "evidenceLinks": [
         {
           "label": {
-            "en": "Live NIIC Innovation Space",
-            "vi": "Không gian Đổi mới Sáng tạo NIIC"
+            "en": "Visit Public Platform",
+            "vi": "Truy cập Nền tảng Công khai"
           },
           "url": "https://nttu.startup.niic.vn",
           "type": "live",

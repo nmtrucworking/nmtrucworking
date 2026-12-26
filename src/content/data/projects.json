@@ -6,15 +6,18 @@
       "slug": "niic-platform",
       "status": "published",
       "stage": "production",
+      "ownership": "institutional",
+      "disclosureLevel": "restricted",
+      "presentationType": "professional-showcase",
       "visibility": "public",
       "featured": true,
       "order": 1,
       "yearStart": 2026,
       "yearEnd": null,
       "domains": [
-        "competition-management",
         "innovation-ecosystem",
-        "enterprise-platform"
+        "entrepreneurship",
+        "institutional-platform"
       ],
       "roles": {
         "primary": "SA",
@@ -26,20 +29,11 @@
         "product-framing"
       ],
       "technologies": [
+        "typescript",
         "nextjs",
         "react",
-        "typescript",
-        "nestjs",
-        "postgresql",
-        "prisma",
-        "turborepo",
-        "pnpm",
-        "openapi",
-        "bullmq",
-        "cloudflare-workers",
-        "cloudflare-r2",
-        "render",
-        "docker"
+        "web-platform",
+        "data-management"
       ],
       "team": {
         "type": "team",
@@ -47,18 +41,18 @@
       },
       "localized": {
         "en": {
-          "title": "NIIC Platform — Innovation & Competition Operations Platform",
-          "summary": "A multi-surface digital platform for the NTTU Innovation & Incubation Center, supporting public innovation discovery, competition operations, participant submissions, judging workflows, and administration.",
-          "contribution": "Lead Developer & Technical Lead in a 2-member engineering team. Designed platform architecture, domain and RBAC boundaries, database schema, REST API contracts, and deployment integration.",
-          "seoTitle": "NIIC Platform — Innovation & Competition Platform — Trúc",
-          "seoDescription": "A system architecture case study of NIIC Platform, a multi-surface competition and innovation platform built with Next.js, NestJS, PostgreSQL, Prisma, Cloudflare, and Render."
+          "title": "NIIC Platform — Innovation & Entrepreneurship Ecosystem Platform",
+          "summary": "An institutional digital platform supporting the management and operation of innovation, entrepreneurship, and incubation activities at Nguyen Tat Thanh University.",
+          "contribution": "Lead Developer contributing across business analysis, solution design, product development, technical coordination, and ongoing production operations.",
+          "seoTitle": "NIIC Platform — Innovation & Entrepreneurship Ecosystem — Trúc",
+          "seoDescription": "Professional project showcase of NIIC Platform, an institutional digital platform supporting innovation and entrepreneurship operations at Nguyen Tat Thanh University."
         },
         "vi": {
-          "title": "NIIC Platform — Nền tảng Vận hành Cuộc thi & Đổi mới Sáng tạo",
-          "summary": "Hệ thống số đa bề mặt phục vụ Trung tâm Sáng tạo và Ươm tạo Khởi nghiệp NTTU, hỗ trợ cổng khám phá công khai, nộp bài dự thi, chấm điểm của giám khảo và quản trị vận hành.",
-          "contribution": "Lead Developer & Technical Lead trong nhóm kỹ thuật 2 thành viên. Phụ trách kiến trúc hệ thống, phân quyền RBAC đa phân hệ, mô hình dữ liệu, đặc tả REST API và điều phối triển khai.",
-          "seoTitle": "NIIC Platform — Nền tảng Cuộc thi & Đổi mới Sáng tạo — Trúc",
-          "seoDescription": "Nghiên cứu kiến trúc và thực thi full-stack của NIIC Platform, hệ thống số đa bề mặt xây dựng bằng Next.js, NestJS, PostgreSQL, Prisma, Cloudflare và Render."
+          "title": "NIIC Platform — Nền tảng Hệ sinh thái Đổi mới Sáng tạo & Khởi nghiệp",
+          "summary": "Nền tảng số hỗ trợ quản lý và vận hành các hoạt động đổi mới sáng tạo, khởi nghiệp và ươm tạo tại Trường Đại học Nguyễn Tất Thành.",
+          "contribution": "Lead Developer tham gia xuyên suốt phân tích nghiệp vụ, thiết kế giải pháp hệ thống, phát triển sản phẩm, điều phối kỹ thuật và vận hành thực tế.",
+          "seoTitle": "NIIC Platform — Nền tảng Hệ sinh thái Đổi mới Sáng tạo — Trúc",
+          "seoDescription": "Hồ sơ dự án chuyên môn về NIIC Platform — nền tảng số phục vụ quản lý và vận hành hoạt động đổi mới sáng tạo, khởi nghiệp và ươm tạo tại Trường Đại học Nguyễn Tất Thành."
         }
       },
       "assets": [
@@ -74,19 +68,6 @@
             "en": "NIIC Platform public innovation space portal showing active innovation programs",
             "vi": "Giao diện cổng không gian đổi mới sáng tạo NIIC Platform hiển thị các chương trình đang mở"
           }
-        },
-        {
-          "id": "niic-platform-architecture",
-          "src": "/media/projects/niic-platform/architecture.webp",
-          "type": "diagram",
-          "width": 1600,
-          "height": 1000,
-          "purpose": "diagram",
-          "status": "final",
-          "alt": {
-            "en": "Architectural diagram showing Next.js frontends, NestJS API, PostgreSQL, and Cloudflare integration",
-            "vi": "Sơ đồ kiến trúc thể hiện các giao diện Next.js, NestJS API, PostgreSQL và tích hợp Cloudflare"
-          }
         }
       ],
       "links": [
@@ -95,109 +76,95 @@
           "url": "https://nttu.startup.niic.vn",
           "visibility": "public",
           "label": {
-            "en": "Live Innovation Space",
-            "vi": "Không gian Đổi mới Sáng tạo (Live)"
+            "en": "Visit Public Platform",
+            "vi": "Truy cập Nền tảng Công khai"
           }
         }
       ],
       "caseStudy": [
         {
-          "id": "context",
+          "id": "overview",
           "type": "lead",
           "localized": {
             "en": {
-              "heading": "Institutional Challenge & Operational Scope",
-              "body": "The NTTU Innovation & Incubation Center (NIIC) required an integrated platform to replace disparate forms, manual spreadsheets, and uncoordinated scoring workflows across university innovation competitions. The operational requirement spanned public program discovery, participant team registration, multi-round submission tracking, and secure evaluator scoring."
+              "heading": "Project Overview & Institutional Context",
+              "body": "NIIC Platform is an institutional digital platform supporting innovation, entrepreneurship, and incubation programs at Nguyen Tat Thanh University. The initiative focuses on digitalizing operational workflows, connecting ecosystem stakeholders, and improving centralized information management across university innovation activities."
             },
             "vi": {
-              "heading": "Bài toán Nghiệp vụ & Phạm vi Vận hành",
-              "body": "Trung tâm Sáng tạo và Ươm tạo Khởi nghiệp NTTU (NIIC) cần một nền tảng tích hợp nhằm thay thế biểu mẫu rời rạc, bảng tính thủ công và quy trình chấm điểm chưa đồng bộ qua các kỳ thi khởi nghiệp. Nghiệp vụ đòi hỏi kết nối cổng thông tin công khai, đăng ký nhóm dự thi, theo dõi nộp bài qua các vòng và chấm điểm bảo mật cho giám khảo."
+              "heading": "Tổng quan Dự án & Bối cảnh Tổ chức",
+              "body": "NIIC Platform là nền tảng số hỗ trợ các hoạt động đổi mới sáng tạo, khởi nghiệp và ươm tạo tại Trường Đại học Nguyễn Tất Thành. Dự án hướng đến việc số hóa quy trình vận hành, kết nối các bên tham gia và nâng cao hiệu quả quản lý thông tin tập trung trong hệ sinh thái đổi mới sáng tạo."
             }
           }
         },
         {
-          "id": "architecture",
-          "type": "architecture",
+          "id": "objectives",
+          "type": "text",
           "localized": {
             "en": {
-              "heading": "Multi-Surface Architecture & Monorepo Strategy",
-              "body": "We organized the platform into a Turborepo monorepo with 8 core application packages: public discovery (@niic/public-web), participant workspace (@niic/participant-web), judging surface (@niic/lecturer-web), operations portal (@niic/operations-web), admin management (@niic/admin-web), centralized NestJS API (@niic/api), background worker (@niic/worker), and QR verification tools. All surfaces converge on a PostgreSQL Single Source of Truth managed via Prisma ORM."
+              "heading": "Project Objectives & Public Capabilities",
+              "body": "The platform provides a unified public-facing digital gateway at nttu.startup.niic.vn alongside structured workflows for program discovery, participation, and institutional coordination. It replaces fragmented manual processes with consistent digital workflows designed around the practical needs of students, mentors, organizers, and institutional stakeholders."
             },
             "vi": {
-              "heading": "Kiến trúc Đa Phân hệ & Cấu trúc Monorepo",
-              "body": "Hệ thống được tổ chức dạng Turborepo monorepo với 8 gói ứng dụng trọng tâm: cổng khám phá (@niic/public-web), không gian thí sinh (@niic/participant-web), phân hệ chấm thi (@niic/lecturer-web), cổng vận hành (@niic/operations-web), trang quản trị (@niic/admin-web), NestJS API trung tâm (@niic/api), worker xử lý nền (@niic/worker) và công cụ xác thực QR. Mọi phân hệ thống nhất truy cập cơ sở dữ liệu PostgreSQL qua Prisma ORM."
+              "heading": "Mục tiêu Phát triển & Chức năng Công khai",
+              "body": "Nền tảng cung cấp cổng thông tin số công khai tại nttu.startup.niic.vn cùng các quy trình số hóa phục vụ khám phá chương trình, tham gia hoạt động và điều phối tổ chức. Hệ thống giúp thay thế các thao tác rời rạc thủ công bằng luồng vận hành đồng nhất, phù hợp với nhu cầu của sinh viên, chuyên gia và đơn vị tổ chức."
             }
           }
         },
         {
-          "id": "identity-authorization",
-          "type": "decision",
-          "localized": {
-            "en": {
-              "heading": "Domain-Driven RBAC & Role Boundaries",
-              "body": "Access control was designed with explicit role boundaries distinguishing participants, judges, mentors, operations coordinators, and system administrators. Instead of allowing blanket administrative access, scoring workflows enforce blind-review boundaries where evaluators can only inspect submissions explicitly assigned to their judging panel."
-            },
-            "vi": {
-              "heading": "Phân quyền RBAC & Ranh giới Vai trò",
-              "body": "Cơ chế kiểm soát truy cập được thiết kế với ranh giới vai trò tường minh: thí sinh, giám khảo, chuyên gia hướng dẫn, điều phối viên vận hành và quản trị viên hệ thống. Quy trình chấm thi áp dụng ranh giới phân quyền nghiêm ngặt, chỉ cho phép giám khảo xem và đánh giá các bài thi được phân công cụ thể."
-            }
-          }
-        },
-        {
-          "id": "platform-scope",
+          "id": "role-contributions",
           "type": "process",
           "localized": {
             "en": {
-              "heading": "Technical Leadership & 2-Member Team Delivery",
-              "body": "As Technical Lead in a 2-member engineering team, I led domain modeling, API schema generation with OpenAPI, database migration strategies, and production cloud infrastructure. My peer handled dedicated frontend layout workflows and UI refinements, while we collaborated closely on cross-system integration and release validation."
+              "heading": "My Role & Key Contributions",
+              "body": "Serving as Lead Developer on the platform team, I contributed end-to-end across business analysis, system design, product development, technical coordination, and production operations. My responsibilities centered on translating institutional business needs into structured digital solutions, designing role-based access and centralized data management capabilities, coordinating system integration, and supporting ongoing system lifecycle maintenance and evolution in live use."
             },
             "vi": {
-              "heading": "Điều phối Kỹ thuật & Phát triển trong Nhóm 2 Thành viên",
-              "body": "Với vai trò Technical Lead trong nhóm phát triển 2 thành viên, tôi chịu trách nhiệm mô hình hóa domain, chuẩn hóa OpenAPI, quản lý migration cơ sở dữ liệu và hạ tầng điện toán đám mây. Thành viên cùng nhóm tập trung triển khai các layout giao diện chi tiết, phối hợp đồng bộ khi tích hợp API và nghiệm thu phát hành."
+              "heading": "Vai trò & Đóng góp Chính",
+              "body": "Với vai trò Lead Developer trong nhóm phát triển nền tảng, tôi tham gia xuyên suốt quá trình phân tích nhu cầu nghiệp vụ, thiết kế giải pháp, phát triển sản phẩm, điều phối kỹ thuật và triển khai vận hành thực tế. Phạm vi đóng góp tập trung vào chuyển hóa yêu cầu nghiệp vụ thành giải pháp số, thiết kế quản lý truy cập theo vai trò và quản trị dữ liệu tập trung, tích hợp các thành phần hệ thống, cũng như duy trì và mở rộng nền tảng trong quá trình sử dụng thực tế."
             }
           }
         },
         {
-          "id": "deployment",
-          "type": "architecture",
+          "id": "outcomes",
+          "type": "decision",
           "localized": {
             "en": {
-              "heading": "Cloud Infrastructure & Live Operations",
-              "body": "The public-facing portal is hosted on edge infrastructure backed by Cloudflare Workers and Cloudflare R2 for submission file storage, while core APIs and asynchronous workers operate on containerized Render infrastructure. Live operations are verified at nttu.startup.niic.vn."
+              "heading": "Professional Outcomes",
+              "body": "NIIC Platform represents the direct application of Information Systems methodology within an active institutional environment—integrating business analysis, software engineering, centralized data governance, and production operations into a living digital product serving the university innovation community."
             },
             "vi": {
-              "heading": "Hạ tầng Đám mây & Vận hành Thực tế",
-              "body": "Cổng thông tin được lưu trữ trên hạ tầng edge với Cloudflare Workers và Cloudflare R2 để quản lý tệp đính kèm bài thi, trong khi API trung tâm và worker xử lý nền chạy trên container Render. Nền tảng đang vận hành thực tế tại nttu.startup.niic.vn."
+              "heading": "Giá trị Chuyên môn",
+              "body": "Dự án là quá trình ứng dụng trực tiếp tư duy Hệ thống Thông tin vào môi trường tổ chức thực tế, kết hợp phân tích nghiệp vụ, phát triển phần mềm, quản trị dữ liệu tập trung và vận hành sản phẩm nhằm phục vụ cộng đồng đổi mới sáng tạo của nhà trường."
             }
           }
         },
         {
-          "id": "reflection",
+          "id": "disclosure",
           "type": "reflection",
           "localized": {
             "en": {
-              "heading": "Evidence Limits & Future Enhancements",
-              "body": "The public portal and participant submission baseline are live in production. Advanced automated scoring recalculation and dynamic certificate generation modules continue in active staged rollout across university competition calendars."
+              "heading": "Information Disclosure & Confidentiality Notice",
+              "body": "To protect system security and stakeholder interests, internal architecture specifications, infrastructure configurations, implementation internals, and institutional operational data are intentionally omitted from this public portfolio showcase. Public verification is available via the live innovation portal."
             },
             "vi": {
-              "heading": "Giới hạn Minh chứng & Hướng Phát triển",
-              "body": "Cổng thông tin và phân hệ nộp bài của thí sinh đã vận hành chính thức. Các phân hệ nâng cao về tự động đối soát điểm số và cấp chứng nhận số đang tiếp tục được hoàn thiện theo từng giai đoạn của mùa thi."
+              "heading": "Nguyên tắc Bảo mật & Phạm vi Công bố",
+              "body": "Các thông tin kỹ thuật nội bộ, kiến trúc chi tiết, cấu hình hạ tầng và dữ liệu vận hành thực tế không được công bố trong hồ sơ công khai này nhằm bảo đảm an toàn hệ thống và quyền lợi của đơn vị sở hữu. Bạn có thể xem trực tiếp bề mặt công khai của nền tảng qua liên kết chính thức."
             }
           }
         }
       ],
       "metrics": [
         {
-          "label": "Core Applications",
-          "value": "8"
+          "label": "My Role",
+          "value": "Lead Developer"
         },
         {
-          "label": "Team Engineering",
-          "value": "2 Members"
+          "label": "Project Type",
+          "value": "Institutional Platform"
         },
         {
-          "label": "Data Authority",
-          "value": "PostgreSQL SSOT"
+          "label": "Delivery Focus",
+          "value": "Production Operations"
         }
       ]
     },
@@ -206,6 +173,9 @@
       "slug": "vocelune",
       "status": "published",
       "stage": "prototype",
+      "ownership": "personal",
+      "disclosureLevel": "open",
+      "presentationType": "technical-case-study",
       "visibility": "public",
       "featured": true,
       "order": 2,
@@ -363,6 +333,9 @@
       "slug": "operations-hub",
       "status": "published",
       "stage": "prototype",
+      "ownership": "team",
+      "disclosureLevel": "open",
+      "presentationType": "technical-case-study",
       "visibility": "public",
       "featured": true,
       "order": 3,
@@ -498,6 +471,9 @@
       "slug": "senova",
       "status": "published",
       "stage": "prototype",
+      "ownership": "team",
+      "disclosureLevel": "selective",
+      "presentationType": "product-showcase",
       "visibility": "public",
       "featured": true,
       "order": 4,
@@ -647,6 +623,9 @@
       "slug": "hiramting-portfolio",
       "status": "published",
       "stage": "production",
+      "ownership": "client",
+      "disclosureLevel": "selective",
+      "presentationType": "client-case-study",
       "visibility": "public",
       "featured": false,
       "order": 5,
@@ -781,6 +760,9 @@
       "slug": "pronaflow",
       "status": "published",
       "stage": "prototype",
+      "ownership": "personal",
+      "disclosureLevel": "open",
+      "presentationType": "technical-case-study",
       "visibility": "public",
       "featured": false,
       "order": 6,
@@ -916,6 +898,9 @@
       "slug": "recobridge",
       "status": "published",
       "stage": "academic",
+      "ownership": "academic",
+      "disclosureLevel": "open",
+      "presentationType": "research-case-study",
       "visibility": "public",
       "featured": false,
       "order": 7,
@@ -1037,6 +1022,9 @@
       "slug": "smartguard-classroom",
       "status": "published",
       "stage": "academic",
+      "ownership": "academic",
+      "disclosureLevel": "open",
+      "presentationType": "research-case-study",
       "visibility": "public",
       "featured": false,
       "order": 8,
@@ -1145,6 +1133,9 @@
       "slug": "lotus-seed-sorting",
       "status": "published",
       "stage": "academic",
+      "ownership": "academic",
+      "disclosureLevel": "selective",
+      "presentationType": "research-case-study",
       "visibility": "public",
       "featured": false,
       "order": 9,

@@ -5,40 +5,19 @@
       "id": "media-niic-hero",
       "src": "/media/projects/niic-platform/hero.webp",
       "alt": {
-        "en": "NIIC Platform public innovation and competition operations interface",
-        "vi": "Giao diện không gian đổi mới sáng tạo và vận hành cuộc thi của NIIC Platform"
+        "en": "NIIC Platform public innovation and entrepreneurship portal interface",
+        "vi": "Giao diện cổng không gian đổi mới sáng tạo và khởi nghiệp NIIC Platform"
       },
       "caption": {
-        "en": "NIIC Innovation Space (nttu.startup.niic.vn) — public competition discovery and ecosystem surface.",
-        "vi": "Không gian Đổi mới Sáng tạo NIIC (nttu.startup.niic.vn) — bề mặt công khai khám phá cuộc thi và hệ sinh thái."
+        "en": "NIIC Innovation Space (nttu.startup.niic.vn) — public portal of the institutional innovation and entrepreneurship platform.",
+        "vi": "Không gian Đổi mới Sáng tạo NIIC (nttu.startup.niic.vn) — cổng thông tin công khai của nền tảng đổi mới sáng tạo và khởi nghiệp."
       },
       "width": 1600,
       "height": 1000,
       "type": "team-project",
       "credits": {
-        "en": "NIIC Platform Technical Team — Lead Developer: Nguyễn Minh Trúc",
-        "vi": "Đội ngũ Kỹ thuật NIIC Platform — Lead Developer: Nguyễn Minh Trúc"
-      },
-      "visibility": "public",
-      "status": "verified"
-    },
-    {
-      "id": "media-niic-architecture",
-      "src": "/media/projects/niic-platform/architecture.webp",
-      "alt": {
-        "en": "NIIC Platform multi-surface system architecture blueprint",
-        "vi": "Sơ đồ kiến trúc hệ thống đa bề mặt của NIIC Platform"
-      },
-      "caption": {
-        "en": "Multi-surface architecture separating public portals, participant workspaces, judging workflows, and core API authority.",
-        "vi": "Kiến trúc đa bề mặt tách biệt cổng công khai, không gian thí sinh, luồng chấm thi và API trung tâm."
-      },
-      "width": 1600,
-      "height": 1000,
-      "type": "diagram",
-      "credits": {
-        "en": "System Architecture by Nguyễn Minh Trúc",
-        "vi": "Kiến trúc hệ thống bởi Nguyễn Minh Trúc"
+        "en": "NIIC Platform — Lead Developer: Nguyễn Minh Trúc",
+        "vi": "NIIC Platform — Lead Developer: Nguyễn Minh Trúc"
       },
       "visibility": "public",
       "status": "verified"
